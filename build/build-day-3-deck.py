@@ -31,7 +31,7 @@ add("sched", "The day at a glance", steps("Today", "The day at a glance", "Every
        "survey, and the close.")
 
 add("map", "MAP post-test", task("MAP", "Post-course check", 30, None, 0, [
-  ("Same link format as Day 1", "Ali shares it in the room."),
+  ("Open the link Ali shares", "The same check as Day 1."),
   ("Work alone, no Claude", "We measure what stayed with you."),
   ("Keep moving", "30 minutes is enough."),
  ], lead="30 minutes · the same check as Day 1", pill="Assessment",
@@ -74,11 +74,40 @@ add("roles", "Builder and checker", comparison("Builder and <span class=\"hl\">c
  "Swap roles for each deliverable. <b>Both of you present.</b>"),
  notes="This is the 'always check Claude's work' habit from Day 1, built into the team.")
 
-add("c31", "C3.1 · Plan", task("C3.1", "Pick, read, split the work", 15, LAB, 1, [
+add("rubric", "What good looks like", bullets("", "What good looks like", [
+  "Every number <b>traces to the data</b>, and the checker checked it",
+  "The <b>recommendation leads</b>; detail follows",
+  "Brief, deck and comms tell <b>one story</b>",
+  "The <b>skill or Project</b> would really save time next month",
+ ], footer="Not on the list: polish. <b>Checked beats beautiful.</b>"),
+ notes="Read this before the first pair presents, so the room knows what to listen for.")
+
+# ------------------------------------------------------------------ close
+add("close", "Wrap", bullets("Three days", "What goes back to work <span class=\"hl\">with you</span>", [
+  "Prompts with <b>Goal, Context, Source, Expectations</b>",
+  "<b>Files in, finished files out</b>: Word, Excel, PowerPoint, Artifacts",
+  "<b>Projects, skills and scheduled tasks</b> that remember your work",
+  "The habit: <b>always check the numbers</b>",
+ ], footer="AI can take over the manual parts of your job. <b>You keep the judgment.</b>"),
+ notes="Thank the room and the client team. Hand over to Ahmad.")
+
+add("impl", "Implementation hour", bullets("4:00 to 5:00 PM · with Ahmad Maher", "Your 30-day plan", [
+  "<b>3 tasks</b> you will hand to Claude in the next 30 days",
+  "For each: the <b>Source</b> file and the tool (chat, Project, skill, scheduled)",
+  "A one-page <b>30-day plan</b> as a Word file",
+  "Then the <b>feedback survey</b>, and we close",
+ ], footer="Use the last task in the Day 3 lab."),
+ notes=f"Feedback survey: {FEEDBACK} (also on the Day 3 page). Leave 10 minutes for it before 5:00 PM.")
+
+add("end", "End", endslide("End of the workshop", "Go build", "on Sunday.",
+    "AI in Workflow for Professionals · CODED × Alshaya &amp; Al-Injaz",
+    "Thank you · cohort 4 · December 2026"))
+
+add("c31", "C3.1 · Plan", task("C3.1", "Pick, read, split the work", 10, LAB, 1, [
   ("Pick your scenario or workflow", "Tell Ali. No two pairs the same."),
   ("Create a capstone Project", "Add the workbook and short instructions."),
   ("Write who builds and who checks", "For all five deliverables."),
- ], pill="Plan"), ' data-exmin="15"',
+ ], pill="Plan"), ' data-exmin="10"',
  notes="Write the pair list and scenarios on the whiteboard as pairs choose. A pair using its own workflow must use made-up data; check their sample files before they upload.")
 
 # ------------------------------------------------------------------ build
@@ -126,43 +155,15 @@ add("break1", "Break", brk("Ten-minute break", 10), ' data-min="10"',
 # ------------------------------------------------------------------ present
 add("sec3", "03 · Present", section("03", "Present Your Package"))
 
-add("c37", "C3.7 · Present", task("C3.7", "Eight minutes per pair", 8, LAB, 7, [
+add("c37", "C3.7 · Present", task("C3.7", "About eight minutes per pair", 7, LAB, 7, [
   ("Problem and evidence", "What the data says, and the number you checked."),
   ("Recommendation and plan", "What, who, when, cost."),
   ("How Claude did it", "Project, files, skill. What took minutes?"),
-  ("One question from the room", "Then the next pair."),
- ], pill="Present"), ' data-exmin="8"',
- notes="6 pairs x about 8 minutes = 48 minutes, plus changeovers: finish by 4:00. Press T on this slide to "
-       "restart the 8-minute timer for each pair.")
+  ("One question, then the next pair", "7 minutes talk + 1 question."),
+ ], pill="Present"), ' data-exmin="7"',
+ notes="6 pairs x (7 minutes + 1 question) = 48 minutes: finish by 4:00. Load every deck on one laptop during "
+       "the break so changeovers take seconds. Press T on this slide to restart the 7-minute timer for each pair.")
 
-add("rubric", "What good looks like", bullets("", "What good looks like", [
-  "Every number <b>traces to the data</b>, and the checker checked it",
-  "The <b>recommendation leads</b>; detail follows",
-  "Brief, deck and comms tell <b>one story</b>",
-  "The <b>skill or Project</b> would really save time next month",
- ], footer="Not on the list: polish. <b>Checked beats beautiful.</b>"),
- notes="Read this before the first pair presents, so the room knows what to listen for.")
-
-# ------------------------------------------------------------------ close
-add("close", "Wrap", bullets("Three days", "What goes back to work <span class=\"hl\">with you</span>", [
-  "Prompts with <b>Goal, Context, Source, Expectations</b>",
-  "<b>Files in, finished files out</b>: Word, Excel, PowerPoint, Artifacts",
-  "<b>Projects, skills and scheduled tasks</b> that remember your work",
-  "The habit: <b>always check the numbers</b>",
- ], footer="Claude can take over the manual parts of your job. <b>You keep the judgment.</b>"),
- notes="Thank the room and the client team. Hand over to Ahmad.")
-
-add("impl", "Implementation hour", bullets("4:00 to 5:00 PM · with Ahmad Maher", "Your 30-day plan", [
-  "<b>3 tasks</b> you will hand to Claude in the next 30 days",
-  "For each: the <b>Source</b> file and the tool (chat, Project, skill, scheduled)",
-  "A one-page <b>30-day plan</b> as a Word file",
-  "Then the <b>feedback survey</b>, and we close",
- ], footer="Use the last task in the Day 3 lab."),
- notes=f"Feedback survey: {FEEDBACK} (also on the Day 3 page). Leave 10 minutes for it before 5:00 PM.")
-
-add("end", "End", endslide("End of the workshop", "Go build", "on Sunday.",
-    "AI in Workflow for Professionals · CODED × Alshaya &amp; Al-Injaz",
-    "Thank you · cohort 4 · December 2026"))
 
 if __name__ == "__main__":
     build(S, "coded-alshaya-day-3-deck.html",

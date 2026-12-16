@@ -80,7 +80,7 @@ TASKS = [
 {
  "app": "Claude · Projects", "title": "L2.3 · Build a department assistant",
  "scenario": "A Project keeps instructions and files together, so every chat starts ready. Build one for your "
-             "department, with the report and the dataset inside. You will use it for the rest of the day. (~15 min)",
+             "department, with the report and the dataset inside. You will use it for the rest of the day. (~10 min)",
  "files": [REPORT, DATA], "launches": OPEN,
  "steps": [
    "In the left sidebar, open Projects › New project. Name it, for example “Finance Assistant”.",
@@ -102,7 +102,7 @@ TASKS = [
 {
  "app": "Claude · skills", "title": "L2.4 · Write a skill for a recurring task",
  "scenario": "A skill teaches Claude how to do one recurring task your way. You do not write it alone: Claude "
-             "drafts it with you. Default task: a monthly property performance summary. (~15 min)",
+             "drafts it with you. Default task: a monthly property performance summary. (~10 min)",
  "launches": OPEN,
  "roles": [
    {"role": "Default", "text": "Monthly property performance summary (works for any department).",
@@ -113,8 +113,8 @@ TASKS = [
     "prompt": "Help me create a skill called \"weekly-site-report\". When I paste my site notes, it writes a one-page report with Progress, Delays, Safety, Decisions needed and Next week, flags any safety item first, and creates a .docx file. Ask me up to three questions first, then write the SKILL.md and package it as a ZIP I can upload."},
    {"role": "HR", "text": "New-joiner welcome pack.",
     "prompt": "Help me create a skill called \"welcome-pack\". When I give it a role, department, start date and manager, it writes a welcome email and a first-week checklist in English and Arabic, with no personal data beyond what I give, as a .docx file. Ask me up to three questions first, then write the SKILL.md and package it as a ZIP I can upload."},
-   {"role": "BD", "text": "Tenant enquiry reply.",
-    "prompt": "Help me create a skill called \"tenant-enquiry-reply\". When I paste an enquiry and the unit details, it writes a reply under 150 words, suggests two viewing times, and lists any missing information I should ask for. Ask me up to three questions first, then write the SKILL.md and package it as a ZIP I can upload."},
+   {"role": "BD", "text": "Tenant inquiry reply.",
+    "prompt": "Help me create a skill called \"tenant-inquiry-reply\". When I paste an inquiry and the unit details, it writes a reply under 150 words, suggests two viewing times, and lists any missing information I should ask for. Ask me up to three questions first, then write the SKILL.md and package it as a ZIP I can upload."},
    {"role": "Admin", "text": "Meeting minutes to action list.",
     "prompt": "Help me create a skill called \"minutes-to-actions\". When I paste meeting notes, it lists decisions, actions with owner and due date, and open questions, as a table, then drafts a short follow-up email. Ask me up to three questions first, then write the SKILL.md and package it as a ZIP I can upload."},
  ],
@@ -174,7 +174,7 @@ TASKS = [
 {
  "app": "Claude · Project + skill", "title": "L2.7 · One task, start to finish, in your Project",
  "scenario": "Everything together: your Project's instructions and files, your skill, and a finished file at the "
-             "end. This is the shape of tomorrow's capstone. (~12 min)",
+             "end. This is the shape of tomorrow's capstone. (~10 min)",
  "launches": OPEN,
  "steps": [
    "Open your department Project from L2.3.",

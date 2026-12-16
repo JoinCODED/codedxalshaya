@@ -15,7 +15,8 @@ Workshop site for **Alshaya Property Development Co.** and **Al-Injaz Contractin
 | **Prompt framework** | Microsoft's Goal · Context · Source · Expectations ([source](https://support.microsoft.com/topic/f6c3b467-f07c-4db1-ae54-ffac96184dd5)) |
 | **Level** | Beginner-friendly · no coding |
 
-The message of the course: **Claude can take over the manual parts of your job.** Everything productive comes from
+The message of the course: **AI can take over the manual parts of your job.** Claude is the tool we practice in,
+not the point of the course; everything taught transfers to other AI tools. Everything productive comes from
 what trainees upload or paste, not from connectors.
 
 ## The three days

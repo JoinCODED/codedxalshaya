@@ -27,10 +27,11 @@ I_TEST = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="cu
 DAYS = [
 {
  "n": 1, "pill": "Day 1 · Chat", "title": "Chat: Ask Well, Give Claude Your Files",
- "lede": "Claude from the first minute. Ask better questions, use Microsoft's four-part prompt framework, "
+ "lede": "AI from the first minute, practiced in Claude. Ask better questions, use Microsoft's four-part prompt framework, "
          "upload your files, and get finished work back: calculators, dashboards, decks and Word files.",
  "date": "Tuesday 22 December 2026",
- "brief": "Claude can take over the manual parts of your job, and today you see how. Every trainee has a Claude "
+ "brief": "AI can take over the manual parts of your job, and today you see how. We practice in Claude, and "
+          "everything you learn works in other AI tools too. Every trainee has a Claude "
           "account with file creation switched on, but no email or Office connectors, so all the work comes from "
           "what you paste or upload. We start with the MAP pre-test, then learn when Claude needs web search, "
           "describe a drawing to feel why detail matters, and practice Microsoft's prompt framework: Goal, Context, "
@@ -69,7 +70,7 @@ DAYS = [
          ("MAP pre-test", PRE, "30 min · Before class", False)],
 },
 {
- "n": 2, "pill": "Day 2 · Beyond chat", "title": "Beyond Chat: Make Claude Remember Your Work",
+ "n": 2, "pill": "Day 2 · Beyond chat", "title": "Beyond Chat: Make AI Remember Your Work",
  "lede": "Voice, memory and instructions, Projects for your department, skills for tasks you repeat, and "
          "scheduled tasks that run every week.",
  "date": "Wednesday 23 December 2026",
@@ -80,7 +81,7 @@ DAYS = [
           "scheduled task. The day ends with one task run start to finish inside your Project. Some features depend "
           "on the plan and the admin settings; if one is missing on your account, the lab gives you a way around it.",
  "ros": [
-  ("1:00", "Recap", "Day 1 in five minutes. If we did not reach them, Day 1 labs L1.8 (deck) and L1.9 (Word file) run first."),
+  ("1:00", "Recap", "Day 1 in five minutes. If we did not reach them, Day 1 labs L1.8 (deck) and L1.9 (Word file) run first, and later times shift about 10 minutes."),
   ("1:10", "Microphone dictation vs voice chat", "Lab L2.1: dictate a prompt, then hold a short voice conversation."),
   ("1:25", "Connectors and apps (demo only)", "What email, calendar and Office connectors do, and why your accounts do not have them."),
   ("1:35", "Memory and instructions", "Lab L2.2: set your preferences and role, then see how Claude's answers change."),
@@ -128,7 +129,7 @@ DAYS = [
   ("1:30", "Planning", "Lab C3.1: six pairs; each picks one of the 7 scenario workbooks or a real workflow from their department, and splits the work."),
   ("1:45", "Build with Claude", "Labs C3.2 to C3.6: executive brief (.docx), dashboard or chart Artifact, slide deck (.pptx), communication pack, and one reusable skill or Project."),
   ("3:00", "BREAK", ""),
-  ("3:10", "Presentations", "Lab C3.7: about 8 minutes per pair, then one question from the room."),
+  ("3:10", "Presentations", "Lab C3.7: about 8 minutes per pair (7 minutes to present, then one question from the room)."),
  ],
  "impl": [
   ("4:00", "Write your 30-day plan: three tasks you will hand to Claude, with the Source file and the tool for each."),

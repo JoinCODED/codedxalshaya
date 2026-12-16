@@ -26,7 +26,7 @@ scenarios = [
     'A contractor performance regime: response-time standards by priority, a weekly scorecard, and a clear escalation path, so the backlog cannot build up unseen again.',
     'Your workbook <b>alshaya-capstone-s1.xlsx</b>, the full 68-ticket maintenance log, per-ticket first-response times against SLA, the contracted service levels, and thirteen weeks of site attendance.',
     'Your briefing must name the stalled contractor from the log itself, worked out from the data, not from memory.', 'alshaya-capstone-s1.xlsx'),
- sc('S2 · The Cost Control Programme', 'Finance',
+ sc('S2 · The Cost Control Program', 'Finance',
     'Q3 closed with maintenance KWD 7,300 over budget and utilities KWD 2,100 over, while marketing sat KWD 2,600 under. At the same time occupancy at [PROPERTY A] is sliding, income falling while costs rise.',
     'A Q4 cost-control programme: three concrete measures, each tied to a budget line, plus a monthly variance review so overruns surface in weeks, not quarters.',
     'Your workbook <b>alshaya-capstone-s2.xlsx</b>, the Q3 budget against actuals, twelve months of monthly cost by category, and six months of occupancy and income.',
@@ -37,7 +37,7 @@ scenarios = [
     'Your workbook <b>alshaya-capstone-s3.xlsx</b>, six months of occupancy and income, the unit-by-unit schedule for all 48 units with use and lease expiry, and six months of leasing enquiries with outcomes.',
     'Occupancy numbers travel fast. Count the units yourself before any percentage reaches your briefing.', 'alshaya-capstone-s3.xlsx'),
  sc('S4 · The Hiring Sprint', 'HR',
-    '[PROPERTY C], a 14-unit tower, is approaching completion, and the facilities team that will run it does not exist yet. Twelve candidates across four roles are sitting in a sheet, unscreened.',
+    '[PROPERTY C], a 14-unit tower, is approaching completion, and the facilities team that will run it does not exist yet. Forty candidates across four roles are sitting in a sheet, unscreened.',
     'A 60-day structured hiring sprint: clear criteria per role, an AI-assisted screening workflow, and an interview plan, staffed and ready before the building opens.',
     'Your workbook <b>alshaya-capstone-s4.xlsx</b>, the agreed role requirements, the 40-candidate register, the agency’s long-list of the same pool, and eight weeks of application volume by source.',
     'AI screens, humans decide. Your package must say, explicitly, where the human decision sits in the workflow.', 'alshaya-capstone-s4.xlsx'),
@@ -50,7 +50,7 @@ scenarios = [
     'Tenant complaints tripled from 9 to 23 in a month. The north lift keeps failing, three tenants have escalated in writing, and one is asking about a rent concession. Today, tenants hear nothing until something breaks.',
     'A proactive tenant communication programme: a monthly operations note, planned-works notices, a published service standard, and a complaint-response SLA.',
     'Your workbook <b>alshaya-capstone-s6.xlsx</b>, six months of tenant complaints (60 in all, ticket-linked from April), plus the full maintenance log for verifying every linked ticket.',
-    'Honest without being alarming. Never promise a date or a fix the data cannot support, that is how confidence was lost in the first place.', 'alshaya-capstone-s6.xlsx'),
+    'Honest without being alarming. Never promise a date or a fix the data cannot support. That is how confidence was lost in the first place.', 'alshaya-capstone-s6.xlsx'),
  sc('S7 · The Launch Readiness Plan', 'Operations',
     '[PROPERTY C] is a 14-unit tower in fit-out trouble: joinery arrived late, the contractor needs six weeks from delivery, the tenant is paying storage while they wait, and the Board wants a written position on the handover date.',
     'A launch-readiness plan: a realistic handover date you can defend, the top five risks with owners, and a week-by-week countdown to opening.',
@@ -74,7 +74,7 @@ OWN = ('<div class="step-card"><div class="sc-k">Or bring your own workflow</div
 TASKS = [
  {"app": "Pair · planning", "title": "C3.1 · Plan: pick your scenario and split the work",
   "scenario": "Fifteen minutes. Pick one of the seven scenario workbooks or a real workflow from your own "
-              "department, read it together, and agree who builds and who checks each deliverable. (~15 min)",
+              "department, read it together, and agree who builds and who checks each deliverable. (~10 min)",
   "widget": scenario_widget + OWN,
   "steps": [
     "Pick a scenario (tell Ali so no two pairs take the same one) or your own workflow.",
@@ -155,12 +155,12 @@ TASKS = [
   "stretch": "Write the one-line description so a colleague in your department would know when to use it."},
 
  {"app": "Pair · present", "title": "C3.7 · Present: 8 minutes per pair",
-  "scenario": "About 8 minutes per pair, then one question from the room. Show the work, not the tool. (~8 min each)",
+  "scenario": "About 8 minutes per pair: 7 minutes to present, then one question from the room. Show the work, not the tool.",
   "steps": [
     "Problem (1 min): what the data says is wrong.",
     "Evidence (2 min): your dashboard and the numbers you checked, including the inconsistency you found.",
     "Recommendation and plan (2 min): what, who, when, cost.",
-    "How Claude did it (2 min): your Project, the files and the skill. What took minutes instead of hours?",
+    "How Claude did it (1 min): your Project, the files and the skill. What took minutes instead of hours?",
     "Next steps (1 min): the first three moves."],
   "expect": "A clear 8-minute presentation where both of you speak and every number can be traced.",
   "stretch": "Prepare an answer to “How do you know that number is right?” for your two biggest numbers."},

@@ -43,10 +43,10 @@ td{{border-bottom:1px solid #dde1e5;padding:7px 8px}} td.n,th.n{{text-align:righ
 <div class="stamp">FOR REVIEW</div></div>
 <div class="meta"><div><b>Project</b>[PROPERTY C] fit-out, Phase 2</div><div><b>Period</b>1 to 30 November 2026</div>
 <div><b>Contract value</b>KWD 96,500.000</div><div><b>Retention</b>10%</div></div>
-<table><thead><tr><th>#</th><th>Work item</th><th>Unit</th><th class=n>Qty this period</th><th class=n>Rate (KWD)</th><th class=n>Amount (KWD)</th></tr></thead>
+<table><thead><tr><th>#</th><th>Work item</th><th>Unit</th><th class=n>Qty to date</th><th class=n>Rate (KWD)</th><th class=n>Amount (KWD)</th></tr></thead>
 <tbody>{rows}</tbody></table>
 <table class="tot" style="margin-top:8px;width:420px;margin-left:auto">
-<tr><td class=l>Gross value this period</td><td class=n>{GROSS}</td></tr>
+<tr><td class=l>Gross value to date</td><td class=n>{GROSS}</td></tr>
 <tr><td class=l>Less retention (10%)</td><td class=n>({RET})</td></tr>
 <tr><td class=l>Less previously certified</td><td class=n>({PREV})</td></tr>
 <tr class=big><td class=l>Net amount due</td><td class=n>KWD {NET}</td></tr></table>

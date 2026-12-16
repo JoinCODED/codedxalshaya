@@ -15,10 +15,11 @@ S = []
 def add(sid, label, html, attrs="", notes=""):
     S.append((sid, label, html, attrs, notes))
 
-add("cover", "Title", cover(2, "Make Claude", "Remember Your Work",
+add("cover", "Title", cover(2, "Make AI", "Remember Your Work",
     "Day 2 · Beyond chat. Voice, memory, Projects, skills and scheduled tasks.",
     "Wednesday 23 December 2026"),
-    notes="Before 1:00 PM: on your own account, open Settings and check which of these the trainee accounts "
+    notes="The day before: send trainees the Claude phone app link and ask them to sign in (needed for dictation "
+          "and voice in L2.1).\n\nBefore 1:00 PM: on a trainee account, open Settings and check which of these it "
           "show: Profile preferences, Memory, Projects, Customize > Skills, and Scheduled in the sidebar. "
           "Adjust the day if one is missing for this organization.")
 
@@ -27,7 +28,7 @@ add("recap", "Recap", bullets("Yesterday", "You already know how to <span class=
   "<b>Source</b> = the files you upload and the text you paste",
   "<b>Always check</b> the numbers that matter",
   "Ask for an <b>Artifact</b> or a <b>file</b> in Expectations",
- ], footer="Today: stop repeating yourself. <b>Claude keeps your context for you.</b>"),
+ ], footer="Today: stop repeating yourself. <b>Set the AI up to keep your context.</b>"),
  notes="Ask two trainees to show the file or Artifact they made in yesterday's implementation hour. "
        "Keep it to five minutes.")
 
@@ -36,16 +37,16 @@ add("carry", "Carried over from Day 1", movable(steps("Only if needed", "Carried
   ("L1.8 · Slide deck", "Turn the quarterly report into a 5-slide .pptx file."),
   ("L1.9 · Word document", "A real .docx file for your role, not text in the chat."),
  ]), "Day 1 carry-over"),
- notes=f"Skip this slide if Day 1 finished both tasks. Otherwise give 15 minutes here and take 5 minutes each "
-       f"from Projects and pull-it-together. Links: {LAB1}#t8 and {LAB1}#t9.")
+ notes=f"Skip this slide if Day 1 finished both tasks. Otherwise give 15 minutes here; every later block shifts about "
+       f"10 minutes, so trim the recap and pull-it-together. Links: {LAB1}#t8 and {LAB1}#t9.")
 
 # ------------------------------------------------------------------ 01 voice
 add("sec1", "01 · Voice", section("01", "Talk Instead of Type"))
 
 add("voice", "Dictation vs voice", comparison("Dictation vs <span class=\"hl\">voice chat</span>",
- "Dictation", "You speak, it types your prompt. You read and edit, then send. Good for long prompts.",
- "Voice chat", "A spoken conversation. Claude answers out loud. Good for thinking through a problem.",
- "Dictation is in the Claude phone app. On a laptop, Windows <b>Win + H</b> also works."),
+ "Dictation", "You speak, it types. You check, then send.",
+ "Voice chat", "A spoken conversation. Good for thinking aloud.",
+ "Dictation: the Claude phone app. On a laptop: Windows <b>Win + H</b>."),
  notes="Facts checked in December 2026: dictation (the microphone in the prompt box) is a Claude mobile app "
        "feature. Voice mode (spoken conversation) is in beta on mobile, desktop and web, on all plans.\n\n"
        "On Windows laptops, Win + H types what you say into any box, including Claude. On a Mac, press the "
@@ -85,10 +86,10 @@ add("noconn", "Your accounts", reveal("🔒", "Your accounts <span class=\"hl\">
 add("sec3", "03 · Memory", section("03", "Memory and Instructions"))
 
 add("mem", "Three ways Claude remembers", gridcards("Three ways Claude <span class=\"hl\">remembers you</span>",
- [("👤", "Profile preferences", "Who you are and how you like answers. Applies to every chat."),
-  ("🧠", "Memory", "Claude learns from past chats and can look them up when you ask."),
-  ("📁", "Project instructions", "Rules for one area of work. Next section.")],
- note="Settings › Profile for preferences. Settings › Memory to see what Claude remembers."),
+ [("👤", "Profile preferences", "Who you are. Every chat."),
+  ("🧠", "Memory", "What Claude learns from past chats."),
+  ("📁", "Project instructions", "Rules for one area of work.")],
+ note="Settings › Profile · Settings › Memory"),
  notes="Paths checked in December 2026: Profile preferences are under Settings > Profile ('What personal "
        "preferences should Claude consider in responses?'). Memory settings ('Generate memory from chat history', "
        "'Search and reference chats') are under Settings > Memory (newer layout: Settings > Your Claude).\n\n"
@@ -96,10 +97,9 @@ add("mem", "Three ways Claude remembers", gridcards("Three ways Claude <span cla
        "trainee account before class.")
 
 add("memgood", "Good preferences", badgood("What to put in your <span class=\"hl\">preferences</span>",
- "Write it once, and every chat starts knowing it.",
+ "Write it once. Every chat knows it.",
  [("“Be helpful.”",
-   "“I am a finance officer at a Kuwait property developer. Use KWD with 3 decimals, plain English, "
-   "tables for numbers, and mark anything you are not sure of.”")],
+   "“Finance officer, Kuwait property developer. KWD, 3 decimals. Tables for numbers. Mark anything uncertain.”")],
  "Role, units, format, and how careful to be. <b>Never passwords or personal data.</b>"),
  notes="Good items for this group: role and department, currency and date format, English or Arabic, "
        "preferred length, 'ask me before you assume', 'mark estimates clearly'.")
@@ -133,13 +133,13 @@ add("projins", "Good instructions", bullets("Project instructions", "What good i
  ], footer="It is Goal, Context, Source, Expectations, <b>saved for every chat.</b>"),
  notes="Point out the link to Day 1: project instructions are simply the framework written once.")
 
-add("l23", "L2.3 · Project", task("L2.3", "Build a department assistant", 15, LAB, 3, [
+add("l23", "L2.3 · Project", task("L2.3", "Build a department assistant", 10, LAB, 3, [
   ("Create a Project", "Name it for your department."),
   ("Paste the instructions", "Start from the lab template, then edit."),
   ("Add the two files", "The quarterly report and the Day 2 dataset."),
   ("Ask it two questions", "Check that it follows your rules."),
- ]), ' data-exmin="15"',
- notes="Keep this Project. Skills, scheduled tasks and the pull-it-together run all use it, and Ahmad builds "
+ ]), ' data-exmin="10"',
+ notes="Ten minutes is enough with the lab's instructions template; trainees who need longer finish in the implementation hour. Keep this Project. Skills, scheduled tasks and the pull-it-together run all use it, and Ahmad builds "
        "on it in the implementation hour.")
 
 add("break1", "Break", brk("Ten-minute break", 10), ' data-min="10"',
@@ -168,13 +168,13 @@ add("skillparts", "Inside a skill", bullets("A skill file", "What a skill <span 
        "summary. Ask me questions first.' Claude drafts the SKILL.md and packages it. Download the ZIP and "
        "upload it at Customize > Skills.")
 
-add("l24", "L2.4 · Write a skill", task("L2.4", "Write a skill for a recurring task", 15, LAB, 4, [
+add("l24", "L2.4 · Write a skill", task("L2.4", "Write a skill for a recurring task", 10, LAB, 4, [
   ("Pick a monthly or weekly task", "Default: monthly property performance summary."),
   ("Ask Claude to draft the skill", "Use the lab prompt. Answer its questions."),
   ("Upload it", "Customize › Skills › add the ZIP."),
   ("Test it in your Project", "Ask for this month's summary."),
- ]), ' data-exmin="15"',
- notes="Role options in the lab: monthly property performance summary (default), monthly budget variance "
+ ]), ' data-exmin="10"',
+ notes="Run the 3-minute live demo on the previous slide first, so trainees see the whole flow once. Role options in the lab: monthly property performance summary (default), monthly budget variance "
        "note (Finance), weekly site progress report (engineering), new-joiner welcome pack (HR), tenant "
        "enquiry reply (BD), meeting minutes to action list (admin).\n\n"
        "If an account cannot upload skills (setting off or plan limit), keep the SKILL.md text and paste it "
@@ -222,21 +222,23 @@ add("l26", "L2.6 · Schedule it", task("L2.6", "Set up one repeating task", 10, 
 # ------------------------------------------------------------------ 07 pull it together
 add("sec7", "07 · Together", section("07", "Pull It Together"))
 
-add("l27", "L2.7 · Start to finish", task("L2.7", "One task, start to finish, in your Project", 12, LAB, 7, [
+add("l27", "L2.7 · Start to finish", task("L2.7", "One task, start to finish, in your Project", 10, LAB, 7, [
   ("Open your department Project", "Instructions and files are already there."),
-  ("Run your skill on a real-shaped task", "Upload one new sample file if needed."),
+  ("Run your skill", "On a real-shaped task."),
   ("Ask for a finished file", "Word, Excel or PowerPoint."),
   ("Check it, then save the chat", "One number, one fact, one tone check."),
- ]), ' data-exmin="12"',
+ ]), ' data-exmin="10"',
  notes="This is the shape of the capstone tomorrow: Project + skill + files + a finished file, checked.")
 
-add("close", "Wrap", bullets("Today you set up", "Claude now <span class=\"hl\">knows your work.</span>", [
+add("close", "Wrap", bullets("Today you set up", "Your AI now <span class=\"hl\">knows your work.</span>", [
   "<b>Preferences and memory</b> that follow you into every chat",
   "A <b>department Project</b> with instructions and files",
   "A <b>skill</b> for a task you repeat",
   "A <b>scheduled task</b> that runs every week",
  ], footer="Tomorrow: you build a full work package in pairs, and present it."),
- notes="Ask each trainee: which manual task will your Project take over first?")
+ notes="Ask each trainee: which manual task will your Project take over first?\n\n"
+       "Remind the room that these ideas are not Claude-only: most AI tools have saved instructions, workspaces "
+       "for files and reusable task setups under their own names. Learn the idea, not the button.")
 
 add("impl", "Implementation hour", bullets("4:00 to 5:00 PM · with Ahmad Maher", "Implementation hour", [
   "Build <b>your own department Project</b>",

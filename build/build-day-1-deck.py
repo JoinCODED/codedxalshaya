@@ -19,18 +19,23 @@ def add(sid, label, html, attrs="", notes=""):
     S.append((sid, label, html, attrs, notes))
 
 # ------------------------------------------------------------------ opening
-add("cover", "Title", cover(1, "Claude Takes the", "Manual Work",
-    "Day 1 · Chat. Ask well, give Claude your files, and get finished work back.",
+add("cover", "Title", cover(1, "AI Takes the", "Manual Work",
+    "Day 1 · Chat. Ask well, give the AI your files, and get finished work back. Practiced in Claude.",
     "Tuesday 22 December 2026"),
-    notes="Doors open at 12:50. Have Claude open on the projector before anyone sits down.\n\n"
+    notes="The day before: on a trainee account, confirm web search, Artifacts and file creation (Settings > "
+          "Capabilities) are on. L1.1, L1.6 to L1.9 depend on them.\n\n"
+          "Doors open at 12:50. Have Claude open on the projector before anyone sits down.\n\n"
           "Ask everyone to log in to their own Claude account now, on their laptop. Check the room: "
           "every trainee should see the Claude chat box before 1:05.")
 
 add("s1", "Welcome", pad(
  '<div class="topic-tab b">Welcome</div>\n'
- '<h2 class="demo-h b">Claude can take over the <span class="hl">manual parts</span> of your job.</h2>\n'
- '<p class="lead b">Three days. One tool. Your own files.</p>'),
+ '<h2 class="demo-h b">AI can take over the <span class="hl">manual parts</span> of your job.</h2>\n'
+ '<p class="lead b">We practice in Claude. The same skills work in ChatGPT, Copilot and Gemini.</p>'),
  notes="This is the message of the whole course. Say it plainly and come back to it every day.\n\n"
+       "Claude is the tool we practice in, not the point of the course. Everything they learn (the prompt "
+       "framework, giving the AI your files, checking its work, saved instructions) works in any AI tool their "
+       "company chooses later.\n\n"
        "Introduce yourself (Ali Taqi, 1:00 to 4:00 PM) and Ahmad Maher, who leads the hands-on "
        "implementation hour from 4:00 to 5:00 PM every day.\n\n"
        "Point out: you have Claude accounts, no email or Office connectors, and file creation is on. "
@@ -55,15 +60,9 @@ add("s2", "Your manual tasks", question(
        "three manual tasks.")
 
 add("roadmap", "Three-day roadmap", roadmap("Three days, <span class=\"hl\">one direction</span>", [
-  ("Day 1 · Tue 22 Dec", "Chat", ["Ask well: web search and Goal, Context, Source, Expectations",
-                                  "Upload PDFs, spreadsheets and screenshots",
-                                  "Get back calculators, dashboards, decks and Word files"]),
-  ("Day 2 · Wed 23 Dec", "Beyond chat", ["Voice, memory and instructions",
-                                         "Projects for your department",
-                                         "Skills and scheduled tasks"]),
-  ("Day 3 · Thu 24 Dec", "Capstone", ["Build a full work package in pairs",
-                                      "Present it in 8 minutes",
-                                      "Leave with a 30-day plan"]),
+  ("Day 1 · Tue 22 Dec", "Chat", ["Ask well, upload files", "Get finished work back"]),
+  ("Day 2 · Wed 23 Dec", "Beyond chat", ["Voice and memory", "Projects, skills, schedules"]),
+  ("Day 3 · Thu 24 Dec", "Capstone", ["Build a work package in pairs", "Present, then plan 30 days"]),
  ], now=1),
  notes="Every day runs 1:00 to 4:00 PM with Ali, then 4:00 to 5:00 PM implementation with Ahmad.\n\n"
        "Day 1 is everything inside a chat. Day 2 makes Claude remember and repeat your work. Day 3 you "
@@ -83,10 +82,8 @@ add("map", "MAP pre-test", task("MAP", "Pre-course check", 30, None, 0, [
 add("sec1", "01 · Asking", section("01", "Asking Claude Questions"))
 
 add("know", "Two ways Claude answers", comparison("Two ways Claude <span class=\"hl\">answers</span>",
- "Trained knowledge", "What Claude learned before its training ended. Fast and broad, but it can be "
- "out of date and it shows no sources.",
- "Web search", "Claude searches the web first, then answers with links. Use it for anything recent, "
- "local or that changes often.",
+ "Trained knowledge", "What Claude learned in training. Fast, but can be out of date. No sources.",
+ "Web search", "Claude searches first, then answers with links. For anything recent.",
  "Recent or specific? <b>Turn on web search, then open the links.</b>"),
  notes="Show where web search is switched on: the + button under the chat box, then Web search. In the "
        "newer Claude layout there is no switch and Claude searches by itself; then say 'search the web' or "
@@ -156,16 +153,16 @@ add("gcse", "The framework image", image_slide("Microsoft's prompt framework",
  "Four parts of a <span class=\"hl\">good prompt</span>", IMG,
  "Microsoft prompt framework: Goal, Context, Source, Expectations",
  f'Image: Microsoft, “Get started writing prompts in Microsoft Copilot”. <a href="{MSFT}" target="_blank" rel="noopener">support.microsoft.com</a>',
- footer="Microsoft wrote it for Copilot. <b>The same four parts work in Claude.</b>"),
+ footer="Microsoft wrote it for Copilot. <b>The same four parts work in Claude and any other AI tool.</b>"),
  notes="Read the example sentence on the image out loud and point to each color.\n\n"
        "Goal: what response you want. Context: why you need it and who is involved. Source: which "
        "information or samples to use. Expectations: how the response should be delivered.")
 
 add("gcse4", "The four parts", gridcards("The four parts, <span class=\"hl\">in plain words</span>",
- [("🎯", "Goal", "What do you want back? A summary, a table, a letter, a file."),
-  ("🧭", "Context", "Why do you need it, and who is involved or reading it?"),
-  ("📎", "Source", "Which file, text or sample should Claude use?"),
-  ("📐", "Expectations", "Length, format, tone, language, and file type.")],
+ [("🎯", "Goal", "What do you want back?"),
+  ("🧭", "Context", "Why, and who is involved?"),
+  ("📎", "Source", "Which file or text to use?"),
+  ("📐", "Expectations", "Format, length, tone, file type.")],
  note="Miss a part and Claude guesses it. <b>The guess is rarely what you wanted.</b>"),
  notes="Keep this slide short. The next slide is the important one for this group.")
 
@@ -204,10 +201,10 @@ add("break1", "Break", brk("Ten-minute break", 10), ' data-min="10"',
 add("sec3", "03 · Your files", section("03", "Give Claude Your Files"))
 
 add("uploads", "What you can upload", gridcards("What you can <span class=\"hl\">give Claude</span>",
- [("📄", "PDFs", "Reports, contracts, policies. Ask for a summary, a table or a check."),
-  ("📊", "Excel and CSV", "Ask questions of the data. Claude can calculate and chart."),
-  ("🖼️", "Screenshots", "Forms, tables, error messages. Claude reads the picture."),
-  ("✍️", "Pasted text", "Emails, notes, minutes. Copy, paste, ask.")],
+ [("📄", "PDFs", "Reports, contracts, policies."),
+  ("📊", "Excel and CSV", "Ask questions. Calculate. Chart."),
+  ("🖼️", "Screenshots", "Forms and tables in a picture."),
+  ("✍️", "Pasted text", "Emails, notes, minutes.")],
  note="Use the paperclip or drag the file into the chat. <b>Sample files only today.</b>"),
  notes="All files today are fictional samples, safe to upload. Back at work, follow your company's rules on "
        "what may go into an outside AI tool. When unsure, ask your manager or IT first.")
@@ -243,7 +240,7 @@ add("l15", "L1.5 · Screenshot", task("L1.5", "Read a screenshot", 7, LAB, 5, [
   ("Ask Claude to check the totals", "Does every line add up?"),
  ]), ' data-exmin="7"',
  notes="The image is site/alshaya-payment-certificate.png (fictional). One line amount does not equal "
-       "quantity times rate (line 4: 1,240 m at KWD 3.250 should be KWD 4,030.000; the image shows 4,300.000), "
+       "quantity times rate (line 4: 1,240 m² at KWD 3.250 should be KWD 4,030.000; the image shows 4,300.000), "
        "so the gross total is KWD 270 too high.\n\n"
        "Point: Claude can read a picture of a table, which saves retyping. It still needs to be asked to check.")
 
@@ -251,9 +248,9 @@ add("l15", "L1.5 · Screenshot", task("L1.5", "Read a screenshot", 7, LAB, 5, [
 add("sec4", "04 · Get work back", section("04", "Artifacts and Files"))
 
 add("artifacts", "Artifacts vs files", comparison("Two kinds of <span class=\"hl\">finished work</span>",
- "Artifact", "An interactive page inside the chat: a calculator, a dashboard, a chart. Use it, change it, share it.",
- "File", "A real Word, Excel or PowerPoint file you download, edit and send like any other file.",
- "Say which one you want in <b>Expectations</b>: “as an interactive calculator” or “as a .docx file”."),
+ "Artifact", "An interactive page in the chat: a calculator, a dashboard.",
+ "File", "A real Word, Excel or PowerPoint file to download.",
+ "Name it in <b>Expectations</b>: “interactive calculator” or “.docx file”."),
  notes="Artifacts appear in a panel next to the chat. Files appear as a download card in the chat. Both "
        "come from the same kind of prompt; the difference is what you ask for in Expectations.")
 
@@ -298,7 +295,7 @@ add("close", "Wrap", bullets("Today you made", "Real work, <span class=\"hl\">fr
   "A <b>checked summary</b> of a report",
   "Answers from a <b>spreadsheet</b> and a <b>screenshot</b>",
   "A <b>calculator</b>, a <b>dashboard</b>, a <b>deck</b> and a <b>Word file</b>",
- ], footer="Tomorrow: make Claude remember you, and repeat your work."),
+ ], footer="Tomorrow: make the AI remember you, and repeat your work."),
  notes="Quick round: each trainee names the one thing they will try at work this week.")
 
 add("impl", "Implementation hour", bullets("4:00 to 5:00 PM · with Ahmad Maher", "Implementation hour", [
