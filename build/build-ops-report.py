@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Quarterly Property Operations Report — synthetic training document.
    Contains FIVE deliberately planted faults for the Day 1 verification exercise.
-   See build-ops-report-answer-key.md for the list."""
+   See instructor/coded-alshaya-day-1-answer-key.html for the list."""
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.units import mm
 from reportlab.lib import colors
@@ -10,7 +10,8 @@ from reportlab.lib.enums import TA_JUSTIFY
 from reportlab.platypus import (SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle,
                                 KeepTogether)
 
-OUT = "/Users/ayaalsaqaf/codedxalshaya/site/alshaya-quarterly-operations-report.pdf"
+import pathlib
+OUT = str(pathlib.Path(__file__).resolve().parent.parent / "site" / "alshaya-quarterly-operations-report.pdf")
 
 INK   = colors.HexColor("#1A1A1A")
 MUTED = colors.HexColor("#5A5A5A")

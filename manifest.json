@@ -4,68 +4,174 @@
   "client": "Alshaya Property Development Co. & Al-Injaz Contracting Company",
   "audience": "client",
   "instructor": "Ali Taqi",
-  "dates": "Tuesday 1 – Thursday 3 September 2026",
-  "timing": "09:00 – 13:00 daily",
+  "dates": "Tuesday 22 – Thursday 24 December 2026",
+  "timing": "1:00 – 5:00 PM Kuwait time daily (1:00 – 4:00 PM teaching, 4:00 – 5:00 PM implementation hour)",
   "duration": "3 days · 4 hours daily · 12 hours total",
   "location": "CODED Campus, Kuwait",
-  "participants": "Up to 10 trainees",
+  "participants": "12 trainees, mixed departments · 6 pairs on Day 3",
   "format": "In-person",
   "level": "Beginner-friendly · no coding required",
-
   "branding": {
     "mode": "partner",
     "partner_name": "Alshaya",
     "partner_logo": null,
     "_logo_note": "No Alshaya logo supplied — hero/footer use a Manrope wordmark. Drop a PNG/SVG in and swap the .partner-mark span for an <img> to upgrade.",
     "red_ramp": {
-      "maroon": "#5D181A", "mid": "#8B1E2A", "crimson": "#C8324A", "rose": "#E0566E", "rose_lt": "#EC8B9C"
+      "maroon": "#5D181A",
+      "mid": "#8B1E2A",
+      "crimson": "#C8324A",
+      "rose": "#E0566E",
+      "rose_lt": "#EC8B9C"
     }
   },
-
   "deliverables": {
-    "landing": true, "day_pages": true,
-    "decks": "pending — trainee supplying slides",
-    "trainee_labs": "pending", "instructor_labs": "pending",
-    "presenter_notes": "pending", "answer_key": "pending",
-    "lab_walkthrough": "pending", "instructor_solutions": "pending",
-    "cheat_sheet": "pending", "practice_quiz": "pending",
-    "exam": "pending", "facilitator_kit": "pending", "workshop_index": "pending"
+    "landing": true,
+    "day_pages": true,
+    "decks": "33 / 32 / 21 slides",
+    "trainee_labs": "10 / 8 / 8 tasks",
+    "speaker_notes": "in decks (press N)",
+    "answer_keys": "instructor/",
+    "map_key": "instructor/coded-alshaya-map-test-key.html"
   },
-
   "days": [
-    { "n": 1, "title": "AI Quickstart & The Art of Prompting",
+    {
+      "n": 1,
+      "title": "Chat",
       "topics": [
-        {"id":"t1","name":"Introduction to AI & LLMs"},
-        {"id":"t2","name":"First Hands-On Prompts"},
-        {"id":"t3","name":"The CTFT Framework"},
-        {"id":"t4","name":"Writing & Communication With AI"},
-        {"id":"t5","name":"Reviewing, Editing & Improving Outputs"},
-        {"id":"t6","name":"Research & Summaries"}
-      ], "lab_challenges": 6 },
-    { "n": 2, "title": "Presentations, Data & Prompt Libraries",
+        {
+          "id": "t1",
+          "name": "Welcome and three-day roadmap"
+        },
+        {
+          "id": "t2",
+          "name": "MAP pre-test"
+        },
+        {
+          "id": "t3",
+          "name": "Trained knowledge vs web search"
+        },
+        {
+          "id": "t4",
+          "name": "Describe it, draw it"
+        },
+        {
+          "id": "t5",
+          "name": "Goal, Context, Source, Expectations"
+        },
+        {
+          "id": "t6",
+          "name": "Uploading files: PDF, Excel, screenshot"
+        },
+        {
+          "id": "t7",
+          "name": "Artifacts and files: calculator, dashboard, deck, Word"
+        },
+        {
+          "id": "t8",
+          "name": "Implementation hour"
+        }
+      ],
+      "lab_tasks": 10
+    },
+    {
+      "n": 2,
+      "title": "Beyond chat",
       "topics": [
-        {"id":"t1","name":"AI for Presentations"},
-        {"id":"t2","name":"Presentation Review & Discussion"},
-        {"id":"t3","name":"Advanced Gamma Features"},
-        {"id":"t4","name":"Data Analysis With AI"},
-        {"id":"t5","name":"Data-Analysis Best Practices"},
-        {"id":"t6","name":"Prompt Libraries & Templates"},
-        {"id":"t7","name":"Department-Specific Applications"}
-      ], "lab_challenges": 6 },
-    { "n": 3, "title": "The Capstone Project",
+        {
+          "id": "t1",
+          "name": "Recap"
+        },
+        {
+          "id": "t2",
+          "name": "Dictation vs voice chat"
+        },
+        {
+          "id": "t3",
+          "name": "Connectors and apps (demo only)"
+        },
+        {
+          "id": "t4",
+          "name": "Memory and instructions"
+        },
+        {
+          "id": "t5",
+          "name": "Projects"
+        },
+        {
+          "id": "t6",
+          "name": "Skills"
+        },
+        {
+          "id": "t7",
+          "name": "Finding existing skills"
+        },
+        {
+          "id": "t8",
+          "name": "Scheduled tasks"
+        },
+        {
+          "id": "t9",
+          "name": "Pull it together"
+        },
+        {
+          "id": "t10",
+          "name": "Implementation hour"
+        }
+      ],
+      "lab_tasks": 8
+    },
+    {
+      "n": 3,
+      "title": "Capstone",
       "topics": [
-        {"id":"t1","name":"Phase 0 — Planning"},
-        {"id":"t2","name":"Executive Briefing"},
-        {"id":"t3","name":"Gamma Presentation"},
-        {"id":"t4","name":"Data Visualisations"},
-        {"id":"t5","name":"Communication Package"},
-        {"id":"t6","name":"Final Presentation & Q&A"}
-      ], "lab_challenges": 0 }
+        {
+          "id": "t1",
+          "name": "MAP post-test"
+        },
+        {
+          "id": "t2",
+          "name": "Planning in pairs"
+        },
+        {
+          "id": "t3",
+          "name": "Executive brief (.docx)"
+        },
+        {
+          "id": "t4",
+          "name": "Dashboard or chart Artifact"
+        },
+        {
+          "id": "t5",
+          "name": "Slide deck (.pptx)"
+        },
+        {
+          "id": "t6",
+          "name": "Communication pack: email and FAQ"
+        },
+        {
+          "id": "t7",
+          "name": "Reusable skill or Project"
+        },
+        {
+          "id": "t8",
+          "name": "Presentations"
+        },
+        {
+          "id": "t9",
+          "name": "Implementation hour: 30-day plan, feedback, close"
+        }
+      ],
+      "lab_tasks": 8
+    }
   ],
-
   "deploy": {
-    "host": "netlify_dragdrop",
+    "host": "vercel",
+    "output_directory": "site",
     "day_page_filename": "coded-alshaya-day-<n>.html",
     "landing": "index.html"
-  }
+  },
+  "cohort": 4,
+  "implementation_lead": "Ahmad Maher",
+  "tool": "Claude · file creation on · no email or Office connectors",
+  "prompt_framework": "Goal · Context · Source · Expectations (Microsoft)"
 }

@@ -2,8 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Day 3 · The Capstone Project — CODED × Alshaya</title>
+<title>Day 3 · Capstone · CODED × Alshaya</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230A0507%22%2F%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%227%22%20fill%3D%22%23C8324A%22%2F%3E%3C%2Fsvg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -128,6 +129,12 @@ a:focus-visible{outline:2px solid var(--rose);outline-offset:3px;border-radius:4
 
 .cat-pill,.d-meta,.muted,.res-tag,.copy,.ros .time{font-family:var(--mono)}
 .cat-pill,.res-tag{letter-spacing:.05em}
+/* cohort 4: implementation hour + movable marker */
+.impl-panel{border-color:rgba(233,196,106,.35)!important;background:linear-gradient(180deg,rgba(233,196,106,.07),rgba(233,196,106,.015))!important}
+.impl-panel .ros .num{width:auto;min-width:44px;padding:0 7px;border-radius:13px;font-size:11px}
+.impl-panel .lead-by{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#E9C46A;margin:-4px 0 12px}
+.ros .move{display:inline-block;margin-left:8px;font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#E9C46A;border:1px dashed rgba(233,196,106,.6);border-radius:12px;padding:1px 8px;vertical-align:middle}
+
 </style>
 </head>
 <body>
@@ -138,14 +145,14 @@ a:focus-visible{outline:2px solid var(--rose);outline-offset:3px;border-radius:4
   <div class="wrap hero-wrap">
     <div class="d-hero h-d3">
       <div class="d-hero-top">
-        <span class="cat-pill"><span class="dot"></span> Day 3 · Deliver</span>
+        <span class="cat-pill"><span class="dot"></span> Day 3 · Capstone</span>
         <div class="d-logos"><span class="partner-mark">CODED × ALSHAYA</span></div>
       </div>
-      <h1>The Capstone Project</h1>
-      <p class="lede">Prove it: a 30-minute final assessment, then seven teams build a complete implementation package on the portfolio data — and present it. Certificates to close.</p>
+      <h1>Capstone: Build It, Then Present It</h1>
+      <p class="lede">The MAP post-test, then six pairs build a full work package with Claude from a scenario workbook or their own department's workflow, and present it.</p>
       <div class="d-meta">
-        <span><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4.5" width="18" height="17" rx="2.5"/><path d="M16 2.5v4M8 2.5v4M3 10h18"/></svg> Thursday 3 September 2026</span>
-        <span><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5l3 2"/></svg> 09:00 – 13:00</span>
+        <span><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4.5" width="18" height="17" rx="2.5"/><path d="M16 2.5v4M8 2.5v4M3 10h18"/></svg> Thursday 24 December 2026</span>
+        <span><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5l3 2"/></svg> 1:00 – 5:00 PM (Kuwait)</span>
         <span><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10.5c0 6.5-9 12.5-9 12.5s-9-6-9-12.5a9 9 0 0118 0z"/><circle cx="12" cy="10.5" r="3"/></svg> CODED Campus, Kuwait</span>
       </div>
     </div>
@@ -156,21 +163,27 @@ a:focus-visible{outline:2px solid var(--rose);outline-offset:3px;border-radius:4
       <div class="d-main">
         <section class="panel">
           <h2>Day brief</h2>
-          <p class="brief">No new tools today. The morning opens with the 30-minute final assessment — twenty questions on everything from Days 1 and 2, worked alone. Then the capstone: seven teams of two, each with its own scenario on the fictional portfolio, build a real implementation package — a one-page executive briefing, a five-to-six slide presentation in Claude Design or Gamma, a data analysis with two to three verified visualisations, and a communication package with reusable templates. Each team pitches for six minutes and takes a question. The last half hour is certificates and the group photo. The point is not a perfect deliverable — it is proving the workflow holds up under a deadline.</p>
+          <p class="brief">Today you use everything from Days 1 and 2 on one real piece of work. After the MAP post-test, you work in pairs: pick one of the seven scenario workbooks, or a real workflow from your own department with made-up data. Inside a capstone Project you build five deliverables: an executive brief as a Word file, a dashboard or chart Artifact with insights, a PowerPoint deck, a communication pack (internal email and FAQ), and one reusable skill or Project. One of you builds, the other checks every number. Each pair presents for about eight minutes. Each scenario workbook has one planted inconsistency: find it before it reaches your brief.</p>
         </section>
         <section class="panel">
-          <h2>Run of show</h2>
-          <p class="muted">A guide, not a script — timings flex to the room.</p>
+          <h2>Run of show · 1:00 to 4:00 PM</h2>
+          <p class="muted">Led by Ali Taqi. A guide, not a script: timings flex to the room.</p>
           <ol class="ros">
-<li><span class="num">1</span><div class="rc"><div class="rt"><b>Final assessment</b><span class="time">09:00</span></div><div class="rd">Thirty minutes covering Days 1 and 2, worked alone — notes allowed, AI is not. The same paper as Day 1; the link is on this page.</div></div></li>
-<li><span class="num">2</span><div class="rc"><div class="rt"><b>Phase 0 — Scenario &amp; plan</b><span class="time">09:30</span></div><div class="rd">Teams of two draw their scenario (S1–S7), review the data, and split builder and verifier roles. Lab T1.</div></div></li>
-<li><span class="num">3</span><div class="rc"><div class="rt"><b>Build block 1 — Briefing &amp; presentation</b><span class="time">09:40</span></div><div class="rd">Deliverable 1: the one-page executive briefing, every number verified (35 min, Lab T2). Deliverable 2: the 5–6 slide deck in Claude Design or Gamma (35 min, Lab T3).</div></div></li>
-<li class="is-brk"><span class="brk"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13v5a5 5 0 01-5 5H9a5 5 0 01-5-5z"/><path d="M17 9h2a2.5 2.5 0 010 5h-2"/></svg></span><div class="rc"><div class="rt"><b>Break</b><span class="time">10:50</span></div></div></li>
-<li><span class="num">4</span><div class="rc"><div class="rt"><b>Build block 2 — Analysis &amp; comms</b><span class="time">11:00</span></div><div class="rd">Deliverable 3: two to three charts with insights, one number per chart verified by hand (25 min, Lab T4). Deliverable 4: two communication items plus three prompt templates (15 min, Lab T5).</div></div></li>
-<li><span class="num">5</span><div class="rc"><div class="rt"><b>Assemble &amp; rehearse</b><span class="time">11:40</span></div><div class="rd">One run-through out loud, against the clock. Cut whatever does not earn its place. Lab T6.</div></div></li>
-<li><span class="num">6</span><div class="rc"><div class="rt"><b>Team presentations &amp; Q&amp;A</b><span class="time">11:45</span></div><div class="rd">Seven teams, six minutes each — title, problem, evidence, recommendation, implementation and cost, next steps — then one question from the room.</div></div></li>
-<li><span class="num">7</span><div class="rc"><div class="rt"><b>Certificates &amp; close</b><span class="time">12:30</span></div><div class="rd">Certificates of completion, the group photo, the workshop feedback survey, and what you are taking back to your desk on Sunday morning.</div></div></li>
+<li><span class="num">1</span><div class="rc"><div class="rt"><b>MAP post-test</b><span class="time">1:00 PM</span></div><div class="rd">30 minutes, alone, no Claude. The same check as Day 1.</div></div></li>
+<li><span class="num">2</span><div class="rc"><div class="rt"><b>Planning</b><span class="time">1:30 PM</span></div><div class="rd">Lab C3.1: six pairs; each picks one of the 7 scenario workbooks or a real workflow from their department, and splits the work.</div></div></li>
+<li><span class="num">3</span><div class="rc"><div class="rt"><b>Build with Claude</b><span class="time">1:45 PM</span></div><div class="rd">Labs C3.2 to C3.6: executive brief (.docx), dashboard or chart Artifact, slide deck (.pptx), communication pack, and one reusable skill or Project.</div></div></li>
+<li class="is-brk"><span class="brk"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13v5a5 5 0 01-5 5H9a5 5 0 01-5-5z"/><path d="M17 9h2a2.5 2.5 0 010 5h-2"/></svg></span><div class="rc"><div class="rt"><b>Break</b><span class="time">3:00 PM</span></div></div></li>
+<li><span class="num">4</span><div class="rc"><div class="rt"><b>Presentations</b><span class="time">3:10 PM</span></div><div class="rd">Lab C3.7: about 8 minutes per pair, then one question from the room.</div></div></li>
           </ol>
+        </section>
+        <section class="panel impl-panel">
+          <h2>Implementation hour · 4:00 to 5:00 PM</h2>
+          <p class="lead-by">Led by Ahmad Maher · hands-on</p>
+          <ol class="ros">
+<li><span class="num">4:00</span><div class="rc"><div class="rd">Write your 30-day plan: three tasks you will hand to Claude, with the Source file and the tool for each.</div></div></li><li><span class="num">4:20</span><div class="rc"><div class="rd">Ask Claude to turn the plan into a one-page Word file with a start date for each task.</div></div></li><li><span class="num">4:30</span><div class="rc"><div class="rd">Round the room: each trainee shares their first task.</div></div></li><li><span class="num">4:40</span><div class="rc"><div class="rd">Workshop feedback survey (about 5 minutes).</div></div></li><li><span class="num">4:50</span><div class="rc"><div class="rd">Close.</div></div></li>
+          </ol>
+          <p class="muted">Use sample or made-up data only, never real tenant, salary or contract records. The steps are the last task in the Day 3 lab.</p>
+          <a class="slides-btn" href="coded-alshaya-day-3-lab.html#t8"><span>Open the implementation-hour task</span> <span class="ar">→</span></a>
         </section>
       </div>
 
@@ -178,61 +191,42 @@ a:focus-visible{outline:2px solid var(--rose);outline-offset:3px;border-radius:4
         <section class="panel">
           <h3>What you'll leave able to do</h3>
           <ul class="leave">
-<li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg><span>Run a full AI-assisted workflow from brief to finished package.</span></li>
-<li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg><span>Write an executive briefing that leads with the recommendation.</span></li>
-<li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg><span>Turn a dataset into two to three charts that carry an argument.</span></li>
-<li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg><span>Present the work and defend it in Q&amp;A.</span></li>
+<li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg><span>Plan a piece of work and split it into builder and checker roles.</span></li><li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg><span>Produce a brief, a dashboard, a deck and a communication pack with Claude.</span></li><li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg><span>Turn a one-off piece of work into a reusable skill or Project.</span></li><li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg><span>Leave with a 30-day plan of three tasks to hand to Claude.</span></li>
           </ul>
         </section>
         <section class="panel">
           <h3>What we'll cover</h3>
-          <div class="chips">
-<span class="chip2">Final assessment</span>
-<span class="chip2">7 team scenarios</span>
-<span class="chip2">Builder &amp; verifier roles</span>
-<span class="chip2">Executive briefing</span>
-<span class="chip2">Claude Design / Gamma deck</span>
-<span class="chip2">2–3 verified charts</span>
-<span class="chip2">Comms package</span>
-<span class="chip2">Prompt templates</span>
-<span class="chip2">Team pitch &amp; Q&amp;A</span>
-<span class="chip2">Certificates</span>
-          </div>
+          <div class="chips"><span class="chip2">MAP post-test</span><span class="chip2">Pairs</span><span class="chip2">Scenario workbooks</span><span class="chip2">Your own workflow</span><span class="chip2">Executive brief</span><span class="chip2">Dashboard</span><span class="chip2">Slide deck</span><span class="chip2">Email and FAQ</span><span class="chip2">Skill or Project</span><span class="chip2">Presentations</span><span class="chip2">30-day plan</span></div>
         </section>
         <section class="panel cta-panel">
           <div class="cta-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
           <h3>Day 3 slides</h3>
-          <p>The Day 3 deck — the day at a glance, the deliverable specs, the timed build blocks, and the presentation rubric.</p>
+          <p>The capstone brief, the build blocks with timers, and the presentation running order. 21 slides.</p>
           <a class="slides-btn" href="coded-alshaya-day-3-deck.html"><span>Open the slides</span> <span class="ar">→</span></a>
         </section>
         <section class="panel cta-panel">
           <div class="cta-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v6.5L4.6 18A2 2 0 006.3 21h11.4a2 2 0 001.7-3L14 9.5V3"/><path d="M9 3h6M7.5 15h9"/></svg></div>
-          <h3>Day 3 capstone lab</h3>
-          <p>The capstone workspace — all seven scenario briefs, each with its own downloadable workbook, a checklist per deliverable, and the running order. Your notes save in your browser.</p>
+          <h3>Day 3 hands-on lab</h3>
+          <p>The seven scenarios, the five deliverables, the presentation outline and the 30-day plan.</p>
           <a class="slides-btn" href="coded-alshaya-day-3-lab.html"><span>Launch the lab</span> <span class="ar">→</span></a>
         </section>
-        <section class="panel cta-panel">
-          <div class="cta-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 01-2 2H6a2 2 0 01-2-2V6a2 2 0 012-2h9"/></svg></div>
-          <h3>Final assessment</h3>
-          <p>Thirty minutes covering Days 1 and 2, worked alone — notes allowed, AI is not. Runs at 09:00. It is the same paper you sat on Day 1.</p>
-          <a class="slides-btn" href="https://portal.joincoded.com/sv/alshaya-map-test-ai-in-workflow-post-map" target="_blank" rel="noopener"><span>Start the assessment</span> <span class="ar">→</span></a>
-        </section>
-        <section class="panel cta-panel">
-          <div class="cta-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div>
-          <h3>Workshop feedback</h3>
-          <p>A few minutes at the close of the day — the workshop overall, the topics covered, and the instructor. Your comments shape how the next one runs.</p>
-          <a class="slides-btn" href="https://portal.joincoded.com/sv/alshayaa-ai-for-workplace-final" target="_blank" rel="noopener"><span>Give feedback</span> <span class="ar">→</span></a>
-        </section>
+        <section class="panel cta-panel"><div class="cta-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 01-2 2H6a2 2 0 01-2-2V6a2 2 0 012-2h9"/></svg></div><h3>MAP post-test</h3><p>The same 30-minute check as Day 1, at 1:00 PM before the capstone. Not graded.</p><a class="slides-btn" href="https://portal.joincoded.com/sv/alshaya-map-test-ai-in-workflow-post-map" target="_blank" rel="noopener"><span>Start the MAP post-test</span> <span class="ar">→</span></a></section><section class="panel cta-panel"><div class="cta-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 01-2 2H6a2 2 0 01-2-2V6a2 2 0 012-2h9"/></svg></div><h3>Workshop feedback</h3><p>About five minutes, in the implementation hour before we close. Your answers shape the next cohort.</p><a class="slides-btn" href="https://portal.joincoded.com/sv/alshayaa-ai-for-workplace-final" target="_blank" rel="noopener"><span>Open the feedback survey</span> <span class="ar">→</span></a></section>
         <section class="panel">
           <h3>Resources &amp; links</h3>
           <div class="res-list">
-<a class="res" href="coded-alshaya-day-1.html"><span class="res-ic"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 007 0l2-2a5 5 0 00-7-7l-1 1"/><path d="M14 11a5 5 0 00-7 0l-2 2a5 5 0 007 7l1-1"/></svg></span><span class="res-nm">Day 1 · Prompt</span><span class="res-tag">Day plan</span></a>
-<a class="res" href="coded-alshaya-day-2.html"><span class="res-ic"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 007 0l2-2a5 5 0 00-7-7l-1 1"/><path d="M14 11a5 5 0 00-7 0l-2 2a5 5 0 007 7l1-1"/></svg></span><span class="res-nm">Day 2 · Produce</span><span class="res-tag">Day plan</span></a>
+<a class="res" href="coded-alshaya-day-1.html"><span class="res-ic"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 007 0l2-2a5 5 0 00-7-7l-1 1"/><path d="M14 11a5 5 0 00-7 0l-2 2a5 5 0 007 7l1-1"/></svg></span><span class="res-nm">Day 1 · Chat</span><span class="res-tag">Day plan</span></a>
+<a class="res" href="coded-alshaya-day-2.html"><span class="res-ic"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 007 0l2-2a5 5 0 00-7-7l-1 1"/><path d="M14 11a5 5 0 00-7 0l-2 2a5 5 0 007 7l1-1"/></svg></span><span class="res-nm">Day 2 · Beyond chat</span><span class="res-tag">Day plan</span></a>
 <a class="res" href="coded-alshaya-day-3-deck.html" target="_blank"><span class="res-ic"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 007 0l2-2a5 5 0 00-7-7l-1 1"/><path d="M14 11a5 5 0 00-7 0l-2 2a5 5 0 007 7l1-1"/></svg></span><span class="res-nm">Day 3 slide deck</span><span class="res-tag">Slides</span></a>
-<a class="res" href="coded-alshaya-day-3-lab.html"><span class="res-ic"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 007 0l2-2a5 5 0 00-7-7l-1 1"/><path d="M14 11a5 5 0 00-7 0l-2 2a5 5 0 007 7l1-1"/></svg></span><span class="res-nm">Day 3 capstone lab</span><span class="res-tag">Lab</span></a>
-<a class="res" href="coded-alshaya-day-3-lab.html#t1"><span class="res-ic"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 007 0l2-2a5 5 0 00-7-7l-1 1"/><path d="M14 11a5 5 0 00-7 0l-2 2a5 5 0 007 7l1-1"/></svg></span><span class="res-nm">Scenario workbooks S1–S7 — one per team</span><span class="res-tag">XLSX · In the lab</span></a>
-<a class="res" href="https://portal.joincoded.com/sv/alshaya-map-test-ai-in-workflow-post-map" target="_blank" rel="noopener"><span class="res-ic"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 007 0l2-2a5 5 0 00-7-7l-1 1"/><path d="M14 11a5 5 0 00-7 0l-2 2a5 5 0 007 7l1-1"/></svg></span><span class="res-nm">Final assessment</span><span class="res-tag">30 min · 09:00</span></a>
-<a class="res" href="https://portal.joincoded.com/sv/alshayaa-ai-for-workplace-final" target="_blank" rel="noopener"><span class="res-ic"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 007 0l2-2a5 5 0 00-7-7l-1 1"/><path d="M14 11a5 5 0 00-7 0l-2 2a5 5 0 007 7l1-1"/></svg></span><span class="res-nm">Workshop feedback survey</span><span class="res-tag">Survey · 12:30</span></a>
+<a class="res" href="coded-alshaya-day-3-lab.html"><span class="res-ic"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 007 0l2-2a5 5 0 00-7-7l-1 1"/><path d="M14 11a5 5 0 00-7 0l-2 2a5 5 0 007 7l1-1"/></svg></span><span class="res-nm">Day 3 hands-on lab</span><span class="res-tag">Lab</span></a>
+<a class="res" href="https://portal.joincoded.com/sv/alshaya-map-test-ai-in-workflow-post-map" target="_blank" rel="noopener"><span class="res-ic"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 007 0l2-2a5 5 0 00-7-7l-1 1"/><path d="M14 11a5 5 0 00-7 0l-2 2a5 5 0 007 7l1-1"/></svg></span><span class="res-nm">MAP post-test</span><span class="res-tag">30 min · 1:00 PM</span></a>
+<a class="res" href="https://portal.joincoded.com/sv/alshayaa-ai-for-workplace-final" target="_blank" rel="noopener"><span class="res-ic"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 007 0l2-2a5 5 0 00-7-7l-1 1"/><path d="M14 11a5 5 0 00-7 0l-2 2a5 5 0 007 7l1-1"/></svg></span><span class="res-nm">Workshop feedback survey</span><span class="res-tag">Before you leave</span></a>
+<a class="res" href="alshaya-capstone-s1.xlsx" download><span class="res-ic"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 007 0l2-2a5 5 0 00-7-7l-1 1"/><path d="M14 11a5 5 0 00-7 0l-2 2a5 5 0 007 7l1-1"/></svg></span><span class="res-nm">Scenario workbook S1</span><span class="res-tag">Excel</span></a>
+<a class="res" href="alshaya-capstone-s2.xlsx" download><span class="res-ic"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 007 0l2-2a5 5 0 00-7-7l-1 1"/><path d="M14 11a5 5 0 00-7 0l-2 2a5 5 0 007 7l1-1"/></svg></span><span class="res-nm">Scenario workbook S2</span><span class="res-tag">Excel</span></a>
+<a class="res" href="alshaya-capstone-s3.xlsx" download><span class="res-ic"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 007 0l2-2a5 5 0 00-7-7l-1 1"/><path d="M14 11a5 5 0 00-7 0l-2 2a5 5 0 007 7l1-1"/></svg></span><span class="res-nm">Scenario workbook S3</span><span class="res-tag">Excel</span></a>
+<a class="res" href="alshaya-capstone-s4.xlsx" download><span class="res-ic"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 007 0l2-2a5 5 0 00-7-7l-1 1"/><path d="M14 11a5 5 0 00-7 0l-2 2a5 5 0 007 7l1-1"/></svg></span><span class="res-nm">Scenario workbook S4</span><span class="res-tag">Excel</span></a>
+<a class="res" href="alshaya-capstone-s5.xlsx" download><span class="res-ic"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 007 0l2-2a5 5 0 00-7-7l-1 1"/><path d="M14 11a5 5 0 00-7 0l-2 2a5 5 0 007 7l1-1"/></svg></span><span class="res-nm">Scenario workbook S5</span><span class="res-tag">Excel</span></a>
+<a class="res" href="alshaya-capstone-s6.xlsx" download><span class="res-ic"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 007 0l2-2a5 5 0 00-7-7l-1 1"/><path d="M14 11a5 5 0 00-7 0l-2 2a5 5 0 007 7l1-1"/></svg></span><span class="res-nm">Scenario workbook S6</span><span class="res-tag">Excel</span></a>
+<a class="res" href="alshaya-capstone-s7.xlsx" download><span class="res-ic"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 007 0l2-2a5 5 0 00-7-7l-1 1"/><path d="M14 11a5 5 0 00-7 0l-2 2a5 5 0 007 7l1-1"/></svg></span><span class="res-nm">Scenario workbook S7</span><span class="res-tag">Excel</span></a>
 <a class="res" href="index.html"><span class="res-ic"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 007 0l2-2a5 5 0 00-7-7l-1 1"/><path d="M14 11a5 5 0 00-7 0l-2 2a5 5 0 007 7l1-1"/></svg></span><span class="res-nm">Programme overview</span><span class="res-tag">Overview</span></a>
           </div>
         </section>

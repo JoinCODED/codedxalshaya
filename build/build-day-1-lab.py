@@ -1,567 +1,291 @@
 # -*- coding: utf-8 -*-
-"""Day 1 trainee lab — same format as the CODED x Burgan Copilot lab
-   (rail + task runner + capture + localStorage), re-themed to CODED SPECIMEN
-   crimson and rewritten for Alshaya / Al-Injaz on Claude."""
-import json
+"""Day 1 trainee lab · Chat. Task N here = deck slide LN.y and deep link #tN.
+L1.1 to L1.9 run in the 1:00 to 4:00 PM block; task 10 is Ahmad's 4:00 to 5:00 PM implementation hour.
+L1.8 and L1.9 may move to the start of Day 2 if Day 1 runs long."""
+from lab_kit import *
 
-LOGOF = "/Users/ayaalsaqaf/Library/Application Support/Claude/local-agent-mode-sessions/skills-plugin/46c4e867-24f6-4e25-8db5-adecbebe4172/c097c4a3-d3ad-45b5-8472-60354fdb96eb/skills/workshop-builder/assets/coded-logo.txt"
-OUT   = "/Users/ayaalsaqaf/codedxalshaya/site/coded-alshaya-day-1-lab.html"
-LOGO  = open(LOGOF).read().strip()
-
-CLAUDE = "https://claude.ai/new"
+REPORT = {"label": "alshaya-quarterly-operations-report.pdf", "href": "alshaya-quarterly-operations-report.pdf",
+          "note": "Quarterly Property Operations Report. Five pages, fictional data, safe to upload."}
+DATA   = {"label": "alshaya-day-2-dataset.xlsx", "href": "alshaya-day-2-dataset.xlsx",
+          "note": "One workbook, six sheets: occupancy and income, maintenance log, budget against actual, "
+                  "employee survey, candidates. Every figure is invented, so it is safe to upload."}
+CERT   = {"label": "alshaya-payment-certificate.png", "href": "alshaya-payment-certificate.png",
+          "note": "A screenshot of a contractor's interim payment certificate. Fictional."}
+OPEN   = [{"label": "Open Claude", "href": CLAUDE, "note": "Start a new chat for each task."}]
 
 TASKS = [
 {
- "app": "Claude",
- "title": "L1.1 · First Contact",
- "scenario": "Your first useful result out of Claude, on your own laptop. This is a confidence exercise, "
-             "not a skills exercise — pick whichever starter appeals. (~8 min · Task Sheet 1)",
+ "app": "Claude · web search", "title": "L1.1 · With and without web search",
+ "scenario": "Claude answers from what it learned in training, or it searches the web first. You will ask the "
+             "same question both ways and see the difference. (~7 min)",
+ "launches": OPEN,
+ "roles": [
+   {"role": "Engineering", "text": "Ask about something that changes often in your field.",
+    "prompt": "What are the current prices of steel rebar and ready-mix concrete in Kuwait this month? Give sources."},
+   {"role": "HR", "text": "Ask about a recent rule or announcement.",
+    "prompt": "What changes to Kuwait labor or residency rules for private-sector employees were announced in the last three months? Give sources."},
+   {"role": "Finance", "text": "Ask about a figure that moves every week.",
+    "prompt": "What is the KWD to USD exchange rate this week, and has the Central Bank of Kuwait changed its discount rate recently? Give sources."},
+   {"role": "BD", "text": "Ask about something in the market right now.",
+    "prompt": "What new retail or mixed-use projects in Kuwait were announced or opened in the last three months? Give sources."},
+   {"role": "Admin", "text": "Ask about dates people plan around.",
+    "prompt": "What are the official public holidays in Kuwait for 2027? Give sources."},
+ ],
  "steps": [
-   "Open Claude and start a new chat.",
-   "Pick ONE starter below and tap it to copy, then run it.",
-   "Read the result: would you actually use it? That is the bar.",
-   "Turn to the person next to you and name one thing that surprised you."
+   "Turn web search OFF: the + button under the chat box, then Web search. If you do not see the switch, "
+   "start your prompt with “Answer only from what you already know. Do not search the web.”",
+   "Ask the question for your role (or your own question about this week).",
+   "Open a new chat, turn web search ON (or say “Search the web”), and ask the same question.",
+   "Compare: which answer is current, which shows sources, and did the first one admit it might be out of date?"
  ],
- "starters": [
-   "Explain [a term your department uses] in two sentences, like I am new here.",
-   "Draft a three-line message telling my team the 10am site walk moved to 11am.",
-   "Give me five ways to say \u201cthank you for your patience\u201d to a frustrated tenant.",
-   "Turn these rough notes into three clear bullet points: [paste your notes].",
-   "Rewrite this to sound more professional and polite: [paste your sentence].",
-   "Summarise what this email is asking me to do, in one line: [paste the email].",
-   "Suggest three subject lines for an email about [your topic].",
-   "Give me a checklist for [a routine task you do], so I do not miss a step."
- ],
- "expect": "One result on screen you would actually consider sending, and one sentence on what was "
-           "missing from it.",
- "stretch": "Steer it without rewriting your prompt: \u201cMake it shorter.\u201d \u2192 \u201cMake it warmer.\u201d "
-            "\u2192 \u201cNow write it for a tenant who has already complained twice.\u201d That is iterative prompting, early.",
- "boss": "Break it on purpose. Ask for a specific figure, date or regulation, get Claude to be confidently "
-         "wrong, and catch it. Bring what you found to the debrief \u2014 the hallucination lesson, discovered yourself."
+ "findings": [{"label": "Answer without search", "hint": "one line"},
+              {"label": "Answer with search", "hint": "one line + one source"}],
+ "expect": "Two answers side by side, and one sentence on which one you would trust and why.",
+ "stretch": "Open one of the sources Claude gave. Does the page really say what Claude said it says?"
 },
 {
- "app": "Claude",
- "title": "L1.2 · Build a CTFT Prompt",
- "scenario": "Pick one of two scenarios, both sample data. Read the stand-in document, then build a prompt "
-             "using all four CTFT ingredients \u2014 Context, Task, Format, Tone. Assemble it, run it, and compare "
-             "the result against the document: did it miss anything, or invent anything? (~12 min · Task Sheet 2)",
- "steps": [
-   "Choose Scenario A (leasing) or Scenario B (maintenance) in the tool below.",
-   "Read the stand-in document, then fill the four CTFT fields.",
-   "Press Assemble, press Copy, and open Claude with Test in Claude.",
-   "Paste Claude\u2019s answer into the capture box and flag anything missing or invented."
+ "app": "Claude · prompt framework", "title": "L1.2 · Fix a weak prompt",
+ "scenario": "Pick the weak prompt for your role. Rewrite it with all four parts of Microsoft's framework: "
+             "Goal, Context, Source, Expectations. Then run both and compare. (~10 min)",
+ "gcse": True,
+ "roles": [
+   {"role": "HR", "weak": "Write a job ad.",
+    "text": "You are hiring a Leasing Executive for a retail property. Use the candidate profile in the Day 2 dataset or "
+            "type three requirements yourself as the Source.",
+    "prompt": "Goal: a job advertisement for a Leasing Executive. Context: we are a property developer in Kuwait hiring for "
+              "a busy retail mall; the ad goes on LinkedIn. Source: the requirements below. [paste 3 to 5 requirements] "
+              "Expectations: under 200 words, a short intro, 5 bullet points for duties, 4 for requirements, professional "
+              "and friendly tone."},
+   {"role": "Finance", "weak": "Explain the budget variance.",
+    "text": "A department is over budget this quarter. Use the Budget vs Actual sheet in the Day 2 dataset, or paste three "
+            "lines of numbers, as the Source.",
+    "prompt": "Goal: a short explanation of the three largest budget variances. Context: I report to the finance manager, "
+              "who will ask why we are over budget. Source: the budget against actual figures below. [paste lines] "
+              "Expectations: a table with line, budget, actual, variance in KWD and %, then three bullet points in plain "
+              "English. Do not guess causes that are not in the data; mark them 'to confirm'."},
+   {"role": "BD", "weak": "Write an email to a potential tenant.",
+    "text": "A retail brand asked about a vacant unit. Make up the unit details or use [PROPERTY A] from the report.",
+    "prompt": "Goal: a reply email to a retail brand asking about a vacant ground-floor unit. Context: I work in business "
+              "development; this is our first reply and we want a site visit. Source: unit facts below. [paste size, "
+              "rent, location, availability date] Expectations: under 150 words, warm and professional, end with two "
+              "proposed visit times."},
+   {"role": "Engineering", "weak": "Write a site report.",
+    "text": "You visited a site today. Type five rough notes as the Source (progress, one delay, one safety point).",
+    "prompt": "Goal: a daily site report. Context: I am the site engineer; the project manager reads it every evening. "
+              "Source: my notes below. [paste notes] Expectations: headings for Progress, Delays, Safety, Next steps; "
+              "bullet points; no more than one page; flag anything that needs a decision."},
+   {"role": "Admin", "weak": "Write a meeting invite.",
+    "text": "You are organizing a quarterly review meeting. Make up the date, room and attendees.",
+    "prompt": "Goal: a meeting invitation for the quarterly operations review. Context: department heads attend; some "
+              "need to send figures before the meeting. Source: the details below. [paste date, time, room, agenda items] "
+              "Expectations: subject line plus a short message under 120 words, a 4-item agenda, and a clear deadline "
+              "for sending figures."},
  ],
- "widget": """<div class="lw-tabs"><button class="lw-tab on" data-sc="a">Scenario A · Leasing</button><button class="lw-tab" data-sc="b">Scenario B · Maintenance</button></div>
-<div class="lw-job"><span data-sc="a"><b>Your job:</b> using CTFT, get Claude to draft a one-page leasing update for the regional director with a clear recommendation.</span><span data-sc="b" hidden><b>Your job:</b> using CTFT, get Claude to draft a tenant-facing notice about the maintenance backlog \u2014 honest, calm, and specific.</span></div>
-<div class="lw-doc"><pre class="lw-pre" data-sc="a">LEASING UPDATE \u2014 Stand-in document (sample data)
-
-PROPERTY: [PROPERTY A] \u2014 retail centre, 48 units, opened 2019.
-PERIOD: Quarter just closed.
-
-KEY FACTS
-- Occupancy: 75% (36 of 48 units let). Down from 83% same quarter last year.
-- 12 units vacant. 5 have been vacant more than 9 months.
-- 3 leases expiring within 90 days; 2 tenants have not responded to renewal outreach.
-- Average rent achieved: KWD 11.40/sqm, against an KWD 13.00 asking rate.
-- Footfall down 8% year on year; two anchor tenants report flat sales.
-- One new signing this quarter: a food-and-beverage operator, 240 sqm, 5-year term.
-- Marketing spend for the quarter came in 18% under budget.
-
-MANAGEMENT NARRATIVE
-"The vacancy is concentrated in the upper floor. We expect the F&amp;B signing to lift
-footfall and support upper-floor leasing from next quarter."
-
-LEASING MANAGER RECOMMENDATION
-Hold the asking rate. Redirect unspent marketing budget to upper-floor incentives.</pre><pre class="lw-pre" data-sc="b" hidden>MAINTENANCE BACKLOG \u2014 Stand-in document (sample data)
-
-SITE: [PROPERTY B] \u2014 mixed-use building, 14 floors, 62 tenancies.
-PERIOD: Month just closed.
-
-KEY FACTS
-- 40 open maintenance tickets. 11 are older than 30 days.
-- Breakdown: 17 HVAC, 9 plumbing, 7 lifts, 5 lighting, 2 other.
-- The north lift has failed 4 times this month; parts are on 3-week lead time.
-- Average time to close a ticket: 12 days, against a 5-day service standard.
-- Two contractors are behind schedule; one has not been on site in 8 days.
-- Tenant complaints logged this month: 23, up from 9 last month.
-- Budget: 62% of the annual maintenance budget spent, with 5 months remaining.
-
-TENANT SENTIMENT
-Three tenants have escalated in writing. One has asked about a rent concession.
-
-FACILITIES MANAGER NOTE
-Lift parts ordered. Contractor performance meeting scheduled. Backlog plan needed
-for the operations director by Thursday.</pre></div>
-<div class="lw-fields">
-<input id="lwC" placeholder="Context (C) — your role + the situation, using the document">
-<input id="lwT" placeholder="Task (T) — the one thing Claude should produce">
-<input id="lwF" placeholder="Format (F) — length, structure, sections">
-<input id="lwTo" placeholder="Tone (T) — the voice + any guardrails">
-<div class="lw-row"><button class="lw-btn" id="lwBuild">Assemble the prompt ↓</button><button class="lw-btn ghost" id="lwCopy">Copy</button><span class="lw-hint" id="lwCopyHint"></span></div>
-<textarea class="lw-out" id="lwOut" readonly placeholder="Your assembled CTFT prompt appears here — Copy it, then Test in Claude."></textarea>
-<div class="lw-row"><a class="lw-test" href="__CLAUDE__" target="_blank" rel="noopener">Test in Claude ↗</a><span class="lw-hint" style="color:var(--ink-faint)">Paste the result in the capture box below to compare.</span></div>
-</div>""",
- "expect": "One assembled CTFT prompt, a result from Claude, and one sentence on how it matched \u2014 or "
-           "missed \u2014 the source document. Sample data only; never paste real tenant or contract figures.",
- "stretch": "Switch to the other scenario and build a second prompt from scratch, all four ingredients, "
-            "first try. Notice which ingredient changed the output most.",
- "boss": "Drop one ingredient on purpose. Run the same prompt with no Format, then with no Context. "
-         "Write down which omission did the most damage \u2014 that is the ingredient you must never skip."
+ "builder": True,
+ "steps": [
+   "Pick your role tab and read the weak prompt.",
+   "Run the weak prompt in Claude as it is. Keep that answer.",
+   "Fill the four builder fields, press Assemble, then Copy. Paste your Source text into Claude with it.",
+   "Run it in a new chat and compare the two answers."
+ ],
+ "expect": "Two answers to the same request, and one line on which part of the framework changed the result most.",
+ "stretch": "Remove one part (try Source first) and run it again. What did Claude invent to fill the gap?",
+ "challenge": "Write a framework prompt for a real task from your own week, then ask Claude: “What is missing "
+              "from my prompt? Ask me up to three questions before you answer.”"
 },
 {
- "app": "Claude",
- "title": "L1.3 · Draft a Professional Document",
- "scenario": "Take a real-shaped brief and produce something you would be comfortable sending. Draft it with "
-             "a full CTFT prompt, then edit it by hand. (~15 min · Task Sheet 3)",
+ "app": "Claude · PDF upload", "title": "L1.3 · Summarize the report, then find the faults",
+ "scenario": "A five-page quarterly report. First get a one-page summary. Then ask Claude to check the report "
+             "against itself: there are five planted mistakes. This is the 'always check Claude's work' task. (~10 min)",
+ "files": [REPORT], "launches": OPEN, "gcse": True,
  "steps": [
-   "Pick one brief below and tap it to copy \u2014 or use your own real task.",
-   "Write a full CTFT prompt for it. Do not skip Format or Tone.",
-   "Generate the draft, then edit by hand: fix the tone, check every fact and number, cut anything repeated.",
-   "Read your final version out loud once before you finish. If you stumble, so will the reader."
+   "Download the report and upload it to a new Claude chat (paperclip or drag and drop).",
+   "Ask for a one-page summary with Goal, Context, Source and Expectations.",
+   "Read the summary. Did Claude repeat anything that looks wrong?",
+   "Now ask Claude to check the report for mistakes: totals that do not add up, numbers that disagree between pages."
  ],
- "widget": """<div class="lw-tabs"><button class="lw-tab on" data-sc="a">Brief 1 · Staff memo</button><button class="lw-tab" data-sc="b">Brief 2 · Tenant notice</button><button class="lw-tab" data-sc="c">Brief 3 · Status update</button></div>
-<div class="lw-briefs">
-<pre class="lw-pre copyable" data-sc="a">BRIEF 1 — Staff memo (sample data)
-Tap to copy, then build your CTFT prompt around it.
-
-Starting the first of next month, the site office moves from Building 2 to
-Building 5, floor 3. Parking moves to the east lot. The move happens over one
-weekend; nobody should lose a working day. Staff need to pack their own desks by
-the Thursday before. IT will move equipment. Anyone needing accessible parking
-should contact facilities this week.
-
-Audience: all 60 site staff. Nobody has been told yet.</pre>
-<pre class="lw-pre copyable" data-sc="b" hidden>BRIEF 2 — Tenant notice (sample data)
-Tap to copy, then build your CTFT prompt around it.
-
-The north lift will be out of service Thursday, 9 AM to 12 PM, for a scheduled
-parts replacement. The south lift stays running. The north lift has already
-failed twice this month, so tenants are frustrated. Deliveries to floors 8–14
-should be rescheduled or routed through the south lift.
-
-Audience: all 62 tenancies. Tone matters — this is the third notice this month.</pre>
-<pre class="lw-pre copyable" data-sc="c" hidden>BRIEF 3 — Status update (sample data)
-Tap to copy, then build your CTFT prompt around it.
-
-Fit-out on the ground-floor unit is 3 weeks behind. Cause: a late joinery
-delivery, now on site. Revised handover is the end of next month. Cost impact is
-within contingency. The tenant has been told verbally but not in writing. The
-regional director wants a written position before the board pack goes out Friday.
-
-Audience: regional director. Short on time, dislikes surprises.</pre>
-</div>
-<div class="lw-row"><a class="lw-test" href="__CLAUDE__" target="_blank" rel="noopener">Open Claude ↗</a><span class="lw-hint" style="color:var(--ink-faint)">Paste your finished document in the capture box below.</span></div>""",
- "expect": "A document you would actually be comfortable sending, with every fact checked by you \u2014 not by Claude.",
- "stretch": "Ask Claude to critique its own draft: \u201cWhat is weak about this? What would a sceptical reader "
-            "push back on?\u201d Fix the two best points it raises.",
- "boss": "Write the version nobody wants to write: the same update, but the delay is now 8 weeks and it is "
-         "our fault. Own it, give a plan, promise nothing you cannot deliver, stay under 150 words."
+ "promptSteps": [
+   {"label": "Summarize",
+    "goal": "A one-page summary for the operations director: position, occupancy and income, costs, risks.",
+    "prompt": "Goal: a one-page summary of the attached quarterly report. Context: I brief the operations director "
+              "on Sunday. Source: the attached PDF only. Expectations: five short sections (overall position, "
+              "occupancy and income, costs, construction, risks), plain English, every number exactly as in the report."},
+   {"label": "Check",
+    "goal": "A list of every place where the report disagrees with itself.",
+    "prompt": "Check the report for errors. Recalculate every total and percentage, and compare each figure that "
+              "appears in more than one place. List every mismatch with the page, what the report says, and what it "
+              "should say. Do not fix anything you cannot prove from the report itself.",
+    "findings": [{"label": "Fault 1", "hint": "page + what is wrong"}, {"label": "Fault 2", "hint": ""},
+                 {"label": "Fault 3", "hint": ""}, {"label": "Fault 4", "hint": ""}, {"label": "Fault 5", "hint": ""}]},
+ ],
+ "expect": "A summary, plus the faults you found and checked yourself against the PDF. Did the summary repeat any of them?",
+ "stretch": "Ask Claude to cite the page for every number in its summary, then spot-check two.",
 },
 {
- "app": "Claude",
- "title": "L1.4 · Rewrite It — Tone and Length",
- "scenario": "You already have a draft. Now change it without starting over. This is the move you will use "
-             "more than any other. (~10 min)",
- "steps": [
-   "Copy the clunky paragraph below into Claude.",
-   "Run each rewrite command in turn, in the SAME conversation. Do not start a new chat.",
-   "Notice what survives every version \u2014 that is the actual message.",
-   "Paste the version you would send into the capture box."
+ "app": "Claude · Excel upload", "title": "L1.4 · Ask questions of a spreadsheet",
+ "scenario": "Upload the workbook and ask it questions, like you would ask a colleague who knows the file. (~8 min)",
+ "dataset": dict(DATA, head=["Month", "Property", "Units", "Units Let", "Occupancy %", "Monthly Rent (KWD)", "Collection %"],
+                 rows=[["2026-01", "[PROPERTY A]", "48", "40", "83.3", "179,640", "98.1"],
+                       ["2026-06", "[PROPERTY B]", "62", "56", "90.3", "217,504", "96.8"]],
+                 more="Occupancy & Income sheet shown. Five more sheets in the workbook."),
+ "launches": OPEN,
+ "roles": [
+   {"role": "Finance", "text": "Use the Budget vs Actual sheet.",
+    "prompt": "Using the Budget vs Actual sheet: which three lines are furthest over budget in KWD, and by what percentage? Show the rows you used."},
+   {"role": "Engineering", "text": "Use the Maintenance Log sheet.",
+    "prompt": "Using the Maintenance Log sheet: how many high-priority tickets are still open, which property has the most, and which open ticket is oldest? Show the rows you used."},
+   {"role": "BD", "text": "Use the Occupancy & Income sheet.",
+    "prompt": "Using the Occupancy & Income sheet: which property lost the most occupancy between January and June, and how much monthly rent does that represent? Show your working."},
+   {"role": "HR", "text": "Use the Employee Survey sheet.",
+    "prompt": "Using the Employee Survey sheet: which department has the lowest average satisfaction score, and which survey question scores lowest across the company?"},
+   {"role": "Admin", "text": "Use any sheet you like.",
+    "prompt": "Describe each sheet in this workbook in one line: what it holds, how many rows, and the date range."},
  ],
- "prompt": "Please be advised that with reference to the aforementioned maintenance matter previously "
-           "raised, it has been determined following an internal review that the necessary remedial works "
-           "will be undertaken in due course, and it is anticipated that the situation will be resolved "
-           "within a reasonable timeframe, subject to contractor availability and the receipt of the "
-           "required parts, and we thank you for your continued patience in this regard.",
- "widget": """<div class="lw-job"><b>Run these in order, same chat:</b></div>
-<div class="lw-starters">
-<div class="prompt st-prompt" data-p="Rewrite this in plain English. Same facts, half the length."><span class="copy-tag">tap to copy</span>Rewrite this in plain English. Same facts, half the length.</div>
-<div class="prompt st-prompt" data-p="Now cut it to three bullet points."><span class="copy-tag">tap to copy</span>Now cut it to three bullet points.</div>
-<div class="prompt st-prompt" data-p="Now make it warmer — this goes to a tenant who has already complained twice."><span class="copy-tag">tap to copy</span>Now make it warmer — this goes to a tenant who has already complained twice.</div>
-<div class="prompt st-prompt" data-p="Now make it formal — this version goes in the file as the written record."><span class="copy-tag">tap to copy</span>Now make it formal — this version goes in the file as the written record.</div>
-<div class="prompt st-prompt" data-p="Say the whole thing in one sentence."><span class="copy-tag">tap to copy</span>Say the whole thing in one sentence.</div>
-<div class="prompt st-prompt" data-p="Give me a version I could send as an SMS, under 160 characters."><span class="copy-tag">tap to copy</span>Give me a version I could send as an SMS, under 160 characters.</div>
-</div>
-<div class="lw-row" style="margin-top:14px"><a class="lw-test" href="__CLAUDE__" target="_blank" rel="noopener">Open Claude ↗</a></div>""",
- "expect": "Six versions of one paragraph, and a clear view of which one you would actually send \u2014 and to whom.",
- "stretch": "Go too far on purpose: \u201cMake it half as long\u201d three times in a row. Find the point where it "
-            "stops being useful. That edge is worth knowing.",
- "boss": "Reverse it. Take your one-sentence version and ask Claude to expand it back into a formal letter. "
-         "Compare it to the original paragraph \u2014 what did it invent to fill the space?"
+ "steps": [
+   "Download the workbook and upload it to a new chat.",
+   "Ask the question for your role, then two follow-up questions of your own.",
+   "Open the workbook yourself and check one of Claude's numbers."
+ ],
+ "findings": [{"label": "A number Claude gave", "hint": "the question + the answer"},
+              {"label": "Did it match the sheet?", "hint": "yes / no + what you found"}],
+ "expect": "Three answers from the data and one number you confirmed yourself.",
+ "stretch": "Ask: “What in this data would worry a manager? List three things with the numbers.”"
 },
 {
- "app": "Claude",
- "title": "L1.5 · Tame the Thread",
- "scenario": "A long email thread you have been copied into. Find out what it actually says, what you owe "
-             "anyone, and draft the reply. (~10 min)",
+ "app": "Claude · image upload", "title": "L1.5 · Read a screenshot",
+ "scenario": "Someone sends you a screenshot of a table instead of the file. Claude can read the picture, so you do "
+             "not have to retype it. Then check the arithmetic. (~7 min)",
+ "files": [CERT], "launches": OPEN,
  "steps": [
-   "Tap the thread below to copy it.",
-   "Ask Claude for a summary in the shape you need \u2014 decisions, open questions, and who owns what.",
-   "Check the summary against the thread. Did it miss anything? Did it invent an owner?",
-   "Draft your reply, then rewrite it once for tone."
+   "Download the image and upload it to a new chat.",
+   "Ask Claude to turn the table into rows: item, unit, quantity, rate, amount.",
+   "Ask Claude to recalculate every line and the totals. Does everything add up?"
  ],
- "widget": """<div class="lw-briefs"><pre class="lw-pre copyable">EMAIL THREAD — Stand-in (sample data). Tap to copy.
-
-From: [FACILITIES], Mon 08:12
-Subject: Ground-floor unit — handover
-Joinery has landed on site. Fit-out team say they need 3 more weeks. I have not
-told the tenant a revised date yet. Can someone confirm the contingency position
-before I do?
-
-From: [FINANCE], Mon 09:40
-Re: Ground-floor unit — handover
-Contingency covers it, roughly KWD 18k of a KWD 25k allowance. But if it slips
-past the end of next month we are into the next budget period and I will need a
-variation. Please do not commit to a date without checking with me.
-
-From: [LEASING], Mon 11:05
-Re: Ground-floor unit — handover
-The tenant has already asked me twice. They have a fit-out crew booked and are
-paying for storage in the meantime. If we slip again they will ask for rent-free
-compensation — they hinted at two weeks' worth.
-
-From: [REGIONAL DIRECTOR], Mon 16:22
-Re: Ground-floor unit — handover
-I need a written position before the board pack goes out Friday. One page. What
-is the date, what does it cost, and who is accountable for the slip. Not a
-discussion — a position.
-
-From: [FACILITIES], Tue 07:55
-Re: Ground-floor unit — handover
-Contractor performance meeting is Wednesday. I will have a firm date after that.
-Can we hold the written position until Wednesday afternoon?</pre></div>
-<div class="lw-job" style="margin-top:14px"><b>Try this prompt:</b></div>
-<div class="prompt st-prompt" data-p="Summarise this email thread in five bullet points. List every decision that was actually made, every question still open, and who owns each action. Then tell me what I personally need to do and by when."><span class="copy-tag">tap to copy</span>Summarise this email thread in five bullet points. List every decision that was actually made, every question still open, and who owns each action. Then tell me what I personally need to do and by when.</div>
-<div class="lw-row"><a class="lw-test" href="__CLAUDE__" target="_blank" rel="noopener">Open Claude ↗</a></div>""",
- "expect": "A summary that correctly separates what was decided from what is still open \u2014 and a reply you "
-           "would send to the regional director.",
- "stretch": "Ask for the same thread summarised three ways: for the regional director, for finance, and for "
-            "the tenant. Same facts, three audiences. Notice what you would never say to the tenant.",
- "boss": "There is a trap in this thread \u2014 nobody has actually agreed a date, but it reads like they have. "
-         "Get Claude to state the revised handover date as if it were settled, catch it doing so, then rewrite "
-         "your prompt so it cannot make that mistake."
+ "prompt": "Read the attached payment certificate. Put the work items in a table with item, unit, quantity, rate and "
+           "amount. Then recalculate each amount (quantity x rate), the gross total, the 10% retention and the net "
+           "amount due. List any line or total that does not match.",
+ "findings": [{"label": "Anything that does not add up?", "hint": "line + correct figure"},
+              {"label": "Correct net amount due", "hint": "KWD"}],
+ "expect": "The table as text, and any arithmetic mistake found and checked by you.",
+ "stretch": "Ask for the corrected table as a downloadable Excel file.",
 },
 {
- "app": "Claude",
- "title": "L1.6 · Summarize and Verify",
- "scenario": "The last skill of the day, and the one that keeps you out of trouble. Summarise a five-page "
-             "operations report, then check the summary against the source \u2014 by hand. The report has "
-             "deliberate errors planted in it. (~12 min · Task Sheet 4)",
- "asset": {"href": "alshaya-quarterly-operations-report.pdf",
-           "label": "Download the report (PDF, 5 pages, sample data)"},
- "steps": [
-   "Download the Quarterly Property Operations Report above, then attach it to Claude. It is sample data \u2014 safe to upload.",
-   "Write a CTFT prompt asking for a one-page summary with key points and open questions.",
-   "Pick THREE facts or numbers from the summary and check each one against the report, by hand.",
-   "The report has deliberate mistakes in it. Find at least one and note which section it is in.",
-   "Note anything Claude got wrong, or quietly left out."
+ "app": "Claude · Artifact", "title": "L1.6 · Build a pricing calculator",
+ "scenario": "Ask Claude for an interactive calculator you can use again. It appears as an Artifact next to the chat. "
+             "Pick property or contracting. (~8 min)",
+ "launches": OPEN,
+ "roles": [
+   {"role": "Lease pricing", "text": "For leasing, BD and finance.",
+    "prompt": "Goal: an interactive lease pricing calculator. Context: our leasing team prices retail units for new "
+              "tenants. Source: use these inputs: unit area (m²), rent per m² per month (KWD), service charge per m² "
+              "(KWD), rent-free months, yearly rent increase (%), lease length (years). Expectations: build it as an "
+              "interactive Artifact. Show monthly rent, first-year cost after rent-free months, and total lease value, "
+              "with a small year-by-year table. KWD with 3 decimals."},
+   {"role": "Bid pricing", "text": "For engineering, contracting and procurement.",
+    "prompt": "Goal: an interactive bid pricing calculator. Context: our estimators price small fit-out works. Source: "
+              "inputs for materials, labor, equipment and subcontractors (KWD), overhead %, contingency % and profit "
+              "margin %. Expectations: build it as an interactive Artifact. Show each step and the final bid price, and "
+              "a warning if the margin is under 8%. KWD with 3 decimals."},
  ],
- "widget": """<div class="lw-job"><b>Two prompts to run, in order:</b></div>
-<div class="lw-starters">
-<div class="prompt st-prompt" data-p="Summarise this in one page: the position, the three biggest risks, and every open question. Use bullet points. Do not add anything that is not in the source."><span class="copy-tag">tap to copy</span>Summarise this in one page: the position, the three biggest risks, and every open question. Use bullet points. Do not add anything that is not in the source.</div>
-<div class="prompt st-prompt" data-p="List every number you used in that summary, next to the exact line you took it from."><span class="copy-tag">tap to copy</span>List every number you used in that summary, next to the exact line you took it from.</div>
-</div>
-<div class="lw-row" style="margin-top:14px"><a class="lw-test" href="__CLAUDE__" target="_blank" rel="noopener">Open Claude ↗</a></div>""",
- "expect": "A one-page summary, plus a short list of what you checked and what you found. There are five "
-           "planted faults in the report. Finding one is a pass. Finding three is very good.",
- "stretch": "That second prompt \u2014 asking it to cite the line for every number \u2014 is the single most useful "
-            "verification habit of the day. Run it on the summary you made in L1.5 too.",
- "boss": "Find all five. Then work out which one Claude stated most confidently while being wrong \u2014 "
-         "that is the one that would have reached the Board."
+ "steps": [
+   "Pick a tab and copy the prompt (or write your own with the four parts).",
+   "Run it. The calculator opens next to the chat.",
+   "Change two inputs and check one result with your phone's calculator.",
+   "Ask for one change, for example “Add a field for a one-off fit-out contribution.”"
+ ],
+ "expect": "A working calculator, one result you checked by hand, and one change you asked for.",
+ "stretch": "Ask Claude to explain each formula in the calculator in one line, so a colleague can trust it."
 },
+{
+ "app": "Claude · Artifact", "title": "L1.7 · Dashboard, chart and summary",
+ "scenario": "Same workbook as L1.4. This time ask for a small dashboard: three key numbers, one chart, and a short "
+             "written summary underneath. (~10 min)",
+ "files": [DATA], "launches": OPEN,
+ "roles": [
+   {"role": "Finance", "text": "Budget vs Actual.",
+    "prompt": "Build a dashboard Artifact from the Budget vs Actual sheet: total budget, total actual and total variance at the top; a bar chart of variance by line; then 3 bullet points summarizing what a finance manager should look at first."},
+   {"role": "Engineering", "text": "Maintenance Log.",
+    "prompt": "Build a dashboard Artifact from the Maintenance Log sheet: open tickets, high-priority open tickets and average days open at the top; a bar chart of open tickets by category; then 3 bullet points on where to act first."},
+   {"role": "BD", "text": "Occupancy & Income.",
+    "prompt": "Build a dashboard Artifact from the Occupancy & Income sheet: current occupancy, monthly rent and collection rate at the top; a line chart of occupancy by month for each property; then 3 bullet points for a leasing meeting."},
+   {"role": "HR", "text": "Employee Survey.",
+    "prompt": "Build a dashboard Artifact from the Employee Survey sheet: response count, average score and lowest-scoring department at the top; a bar chart of average score by department; then 3 bullet points for the HR manager."},
+   {"role": "Admin", "text": "Pick any sheet.",
+    "prompt": "Build a dashboard Artifact from the sheet I choose: three key numbers at the top, one clear chart, then 3 bullet points in plain English."},
+ ],
+ "steps": [
+   "Upload the workbook to a new chat (or continue your L1.4 chat).",
+   "Ask for the dashboard for your role.",
+   "Check the chart: does the biggest bar or the highest point match the sheet?",
+   "Ask for one change, for example a different chart type or a filter by property."
+ ],
+ "expect": "A dashboard with a chart and a written summary, and one figure on it you checked against the sheet.",
+ "stretch": "Ask Claude to export the summary and the chart data as an Excel file you can send."
+},
+{
+ "app": "Claude · PowerPoint file", "title": "L1.8 · Make a slide deck",
+ "scenario": "Turn the quarterly report into a short PowerPoint you can download and edit. If Day 1 runs long, "
+             "this task moves to the start of Day 2. (~10 min)",
+ "files": [REPORT], "launches": OPEN, "gcse": True,
+ "steps": [
+   "Go back to your L1.3 chat (Claude already has the report), or upload it again.",
+   "Ask for a 5-slide PowerPoint (.pptx) file. Say who will watch it and what each slide covers.",
+   "Download the file and open it.",
+   "Check two numbers against the report, and fix one slide by hand."
+ ],
+ "prompt": "Goal: a 5-slide PowerPoint presentation from the attached quarterly report. Context: I present to the "
+           "operations director for 10 minutes on Sunday. Source: the report only, and leave out the five faults we "
+           "found. Expectations: slides for position, occupancy and income, costs, risks, and next steps; a title and "
+           "no more than 4 bullet points per slide; create it as a downloadable .pptx file.",
+ "expect": "A .pptx file on your laptop, with numbers you checked and one slide you edited.",
+ "stretch": "Ask for speaker notes on every slide in the same file."
+},
+{
+ "app": "Claude · Word file", "title": "L1.9 · Make a Word document",
+ "scenario": "A real Word file you can download, edit and send, not a reply you copy out of the chat. If Day 1 runs "
+             "long, this task moves to the start of Day 2. (~10 min)",
+ "launches": OPEN, "gcse": True,
+ "roles": [
+   {"role": "HR", "text": "A staff memo.",
+    "prompt": "Goal: a staff memo about the new working hours during Ramadan. Context: HR sends it to all office staff two weeks before. Source: hours 9:00 AM to 2:00 PM, Sunday to Thursday; site teams follow their project schedule. Expectations: one page, headings, plain English, create it as a downloadable .docx file."},
+   {"role": "Finance", "text": "A payment reminder.",
+    "prompt": "Goal: a second payment reminder letter. Context: the tenant is 45 days late; finance sends it. Source: tenant [UNIT 12], amount KWD 4,250.000, due 1 November 2026. Expectations: formal, firm, under 200 words, with space for a signature, as a downloadable .docx file."},
+   {"role": "BD", "text": "A one-page proposal.",
+    "prompt": "Goal: a one-page leasing proposal. Context: a coffee brand wants a 120 m² ground-floor unit. Source: rent KWD 18 per m² per month, 3-month rent-free period, 5-year lease. Expectations: headings for the offer, terms and next steps, as a downloadable .docx file."},
+   {"role": "Engineering", "text": "A method statement outline.",
+    "prompt": "Goal: a method statement outline for replacing a lift motor. Context: facilities shares it with the contractor and the mall manager. Source: work at night, 3 nights, the north lift only. Expectations: headings for scope, sequence, safety, tenant notice and sign-off, as a downloadable .docx file."},
+   {"role": "Admin", "text": "A visitor notice.",
+    "prompt": "Goal: a notice for visitors about parking changes. Context: reception prints it and posts it at the entrance. Source: level B1 closed from 5 to 12 January for painting; use level B2. Expectations: large clear headings, under 120 words, English and Arabic, as a downloadable .docx file."},
+ ],
+ "steps": [
+   "Pick your role and copy the prompt (or use a real document from your week, with sample details).",
+   "Run it. If Claude answers in the chat instead, reply: “Create this as a downloadable Word (.docx) file.”",
+   "Download and open the file in Word.",
+   "Check every fact before you would send it."
+ ],
+ "expect": "A .docx file you could send after your own check.",
+ "stretch": "Ask Claude to add your department's standard headings and a table, then download the new version."
+},
+{
+ "app": "Implementation hour · with Ahmad", "title": "Implementation hour · Your own task",
+ "scenario": "4:00 to 5:00 PM, led by Ahmad Maher. Take one manual task from your own week and hand it to Claude, "
+             "start to finish. Use sample or made-up data, never real tenant, salary or contract records.",
+ "launches": OPEN, "builder": True,
+ "steps": [
+   "List three manual tasks you did this week that took more than 30 minutes each.",
+   "Pick the one that repeats most often.",
+   "Write a Goal, Context, Source, Expectations prompt for it in the builder below.",
+   "Make a sample version of the file or text it needs, and run the prompt.",
+   "Ask for a finished file or Artifact (a .docx, .xlsx, .pptx, a calculator or a dashboard). Keep the prompt for Day 2."
+ ],
+ "findings": [{"label": "Manual task 1", "hint": "what + how long"}, {"label": "Manual task 2", "hint": ""},
+              {"label": "Manual task 3", "hint": ""}, {"label": "The file or Artifact you made", "hint": ""}],
+ "expect": "Three tasks listed, one prompt written, and one file or Artifact produced. Tomorrow you turn this prompt "
+           "into a Project and a skill.",
+}
 ]
 
-for t in TASKS:
-    if "widget" in t: t["widget"] = t["widget"].replace("__CLAUDE__", CLAUDE)
-
-CSS = """
-:root{
-  --base:#0A0507; --base2:#070406; --surf:#150A0D; --surf2:#1C0E12;
-  --card:#130A0C; --card-2:#190E11; --raise:#241019; --panel:#120A0C;
-  --maroon:#5D181A; --mid:#8B1E2A; --crimson:#C8324A; --rose:#E0566E; --rose-lt:#EC8B9C;
-  --gold:#E9C46A; --gold-lt:#F5DFA8;
-  --ink:#F5F0F1; --ink-dim:#AEA2A5; --ink-faint:#76696C;
-  --w:#fff; --w8:rgba(255,255,255,.82); --w7:rgba(255,255,255,.7); --w6:rgba(255,255,255,.58);
-  --w5:rgba(255,255,255,.46); --w4:rgba(255,255,255,.34); --w3:rgba(255,255,255,.3);
-  --w2:rgba(255,255,255,.16); --w1:rgba(255,255,255,.09); --w06:rgba(255,255,255,.06);
-  --line:rgba(255,255,255,.08); --line-2:rgba(255,255,255,.14);
-  --green:#3DC873; --green-lt:#8FE6AE; --green-bg:rgba(61,200,115,.12); --green-bd:rgba(61,200,115,.4);
-  --amber:#E9C46A; --ac-cyan:#6FCFE4;
-  --f:'Manrope',system-ui,sans-serif; --mf:'Manrope',system-ui,sans-serif;
-  --mono:'Space Mono',ui-monospace,monospace;
-}
-*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{background:radial-gradient(1100px 640px at 85% -8%,rgba(200,50,74,.12),transparent 60%),var(--base);
-  color:var(--ink);font-family:var(--f);-webkit-font-smoothing:antialiased;line-height:1.5;
-  overflow-x:hidden;display:flex;min-height:100vh}
-a{color:inherit;text-decoration:none}
-a:focus-visible,button:focus-visible{outline:2px solid var(--rose);outline-offset:3px;border-radius:4px}
-
-/* left rail */
-#rail{width:290px;flex:none;border-right:1px solid var(--line);background:var(--base2);
-  display:flex;flex-direction:column;height:100vh;position:sticky;top:0}
-.rail-brand{padding:20px 22px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:11px}
-.rail-brand .coded-logo{height:16px}
-.rail-brand .x{color:var(--ink-faint);font-size:11px}
-.rail-brand .partner{font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--ink)}
-.day-chip{margin:16px 22px 0;display:inline-flex;align-self:flex-start;font-family:var(--mono);font-size:11px;font-weight:700;
-  letter-spacing:.12em;text-transform:uppercase;color:var(--rose-lt);background:rgba(200,50,74,.1);
-  border:1px solid rgba(200,50,74,.3);border-radius:999px;padding:6px 12px}
-.prog-wrap{margin:16px 22px 6px}
-.prog-bar{height:6px;border-radius:3px;background:var(--w06);overflow:hidden}
-.prog-fill{height:100%;width:0;background:linear-gradient(90deg,var(--rose),var(--crimson));transition:width .3s}
-.prog-label{font-family:var(--mono);font-size:11px;color:var(--ink-faint);margin-top:7px}
-#navList{flex:1;overflow-y:auto;padding:12px}
-.nav-item{display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:10px;cursor:pointer;transition:background .15s;margin-bottom:3px}
-.nav-item:hover{background:var(--w06)}
-.nav-item.active{background:rgba(200,50,74,.12);border:1px solid rgba(200,50,74,.25)}
-.nav-item .ni-n{flex:none;width:24px;height:24px;border-radius:7px;background:var(--w06);border:1px solid var(--w1);
-  font-family:var(--mono);font-size:11px;font-weight:700;color:var(--rose-lt);display:flex;align-items:center;justify-content:center}
-.nav-item.done .ni-n{background:var(--green-bg);border-color:var(--green-bd);color:var(--green-lt)}
-.nav-item .ni-t{font-size:13px;font-weight:600;color:var(--ink);line-height:1.3}
-.rail-foot{padding:14px 18px;border-top:1px solid var(--line);display:flex;gap:10px}
-.rail-foot button{flex:1;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
-  padding:9px;border-radius:8px;border:1px solid var(--w1);background:var(--w06);color:var(--ink-dim);cursor:pointer}
-.rail-foot button:hover{color:var(--ink)}
-@media(max-width:820px){#rail{position:fixed;left:-300px;z-index:50;transition:left .2s}#rail.open{left:0}}
-
-/* main */
-#main{flex:1;min-width:0;display:flex;flex-direction:column}
-#mtop{position:sticky;top:0;z-index:20;background:rgba(10,5,7,.9);backdrop-filter:blur(16px);
-  border-bottom:1px solid var(--line);padding:14px 28px;display:flex;align-items:center;gap:14px}
-#mtop .back{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:700;color:var(--ink-dim);
-  background:var(--w06);border:1px solid var(--w1);border-radius:8px;padding:7px 11px}
-#mtop .back:hover{color:var(--ink)}
-#mtop .ham{display:none}
-@media(max-width:820px){#mtop .ham{display:inline-flex;background:var(--w06);border:1px solid var(--w1);border-radius:8px;padding:8px;cursor:pointer;color:var(--ink)}}
-#mtop .crumb{font-family:var(--mono);font-size:12px;color:var(--ink-faint);flex:1}
-#mtop .mnav{display:flex;gap:8px}
-#mtop .mnav button{width:34px;height:34px;border-radius:8px;border:1px solid var(--w1);background:var(--w06);color:var(--ink-dim);cursor:pointer}
-#mtop .mnav button:hover{color:var(--ink)}
-
-#view{max-width:820px;margin:0 auto;padding:38px 28px 90px;width:100%}
-.task-tag{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;font-weight:700;
-  letter-spacing:.1em;text-transform:uppercase;color:var(--rose-lt);margin-bottom:14px}
-.task-tag .app{background:rgba(200,50,74,.14);border:1px solid rgba(200,50,74,.3);border-radius:6px;padding:3px 8px}
-h1.task-h{font-size:26px;font-weight:800;letter-spacing:-.3px;margin-bottom:12px}
-.scn{font-size:15px;line-height:1.65;color:var(--ink-dim);margin-bottom:24px}
-
-.step-card{background:linear-gradient(180deg,var(--surf2),var(--surf));border:1px solid var(--w1);border-radius:14px;padding:22px 24px;margin-bottom:18px}
-.step-card .sc-k{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--rose-lt);margin-bottom:12px}
-.step-card ol{margin:0;padding-left:20px}
-.step-card li{font-size:14.5px;color:var(--ink);line-height:1.55;margin-bottom:8px}
-.prompt{font-family:var(--mono);font-size:13px;color:var(--ink);background:rgba(0,0,0,.28);border:1px solid var(--w1);
-  border-radius:9px;padding:14px 16px;padding-right:74px;line-height:1.55;margin:14px 0;position:relative;cursor:pointer;transition:border-color .15s}
-.prompt:hover{border-color:rgba(200,50,74,.4)}
-.prompt .copy-tag{position:absolute;top:8px;right:10px;font-size:10px;color:var(--ink-faint);font-family:var(--mono)}
-.prompt.copied{border-color:var(--green-bd)}
-.prompt.copied .copy-tag{color:var(--green-lt)}
-
-.expect{background:rgba(233,196,106,.06);border:1px solid rgba(233,196,106,.28);border-radius:12px;padding:18px 20px;margin-bottom:18px}
-.expect .ex-k{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--amber);margin-bottom:8px}
-.expect p{font-size:14px;color:var(--ink);line-height:1.55}
-
-.capture{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
-.capture label{display:block;font-size:13px;font-weight:700;color:var(--ink);margin-bottom:10px}
-.capture textarea{width:100%;min-height:90px;background:var(--base);border:1px solid var(--w1);border-radius:9px;
-  padding:12px 14px;color:var(--ink);font-family:var(--f);font-size:14px;line-height:1.5;resize:vertical}
-.capture textarea:focus{outline:none;border-color:rgba(200,50,74,.5)}
-.capture .cap-row{display:flex;align-items:center;gap:12px;margin-top:12px}
-.cap-btn{padding:10px 18px;border-radius:9px;border:none;font-weight:700;font-size:13.5px;cursor:pointer;color:#fff;
-  background:linear-gradient(135deg,var(--crimson),var(--maroon));box-shadow:0 6px 20px rgba(200,50,74,.3)}
-.cap-btn:hover{transform:translateY(-1px)}
-.cap-done{font-family:var(--mono);font-size:12px;color:var(--green-lt);display:none;align-items:center;gap:7px}
-.cap-done.on{display:inline-flex}
-
-.task-foot{display:flex;justify-content:space-between;margin-top:30px;gap:12px}
-.tf-btn{padding:12px 20px;border-radius:10px;border:1px solid var(--w1);background:var(--w06);color:var(--ink);font-weight:700;font-size:14px;cursor:pointer}
-.tf-btn.next{background:linear-gradient(135deg,var(--crimson),var(--maroon));border:none;color:#fff}
-.tf-btn:disabled{opacity:.4;cursor:not-allowed}
-
-/* widgets */
-.lw-tabs{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:14px}
-.lw-tab{padding:8px 14px;border-radius:9px;font-size:12.5px;font-weight:700;cursor:pointer;
-  border:1px solid var(--w1);background:var(--w06);color:var(--ink-dim);transition:.15s}
-.lw-tab.on{border-color:rgba(200,50,74,.5);color:var(--ink);background:rgba(200,50,74,.13)}
-.lw-job{font-size:13.5px;color:var(--ink);line-height:1.55;margin-bottom:14px}
-.lw-job b{color:var(--rose-lt)}
-.lw-doc{background:rgba(0,0,0,.3);border:1px solid var(--w1);border-radius:10px;padding:12px 15px;max-height:300px;overflow:auto;margin-bottom:16px}
-.lw-pre{font-family:var(--mono);font-size:11px;line-height:1.55;color:var(--ink-dim);white-space:pre-wrap;margin:0}
-.lw-fields{display:flex;flex-direction:column;gap:9px}
-.lw-fields input{width:100%;background:var(--base);border:1px solid var(--w1);border-radius:9px;
-  padding:11px 14px;color:var(--ink);font-family:var(--f);font-size:13.5px}
-.lw-fields input:focus{outline:none;border-color:rgba(200,50,74,.5)}
-.lw-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:4px}
-.lw-btn{padding:9px 16px;border-radius:9px;border:none;font-weight:700;font-size:13px;cursor:pointer;color:#fff;
-  background:linear-gradient(135deg,var(--crimson),var(--maroon))}
-.lw-btn.ghost{background:var(--w06);border:1px solid var(--w1);color:var(--ink-dim)}
-.lw-btn:hover{transform:translateY(-1px)}
-.lw-hint{font-family:var(--mono);font-size:11px;color:var(--green-lt)}
-.lw-out{width:100%;min-height:78px;margin-top:10px;background:rgba(0,0,0,.28);border:1px solid var(--w1);
-  border-radius:9px;padding:12px 14px;color:var(--ink);font-family:var(--mono);font-size:12px;line-height:1.55;resize:vertical}
-.lw-out:focus{outline:none;border-color:rgba(200,50,74,.5)}
-.lw-test{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:700;color:var(--ink);
-  background:var(--w06);border:1px solid var(--w1);border-radius:9px;padding:9px 15px}
-.lw-test:hover{border-color:rgba(200,50,74,.45)}
-.lw-starters{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.lw-starters .prompt{margin:0}
-@media(max-width:640px){.lw-starters{grid-template-columns:1fr}}
-.lw-briefs{margin-bottom:12px}
-.lw-briefs .lw-pre{background:rgba(0,0,0,.3);border:1px solid var(--w1);border-radius:10px;padding:14px 16px;
-  max-height:300px;overflow:auto;cursor:pointer;transition:border-color .15s;position:relative}
-.lw-briefs .lw-pre:hover{border-color:rgba(200,50,74,.4)}
-.lw-briefs .lw-pre.copied{border-color:var(--green-bd)}
-"""
-
-SCRIPT = """
-  const TASKS = __TASKS__;
-  const KEY='alshaya_ai_day1';
-  let state=JSON.parse(localStorage.getItem(KEY)||'{}');
-  let cur=0;
-
-  const navList=document.getElementById('navList');
-  function buildNav(){
-    navList.innerHTML='';
-    TASKS.forEach((t,i)=>{
-      const el=document.createElement('div');
-      el.className='nav-item'+(i===cur?' active':'')+((state[i]&&state[i].done)?' done':'');
-      el.innerHTML='<span class="ni-n">'+((state[i]&&state[i].done)?'\\u2713':(i+1))+'</span><span class="ni-t">'+t.title+'</span>';
-      el.onclick=()=>{cur=i;render()};
-      navList.appendChild(el);
-    });
-  }
-  function updateProg(){
-    const done=Object.values(state).filter(x=>x&&x.done).length;
-    document.getElementById('progFill').style.width=(done/TASKS.length*100)+'%';
-    document.getElementById('progLabel').textContent=done+' of '+TASKS.length+' done';
-  }
-  function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
-
-  function render(){
-    const t=TASKS[cur];const st=state[cur]||{};
-    document.getElementById('crumb').textContent='Task '+(cur+1)+' \\u00b7 '+t.app;
-    const v=document.getElementById('view');
-    v.innerHTML=`
-      <div class="task-tag"><span class="app">${t.app}</span> Task ${cur+1} of ${TASKS.length}</div>
-      <h1 class="task-h">${t.title}</h1>
-      <p class="scn">${t.scenario}</p>
-      ${t.steps?`<div class="step-card"><div class="sc-k">Steps</div><ol>${t.steps.map(s=>'<li>'+s+'</li>').join('')}</ol>
-        ${t.prompt?`<div class="prompt" id="promptBox" style="white-space:pre-wrap"><span class="copy-tag">tap to copy</span>${t.prompt}</div>`:''}
-      </div>`:''}
-      ${t.asset?`<a class="lw-test" href="${t.asset.href}" download style="margin:0 0 18px">\u2b07 ${t.asset.label}</a>`:''}
-      ${t.starters?`<div class="step-card"><div class="sc-k">Starter menu \\u2014 tap any to copy</div><div class="lw-starters">${t.starters.map(x=>'<div class="prompt st-prompt" data-p="'+x.replace(/"/g,'&quot;')+'"><span class="copy-tag">tap to copy</span>'+x+'</div>').join('')}</div></div>`:''}
-      ${t.widget?`<div class="step-card"><div class="sc-k">Build &amp; test</div>${t.widget}</div>`:''}
-      <div class="expect"><div class="ex-k">Done looks like</div><p>${t.expect}</p></div>
-      ${t.stretch?`<div class="step-card" style="border-left:3px solid var(--rose)"><div class="sc-k">Tier 2 \\u00b7 Stretch \\u2014 finished early?</div><p style="font-size:14px;color:var(--ink);line-height:1.55">${t.stretch}</p></div>`:''}
-      ${t.boss?`<div class="step-card" style="border-left:3px solid var(--gold)"><div class="sc-k" style="color:var(--gold-lt)">Tier 3 \\u00b7 Boss Challenge</div><p style="font-size:14px;color:var(--ink);line-height:1.55">${t.boss}</p></div>`:''}
-      <div class="capture">
-        <label>Paste your Claude result (or a note on how it went)</label>
-        <textarea id="note" placeholder="Optional \\u2014 saves to your browser so you can review later.">${st.note||''}</textarea>
-        <div class="cap-row">
-          <button class="cap-btn" id="markDone">${st.done?'Saved \\u2713':'Mark done'}</button>
-          <span class="cap-done ${st.done?'on':''}" id="capDone">\\u2713 Captured</span>
-        </div>
-      </div>
-      <div class="task-foot">
-        <button class="tf-btn" id="tfPrev" ${cur===0?'disabled':''}>\\u2039 Previous</button>
-        <button class="tf-btn next" id="tfNext" ${cur===TASKS.length-1?'disabled':''}>Next task \\u203a</button>
-      </div>`;
-
-    function flash(el,tagSel){const tag=el.querySelector(tagSel);el.classList.add('copied');
-      if(tag){const old=tag.textContent;tag.textContent='copied \\u2713';
-        setTimeout(()=>{el.classList.remove('copied');tag.textContent=old},1500);}
-      else setTimeout(()=>el.classList.remove('copied'),1200);}
-    function copy(text,el,tagSel){
-      const done=()=>flash(el,tagSel);
-      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done).catch(()=>fallback(text,done));}
-      else fallback(text,done);
-    }
-    function fallback(text,done){const ta=document.createElement('textarea');ta.value=text;
-      ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();
-      try{document.execCommand('copy');done()}catch(e){}document.body.removeChild(ta);}
-
-    const pb=document.getElementById('promptBox');
-    if(pb)pb.onclick=()=>copy(t.prompt,pb,'.copy-tag');
-    v.querySelectorAll('.st-prompt').forEach(sp=>sp.onclick=()=>copy(sp.dataset.p,sp,'.copy-tag'));
-    v.querySelectorAll('.lw-pre.copyable').forEach(pre=>pre.onclick=()=>copy(pre.innerText,pre,'.nope'));
-
-    if(v.querySelector('.lw-tabs')){
-      const tabs=v.querySelectorAll('.lw-tab');
-      tabs.forEach(tb=>tb.onclick=()=>{const sc=tb.dataset.sc;
-        tabs.forEach(x=>x.classList.toggle('on',x===tb));
-        v.querySelectorAll('.lw-doc [data-sc], .lw-job [data-sc], .lw-briefs [data-sc]').forEach(el=>{el.hidden=el.dataset.sc!==sc});
-      });
-    }
-    if(document.getElementById('lwBuild')){
-      const gg=id=>{const el=document.getElementById(id);return el?el.value.trim():''};
-      document.getElementById('lwBuild').onclick=()=>{document.getElementById('lwOut').value=[gg('lwC'),gg('lwT'),gg('lwF'),gg('lwTo')].filter(Boolean).join(' ')};
-      document.getElementById('lwCopy').onclick=()=>{const o=document.getElementById('lwOut').value.trim();if(!o)return;
-        const h=document.getElementById('lwCopyHint');
-        const ok=()=>{h.textContent='copied \\u2713';setTimeout(()=>h.textContent='',1500)};
-        if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(o).then(ok).catch(()=>fallback(o,ok));
-        else fallback(o,ok);};
-    }
-    document.getElementById('markDone').onclick=()=>{
-      const note=document.getElementById('note').value;
-      state[cur]={done:true,note};save();document.getElementById('capDone').classList.add('on');
-      document.getElementById('markDone').textContent='Saved \\u2713';buildNav();updateProg();
-    };
-    document.getElementById('note').oninput=e=>{state[cur]=state[cur]||{};state[cur].note=e.target.value;save()};
-    const p=document.getElementById('tfPrev'),n=document.getElementById('tfNext');
-    if(p)p.onclick=()=>{if(cur>0){cur--;render();window.scrollTo(0,0)}};
-    if(n)n.onclick=()=>{if(cur<TASKS.length-1){cur++;render();window.scrollTo(0,0)}};
-    buildNav();updateProg();
-  }
-  document.getElementById('mPrev').onclick=()=>{if(cur>0){cur--;render();window.scrollTo(0,0)}};
-  document.getElementById('mNext').onclick=()=>{if(cur<TASKS.length-1){cur++;render();window.scrollTo(0,0)}};
-  document.getElementById('ham').onclick=()=>document.getElementById('rail').classList.toggle('open');
-  document.getElementById('resetBtn').onclick=()=>{if(confirm('Clear all your captured notes for Day 1?')){state={};save();cur=0;render()}};
-  render();
-""".replace("__TASKS__", json.dumps(TASKS, ensure_ascii=False))
-
-FAVICON = ("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22"
-           "%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230A0507%22%2F%3E%3Ccircle%20cx%3D"
-           "%2216%22%20cy%3D%2216%22%20r%3D%227%22%20fill%3D%22%23C8324A%22%2F%3E%3C%2Fsvg%3E")
-
-page = f"""<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="robots" content="noindex, nofollow">
-<title>Day 1 Lab — AI in Workflow for Professionals · CODED × Alshaya</title>
-<link rel="icon" href="{FAVICON}">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-<style>{CSS}</style>
-</head>
-<body>
-  <aside id="rail">
-    <div class="rail-brand"><img class="coded-logo" alt="CODED" src="{LOGO}"><span class="x">×</span><span class="partner">ALSHAYA</span></div>
-    <span class="day-chip">Day 1 · AI Lab</span>
-    <div class="prog-wrap">
-      <div class="prog-bar"><div class="prog-fill" id="progFill"></div></div>
-      <div class="prog-label" id="progLabel">0 of 6 done</div>
-      <div class="prog-label" style="margin-top:9px;color:var(--gold-lt);line-height:1.5">Finish the core steps, then keep going — there's always more. Stretch if you're early, Boss if you're fast.</div>
-    </div>
-    <div id="navList"></div>
-    <div class="rail-foot"><button id="resetBtn">↺ Reset</button></div>
-  </aside>
-
-  <div id="main">
-    <div id="mtop">
-      <button class="ham" id="ham" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
-      <a class="back" href="coded-alshaya-day-1.html">‹ Back</a>
-      <span class="crumb" id="crumb">Task 1</span>
-      <div class="mnav"><button id="mPrev">‹</button><button id="mNext">›</button></div>
-    </div>
-    <div id="view"></div>
-  </div>
-
-<script>{SCRIPT}</script>
-</body>
-</html>
-"""
-open(OUT, "w").write(page)
-print("wrote", OUT, len(page), "bytes,", len(TASKS), "tasks")
+if __name__ == "__main__":
+    build(TASKS, "coded-alshaya-day-1-lab.html", 1, "Day 1 Lab · Chat · CODED × Alshaya",
+          "Day 1 · Chat Lab", "alshaya_c4_day1",
+          "Finish the steps, then try the stretch. Every task has a prompt you can reveal if you get stuck.")

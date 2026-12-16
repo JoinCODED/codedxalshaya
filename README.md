@@ -1,20 +1,37 @@
-# CODED × Alshaya — AI in Workflow for Professionals
+# CODED × Alshaya · AI in Workflow for Professionals
 
 Workshop site for **Alshaya Property Development Co.** and **Al-Injaz Contracting Company**.
 
 | | |
 |---|---|
-| **Dates** | Tuesday 1 – Thursday 3 September 2026 |
-| **Timing** | 09:00 – 13:00 daily · 12 hours total |
+| **Cohort** | 4 |
+| **Dates** | Tuesday 22 – Thursday 24 December 2026 |
+| **Timing** | 1:00 – 5:00 PM Kuwait time, daily · 12 hours total |
 | **Location** | CODED Campus, Kuwait |
-| **Instructor** | Ali Taqi |
-| **Trainees** | 14, mixed departments — teams of two on Day 3 |
-| **Tool** | Claude (plus Gamma for presentation variety on Day 2) |
+| **Instructor** | Ali Taqi (1:00 – 4:00 PM) |
+| **Implementation hour** | Ahmad Maher (4:00 – 5:00 PM, hands-on, every day) |
+| **Trainees** | 12, mixed departments (HR, Finance, BD, engineering, admin) · 6 pairs on Day 3 |
+| **Tool** | Claude. Every trainee has an account with file creation on and **no** email or Office connectors |
+| **Prompt framework** | Microsoft's Goal · Context · Source · Expectations ([source](https://support.microsoft.com/topic/f6c3b467-f07c-4db1-ae54-ffac96184dd5)) |
 | **Level** | Beginner-friendly · no coding |
+
+The message of the course: **Claude can take over the manual parts of your job.** Everything productive comes from
+what trainees upload or paste, not from connectors.
+
+## The three days
+
+| Day | Theme | 1:00 – 4:00 PM (Ali) | 4:00 – 5:00 PM (Ahmad) |
+|---|---|---|---|
+| 1 · Tue 22 Dec | Chat | Roadmap, MAP pre-test, web search, robot-cat describe-and-draw, Goal/Context/Source/Expectations, uploads (PDF, Excel, screenshot), Artifacts and files (calculator, dashboard, .pptx, .docx) | 3 manual tasks → one framework prompt → one file or Artifact |
+| 2 · Wed 23 Dec | Beyond chat | Dictation vs voice, connectors (demo only), memory and preferences, Projects, skills, finding skills, scheduled tasks, one task start to finish | Own department Project with one skill |
+| 3 · Thu 24 Dec | Capstone | MAP post-test, planning in 6 pairs (S1–S7 or own workflow), build five deliverables, presentations (~8 min per pair) | 30-day plan, feedback survey, close |
+
+If Day 1 runs long, Day 1 tasks **L1.8** (slide deck) and **L1.9** (Word document) move to the start of Day 2.
+Both slides carry a "Can move to Day 2" tag, and the Day 2 deck has a "Carried over from Day 1" slide.
 
 ## Deploying
 
-Static site, no build step. Everything served from `site/`.
+Static site, no build step on the server. Everything served from `site/`.
 
 `vercel.json` sets `outputDirectory: site` and `cleanUrls: true`, so pages resolve at
 `/coded-alshaya-day-1` as well as `/coded-alshaya-day-1.html`.
@@ -22,85 +39,90 @@ Static site, no build step. Everything served from `site/`.
 If Vercel asks during import: **Framework preset** = Other, **Output Directory** = `site`,
 **Build Command** = none.
 
+Preview locally: `python3 -m http.server 8777 --directory site`, then open http://localhost:8777.
+
 ## What's in `site/`
 
 | File | What it is |
 |---|---|
-| `index.html` | Landing page — hero and the three programme cards |
-| `coded-alshaya-day-1.html` | Day 1 plan — brief, run of show, resources |
-| `coded-alshaya-day-1-deck.html` | Day 1 deck · 52 slides |
-| `coded-alshaya-day-1-lab.html` | Day 1 trainee lab · 6 tasks |
-| `alshaya-quarterly-operations-report.pdf` | Day 1 exercise document · 5 pages, sample data |
+| `index.html` | Landing page: hero and the three programme cards |
+| `coded-alshaya-day-1.html` | Day 1 plan: brief, run of show, implementation hour, resources |
+| `coded-alshaya-day-1-deck.html` | Day 1 deck · 33 slides |
+| `coded-alshaya-day-1-lab.html` | Day 1 trainee lab · 10 tasks (L1.1 – L1.9 + implementation hour) |
+| `alshaya-quarterly-operations-report.pdf` | Day 1 L1.3 document · 5 pages, sample data, 5 planted faults |
+| `alshaya-payment-certificate.png` | Day 1 L1.5 screenshot · fictional payment certificate, 1 planted fault |
+| `microsoft-prompt-framework.png` | Microsoft's prompt framework image (credited on the slide; embedded in the deck as a data URI) |
 | `coded-alshaya-day-2.html` | Day 2 plan |
-| `coded-alshaya-day-2-deck.html` | Day 2 deck · 36 slides |
-| `coded-alshaya-day-2-lab.html` | Day 2 trainee lab · 6 exercises |
-| `alshaya-day-2-dataset.xlsx` | Day 2 dataset · 6 sheets, sample data |
-| `coded-alshaya-day-3.html` | Day 3 plan — assessment, capstone, certificates |
-| `coded-alshaya-day-3-deck.html` | Day 3 deck · 26 slides |
-| `coded-alshaya-day-3-lab.html` | Day 3 capstone lab · 6 tasks, 7 team scenarios |
-| `alshaya-capstone-s1.xlsx` … `s7.xlsx` | Day 3 scenario workbooks · one self-contained file per team |
+| `coded-alshaya-day-2-deck.html` | Day 2 deck · 32 slides |
+| `coded-alshaya-day-2-lab.html` | Day 2 trainee lab · 8 tasks (L2.1 – L2.7 + implementation hour) |
+| `alshaya-day-2-dataset.xlsx` | Workbook used on Day 1 (L1.4, L1.7) and Day 2 (Projects) · 6 sheets, sample data |
+| `coded-alshaya-day-3.html` | Day 3 plan: MAP post-test, capstone, presentations |
+| `coded-alshaya-day-3-deck.html` | Day 3 deck · 21 slides |
+| `coded-alshaya-day-3-lab.html` | Day 3 capstone lab · 8 tasks (C3.1 – C3.7 + implementation hour) |
+| `alshaya-capstone-s1.xlsx` … `s7.xlsx` | Day 3 scenario workbooks · one self-contained file per pair |
 
-Every page is a single self-contained HTML file — CSS and JS inline, logo as a data URI,
-fonts from Google. No bundler, no dependencies.
+Every page is a single self-contained HTML file: CSS and JS inline, logo and images as data URIs,
+fonts from Google. No bundler, no dependencies. Every page carries `noindex`.
+
+Decks: arrow keys or a presenter remote to move, **T** starts the exercise timer at the task's length,
+**N** shows speaker notes, **?** lists all controls. `#s12` in the URL opens slide 12.
+Labs: `#t3` in the URL opens task 3; each exercise slide links straight to its lab task.
 
 ## Sample data
 
-All figures across the PDF and the workbook describe one **fictional** three-property
-portfolio, and they reconcile with each other by design. Nothing here is an Alshaya or
-Al-Injaz record.
+All figures across the PDF, the screenshot and the workbooks describe one **fictional** three-property
+portfolio, and they reconcile with each other by design. Nothing here is an Alshaya or Al-Injaz record.
 
-The quarterly report contains **five deliberate factual faults** for the Day 1 verification
-exercise, and each Day 3 scenario workbook carries **one planted inconsistency**, catchable
-inside the team's own file (trainees are told one exists, not what it is). Both sets are
-documented in `instructor/` — `coded-alshaya-day-1-answer-key.html` and
-`coded-alshaya-capstone-data-key.html` — kept **outside `site/`** on purpose, so they
-never deploy and trainees cannot stumble on them. Open them locally for the debriefs.
+The quarterly report contains **five deliberate factual faults** (Day 1 L1.3), the payment certificate
+contains **one arithmetic fault** (Day 1 L1.5), and each Day 3 scenario workbook carries **one planted
+inconsistency**, catchable inside the pair's own file. They are documented in `instructor/`
+(`coded-alshaya-day-1-answer-key.html` and `coded-alshaya-capstone-data-key.html`), kept **outside `site/`**
+on purpose so they never deploy. Open them locally for the debriefs.
 
 ## MAP test
 
-`instructor/coded-alshaya-map-test-key.html` is the answer key for the pre/post knowledge test —
-30 questions (10 true/false, 11 multiple choice, 9 scenarios), timed at 28m 25s against a 30-minute
-slot, sat twice: Day 1 before teaching starts, and Day 3 before the capstone.
-The test itself lives in the CODED portal as two published surveys, one per sitting. Both pages link
-to theirs from the day page and the resources list.
+`instructor/coded-alshaya-map-test-key.html` is the answer key for the pre/post knowledge test:
+30 questions (10 true/false, 11 multiple choice, 9 scenarios), 30 minutes, sat twice: Day 1 before
+teaching starts, and Day 3 at 1:00 PM before the capstone.
+The test itself lives in the CODED portal as two published surveys. The day pages and decks link to them:
 
-| Survey | Linked from | Portal slug |
+| Survey | Linked from | Link used on the pages |
 |---|---|---|
-| MAP pre — Day 1, before class | `coded-alshaya-day-1.html` | `alshaya-map-test-ai-in-workflow-pre-copy` |
-| MAP post — Day 3, before the capstone | `coded-alshaya-day-3.html` | `alshaya-map-test-ai-in-workflow-pre-post` |
-| Workshop feedback — Day 3, at the close | `coded-alshaya-day-3.html` | `alshayaa-ai-for-workplace` |
+| MAP pre · Day 1, before class | `coded-alshaya-day-1.html`, Day 1 deck | `portal.joincoded.com/sv/alshaya-map-test-ai-in-workflow-pre-map` |
+| MAP post · Day 3, 1:00 PM | `coded-alshaya-day-3.html`, Day 3 deck | `portal.joincoded.com/sv/alshaya-map-test-ai-in-workflow-post-map` |
+| Workshop feedback · Day 3, implementation hour | `coded-alshaya-day-3.html`, Day 3 deck and lab | `portal.joincoded.com/sv/alshayaa-ai-for-workplace-final` |
 
-The feedback survey is a separate 16-question satisfaction form (overall experience, topic
-understanding, instructor, open comments), owned by yousif.d@joincoded.com — not one of the MAP pair.
+The feedback survey is a separate 16-question satisfaction form owned by yousif.d@joincoded.com, not one of the MAP pair.
 
-Note that the portal's survey **titles are the reverse of this mapping** — the survey used on Day 1 is
-titled "(Post)" and vice versa. Rename them in the portal UI before Day 1, or trainees will see the
-wrong label at the top of the page.
+Cohort 3 found the portal survey **titles** reversed (the Day 1 survey was titled "(Post)"). Check the titles in the
+portal before Day 1.
 
 The key stays outside `site/` with the other instructor material, so it never deploys.
 
 ## Rebuilding
 
-The generators in `build/` produce the decks, labs and data files. They splice from the
-CODED workshop-builder skill's reference build, so paths inside them are local to the
-authoring machine.
+The generators in `build/` produce the decks, labs, day pages and sample files. Decks and labs share
+`build/deck_kit.py` and `build/lab_kit.py`; each `build-day-N-*.py` holds only that day's content.
+
+The kits read the reference deck and the CODED logo from the **coded-workshop-builder** plugin
+(`references/workshop-builder-templates/`). By default they look in
+`~/.claude/plugins/cache/coded-local/coded-workshop-builder/0.4.0/...`; set `CODED_WB_TEMPLATES` to point
+somewhere else.
 
 ```bash
-python3 build/build-day-1-deck.py
-python3 build/build-day-1-lab.py
-python3 build/build-day-2-deck.py
-python3 build/build-day-2-lab.py
-python3 build/build-day-2-dataset.py   # needs openpyxl
-python3 build/build-ops-report.py      # needs reportlab
-python3 build/build-day-3-deck.py      # clones the Day 2 deck shell
-python3 build/build-day-3-lab.py       # clones the Day 2 lab shell
-python3 build/build-capstone-data.py   # needs openpyxl; reads the Day 2 dataset
+cd build
+python3 build-day-1-deck.py
+python3 build-day-1-lab.py
+python3 build-day-2-deck.py
+python3 build-day-2-lab.py
+python3 build-day-3-deck.py
+python3 build-day-3-lab.py
+python3 build-day-pages.py          # run after the decks and labs: it reads their slide and task counts
+python3 build-payment-certificate.py # needs google-chrome (or CHROME=/path)
+# unchanged since cohort 3, only if the data must change:
+python3 build-day-2-dataset.py      # needs openpyxl
+python3 build-ops-report.py         # needs reportlab
+python3 build-capstone-data.py      # needs openpyxl; reads the Day 2 dataset
 ```
 
-## Day 3 shape
-
-09:00 final assessment (30 min) → 09:30 capstone build (7 teams of two, scenarios S1–S7,
-four deliverables on timed blocks) → 11:45 six-minute team presentations → 12:30
-certificates and close. Each team gets its own self-contained scenario workbook
-(`alshaya-capstone-s1.xlsx` … `s7.xlsx`) — same fictional portfolio, but every team
-uploads one file with everything its scenario needs.
+`index.html` has no generator; edit it directly.

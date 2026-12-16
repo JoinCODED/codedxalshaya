@@ -7,7 +7,8 @@ from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
 from openpyxl.utils import get_column_letter
 from datetime import date, timedelta
 
-OUT = "/Users/ayaalsaqaf/codedxalshaya/site/alshaya-day-2-dataset.xlsx"
+import pathlib
+OUT = str(pathlib.Path(__file__).resolve().parent.parent / "site" / "alshaya-day-2-dataset.xlsx")
 
 HEAD_FILL = PatternFill("solid", fgColor="1C0E12")
 HEAD_FONT = Font(name="Arial", size=10, bold=True, color="FFFFFF")

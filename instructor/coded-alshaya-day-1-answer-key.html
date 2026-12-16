@@ -84,7 +84,7 @@ h2{font-size:18px;font-weight:700;letter-spacing:-.01em;margin:44px 0 4px}
 </div></div>
 
 <div class="wrap">
-  <div class="eyebrow">Instructor only · Day 1 · Task L1.6</div>
+  <div class="eyebrow">Instructor only · Day 1 · Tasks L1.3 and L1.5</div>
   <h1>The five planted faults</h1>
   <p class="lede">Every fault in the Quarterly Property Operations Report is deliberate. This page tells you
   what they are, where they hide, and what each one teaches. Trainees find them; you confirm them.</p>
@@ -149,7 +149,7 @@ h2{font-size:18px;font-weight:700;letter-spacing:-.01em;margin:44px 0 4px}
       <div class="row says"><span class="m">§1 says</span><div>“<b>The Board approved the revised handover date</b> at its June sitting. The tenant has been kept informed.”</div></div>
       <div class="row truth"><span class="m">§5 says</span><div>The date “has been <b>proposed</b> to the Board… It has <b>not been ratified</b> by the Board, and it has <b>not been confirmed to the tenant in writing</b>.”</div></div>
     </div>
-    <div class="point"><div class="k">Land this</div>This is the one that matters. A summary built from §1 will state a Board approval that does not exist — and that summary goes into a board pack, where someone acts on it. Separating <b>what was decided</b> from <b>what was proposed</b> is the reason the L1.5 prompt asks for those as two different lists. Most trainees miss this one; make sure the room sees it before the day ends.</div>
+    <div class="point"><div class="k">Land this</div>This is the one that matters. A summary built from §1 will state a Board approval that does not exist — and that summary goes into a board pack, where someone acts on it. Separating <b>what was decided</b> from <b>what was proposed</b> is why a good prompt asks Claude to list decisions and proposals separately. Most trainees miss this one; make sure the room sees it before the day ends.</div>
   </div>
 
   <div class="card">
@@ -163,8 +163,21 @@ h2{font-size:18px;font-weight:700;letter-spacing:-.01em;margin:44px 0 4px}
     <div class="point"><div class="k">Land this</div>All three facts sit in the same small table, and Claude still will not flag the conflict — it reports each row faithfully without doing the arithmetic across them. Dates are just numbers; they need the same check as money.</div>
   </div>
 
+  <h2>L1.5 · The payment certificate screenshot</h2>
+  <div class="h2sub">One planted fault in <b>site/alshaya-payment-certificate.png</b> (built by build/build-payment-certificate.py).</div>
+  <div class="card">
+    <div class="ch-top"><span class="num">P-01</span><span class="cat">Arithmetic in a picture</span>
+      <span class="where">Line 4 · Ceramic floor tiling</span></div>
+    <h3>One line amount is not quantity × rate</h3>
+    <div class="rows">
+      <div class="row says"><span class="m">Image says</span><div>1,240 m² × KWD 3.250 = <b>KWD 4,300.000</b>. Gross value KWD 33,230.000, retention KWD 3,323.000, net due <b>KWD 11,507.000</b>.</div></div>
+      <div class="row truth"><span class="m">Actually</span><div>1,240 × 3.250 = <b>KWD 4,030.000</b>. Gross KWD 32,960.000, retention KWD 3,296.000, previously certified KWD 18,400.000, so net due <b>KWD 11,264.000</b>. The certificate overclaims KWD 243.000 net (KWD 270.000 gross).</div></div>
+    </div>
+    <div class="point"><div class="k">Land this</div>Claude reads the table from the picture correctly, which saves the retyping. It only finds the error when asked to recalculate. Same lesson as F-01: a total is a claim, not a fact.</div>
+  </div>
+
   <h2>Running the debrief</h2>
-  <div class="h2sub">Roughly four minutes, at the end of Section 5.</div>
+  <div class="h2sub">Roughly four minutes, right after L1.3 (about 2:55 PM).</div>
   <div class="card">
     <div class="ch-top"><span class="num">1</span><span class="cat">Ask before you tell</span></div>
     <h3>“What did you find?”</h3>

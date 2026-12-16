@@ -2,8 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Day 2 · Presentations, Data &amp; Prompt Libraries — CODED × Alshaya</title>
+<title>Day 2 · Beyond chat · CODED × Alshaya</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230A0507%22%2F%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%227%22%20fill%3D%22%23C8324A%22%2F%3E%3C%2Fsvg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -128,6 +129,12 @@ a:focus-visible{outline:2px solid var(--rose);outline-offset:3px;border-radius:4
 
 .cat-pill,.d-meta,.muted,.res-tag,.copy,.ros .time{font-family:var(--mono)}
 .cat-pill,.res-tag{letter-spacing:.05em}
+/* cohort 4: implementation hour + movable marker */
+.impl-panel{border-color:rgba(233,196,106,.35)!important;background:linear-gradient(180deg,rgba(233,196,106,.07),rgba(233,196,106,.015))!important}
+.impl-panel .ros .num{width:auto;min-width:44px;padding:0 7px;border-radius:13px;font-size:11px}
+.impl-panel .lead-by{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#E9C46A;margin:-4px 0 12px}
+.ros .move{display:inline-block;margin-left:8px;font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#E9C46A;border:1px dashed rgba(233,196,106,.6);border-radius:12px;padding:1px 8px;vertical-align:middle}
+
 </style>
 </head>
 <body>
@@ -138,14 +145,14 @@ a:focus-visible{outline:2px solid var(--rose);outline-offset:3px;border-radius:4
   <div class="wrap hero-wrap">
     <div class="d-hero h-d2">
       <div class="d-hero-top">
-        <span class="cat-pill"><span class="dot"></span> Day 2 · Produce</span>
+        <span class="cat-pill"><span class="dot"></span> Day 2 · Beyond chat</span>
         <div class="d-logos"><span class="partner-mark">CODED × ALSHAYA</span></div>
       </div>
-      <h1>Presentations, Data &amp; Prompt Libraries</h1>
-      <p class="lede">Turn prompting into output: a full presentation built in minutes, a spreadsheet read and charted with AI, and a personal prompt library shaped around the work your department actually does.</p>
+      <h1>Beyond Chat: Make Claude Remember Your Work</h1>
+      <p class="lede">Voice, memory and instructions, Projects for your department, skills for tasks you repeat, and scheduled tasks that run every week.</p>
       <div class="d-meta">
-        <span><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4.5" width="18" height="17" rx="2.5"/><path d="M16 2.5v4M8 2.5v4M3 10h18"/></svg> Wednesday 2 September 2026</span>
-        <span><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5l3 2"/></svg> 09:00 – 13:00</span>
+        <span><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4.5" width="18" height="17" rx="2.5"/><path d="M16 2.5v4M8 2.5v4M3 10h18"/></svg> Wednesday 23 December 2026</span>
+        <span><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5l3 2"/></svg> 1:00 – 5:00 PM (Kuwait)</span>
         <span><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10.5c0 6.5-9 12.5-9 12.5s-9-6-9-12.5a9 9 0 0118 0z"/><circle cx="12" cy="10.5" r="3"/></svg> CODED Campus, Kuwait</span>
       </div>
     </div>
@@ -156,19 +163,32 @@ a:focus-visible{outline:2px solid var(--rose);outline-offset:3px;border-radius:4
       <div class="d-main">
         <section class="panel">
           <h2>Day brief</h2>
-          <p class="brief">Day 1 taught you to ask. Day 2 turns that into deliverables. You'll turn yesterday's quarterly report into a complete presentation twice from one prompt — first in Claude Design, then in Gamma — and judge both honestly: what each did well, where each fell short, and when PowerPoint is still the right answer. After that, data: what AI can genuinely do with a spreadsheet, what it cannot be trusted with, and two full use cases from the workbook — Finance monthly performance and Facilities logs-to-report. We finish with HR screening support and the prompt library you'll keep using, mapped to HR, Finance, Operations and Communications.</p>
+          <p class="brief">Yesterday you learned to ask. Today you stop repeating yourself. You dictate a prompt and hold a short voice conversation, see what connectors do (as a demo: these accounts do not have them), and set preferences so Claude knows your role. Then you build a department Project with the quarterly report and the dataset inside, write a skill for a task you repeat, find and try an existing skill, and set up one scheduled task. The day ends with one task run start to finish inside your Project. Some features depend on the plan and the admin settings; if one is missing on your account, the lab gives you a way around it.</p>
         </section>
         <section class="panel">
-          <h2>Run of show</h2>
-          <p class="muted">A guide, not a script — timings flex to the room.</p>
+          <h2>Run of show · 1:00 to 4:00 PM</h2>
+          <p class="muted">Led by Ali Taqi. A guide, not a script: timings flex to the room.</p>
           <ol class="ros">
-<li><span class="num">1</span><div class="rc"><div class="rt"><b>Session 1 — AI for presentations</b><span class="time">09:00</span></div><div class="rd">The two-to-three-hour deck problem, the tool landscape (Claude Design, Gamma, Beautiful.ai, Canva AI), and live demos of both tools we use. Labs D2.1 &amp; D2.2 — the quarterly report becomes a deck in Claude Design, then the same prompt runs again in Gamma.</div></div></li>
-<li class="is-brk"><span class="brk"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13v5a5 5 0 01-5 5H9a5 5 0 01-5-5z"/><path d="M17 9h2a2.5 2.5 0 010 5h-2"/></svg></span><div class="rc"><div class="rt"><b>Break</b><span class="time">09:55</span></div></div></li>
-<li><span class="num">2</span><div class="rc"><div class="rt"><b>Session 2 — Review the decks, then go deeper</b><span class="time">10:10</span></div><div class="rd">First impressions and an honest group verdict: strengths, limits, Claude Design versus Gamma versus PowerPoint. Then importing content, AI rewriting, themes, collaboration, and export.</div></div></li>
-<li><span class="num">3</span><div class="rc"><div class="rt"><b>Session 3 — Data analysis with AI</b><span class="time">10:55</span></div><div class="rd">What AI handles well — cleaning, statistics, patterns, visualisations — and what it cannot be trusted with, plus the AI-and-Excel hybrid workflow. Labs D2.3 &amp; D2.4 — Finance monthly performance, then Facilities logs-to-report, both from the workbook.</div></div></li>
-<li class="is-brk"><span class="brk"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13v5a5 5 0 01-5 5H9a5 5 0 01-5-5z"/><path d="M17 9h2a2.5 2.5 0 010 5h-2"/></svg></span><div class="rc"><div class="rt"><b>Break</b><span class="time">11:55</span></div></div></li>
-<li><span class="num">4</span><div class="rc"><div class="rt"><b>Session 4 — Best practices, libraries &amp; your department</b><span class="time">12:05</span></div><div class="rd">What makes a saved prompt worth keeping, and where this lands in HR, Finance, Operations and Comms. Lab D2.5 — HR screening support — then Lab D2.6: build the prompt library you keep.</div></div></li>
+<li><span class="num">1</span><div class="rc"><div class="rt"><b>Recap</b><span class="time">1:00 PM</span></div><div class="rd">Day 1 in five minutes. If we did not reach them, Day 1 labs L1.8 (deck) and L1.9 (Word file) run first.</div></div></li>
+<li><span class="num">2</span><div class="rc"><div class="rt"><b>Microphone dictation vs voice chat</b><span class="time">1:10 PM</span></div><div class="rd">Lab L2.1: dictate a prompt, then hold a short voice conversation.</div></div></li>
+<li><span class="num">3</span><div class="rc"><div class="rt"><b>Connectors and apps (demo only)</b><span class="time">1:25 PM</span></div><div class="rd">What email, calendar and Office connectors do, and why your accounts do not have them.</div></div></li>
+<li><span class="num">4</span><div class="rc"><div class="rt"><b>Memory and instructions</b><span class="time">1:35 PM</span></div><div class="rd">Lab L2.2: set your preferences and role, then see how Claude's answers change.</div></div></li>
+<li><span class="num">5</span><div class="rc"><div class="rt"><b>Projects</b><span class="time">2:00 PM</span></div><div class="rd">Lab L2.3: build a department assistant with instructions, the report and the dataset.</div></div></li>
+<li class="is-brk"><span class="brk"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13v5a5 5 0 01-5 5H9a5 5 0 01-5-5z"/><path d="M17 9h2a2.5 2.5 0 010 5h-2"/></svg></span><div class="rc"><div class="rt"><b>Break</b><span class="time">2:30 PM</span></div></div></li>
+<li><span class="num">6</span><div class="rc"><div class="rt"><b>Skills</b><span class="time">2:40 PM</span></div><div class="rd">Lab L2.4: write one skill for a recurring task, such as a monthly property performance summary.</div></div></li>
+<li><span class="num">7</span><div class="rc"><div class="rt"><b>Finding existing skills</b><span class="time">3:10 PM</span></div><div class="rd">Lab L2.5: find a skill, read it, and try it.</div></div></li>
+<li><span class="num">8</span><div class="rc"><div class="rt"><b>Scheduled tasks</b><span class="time">3:25 PM</span></div><div class="rd">Lab L2.6: set up one repeating task, such as a weekly brief.</div></div></li>
+<li><span class="num">9</span><div class="rc"><div class="rt"><b>Pull it together</b><span class="time">3:45 PM</span></div><div class="rd">Lab L2.7: one task, start to finish, inside your Project.</div></div></li>
           </ol>
+        </section>
+        <section class="panel impl-panel">
+          <h2>Implementation hour · 4:00 to 5:00 PM</h2>
+          <p class="lead-by">Led by Ahmad Maher · hands-on</p>
+          <ol class="ros">
+<li><span class="num">4:00</span><div class="rc"><div class="rd">Pick the task from yesterday's implementation hour (or a new one). Ahmad confirms it is a good fit.</div></div></li><li><span class="num">4:10</span><div class="rc"><div class="rd">Create your own department Project. Write instructions with the L2.3 template and add sample files.</div></div></li><li><span class="num">4:25</span><div class="rc"><div class="rd">Ask Claude to draft one skill for a real task from your job. Read it, fix it, upload it.</div></div></li><li><span class="num">4:45</span><div class="rc"><div class="rd">Run the skill once inside the Project and download the result.</div></div></li><li><span class="num">4:55</span><div class="rc"><div class="rd">Decide your Day 3 capstone: one of the seven scenarios, or this workflow.</div></div></li>
+          </ol>
+          <p class="muted">Use sample or made-up data only, never real tenant, salary or contract records. The steps are the last task in the Day 2 lab.</p>
+          <a class="slides-btn" href="coded-alshaya-day-2-lab.html#t8"><span>Open the implementation-hour task</span> <span class="ar">→</span></a>
         </section>
       </div>
 
@@ -176,47 +196,36 @@ a:focus-visible{outline:2px solid var(--rose);outline-offset:3px;border-radius:4
         <section class="panel">
           <h3>What you'll leave able to do</h3>
           <ul class="leave">
-<li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg><span>Generate the same presentation in Claude Design and Gamma, and judge which fits the job.</span></li>
-<li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg><span>Decide when Gamma beats PowerPoint — and when it doesn't.</span></li>
-<li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg><span>Analyse a dataset with AI and spot-check what comes back.</span></li>
-<li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg><span>Keep a personal prompt library built for your own department.</span></li>
+<li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg><span>Dictate prompts and think a problem through in voice chat.</span></li><li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg><span>Set preferences so every chat knows your role.</span></li><li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg><span>Build a Project with instructions and files for your department.</span></li><li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg><span>Write, find and use skills, and schedule a weekly task.</span></li>
           </ul>
         </section>
         <section class="panel">
           <h3>What we'll cover</h3>
-          <div class="chips">
-<span class="chip2">Claude Design</span>
-<span class="chip2">Gamma.app</span>
-<span class="chip2">Beautiful.ai &amp; Canva AI</span>
-<span class="chip2">Effective Gamma prompts</span>
-<span class="chip2">Export to PPT/PDF</span>
-<span class="chip2">Cleaning &amp; statistics</span>
-<span class="chip2">Visualisations</span>
-<span class="chip2">AI + Excel hybrid</span>
-<span class="chip2">Prompt templates</span>
-<span class="chip2">HR · Finance · Ops · Comms</span>
-          </div>
+          <div class="chips"><span class="chip2">Dictation</span><span class="chip2">Voice chat</span><span class="chip2">Connectors (demo)</span><span class="chip2">Preferences</span><span class="chip2">Memory</span><span class="chip2">Projects</span><span class="chip2">Project instructions</span><span class="chip2">Skills</span><span class="chip2">Finding skills</span><span class="chip2">Scheduled tasks</span></div>
         </section>
         <section class="panel cta-panel">
           <div class="cta-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
           <h3>Day 2 slides</h3>
-          <p>The full Day 2 deck — the Claude Design and Gamma demos, the data-analysis limits, and the prompt-library build.</p>
+          <p>Voice, memory, Projects, skills and scheduled tasks, with every exercise. 32 slides.</p>
           <a class="slides-btn" href="coded-alshaya-day-2-deck.html"><span>Open the slides</span> <span class="ar">→</span></a>
         </section>
         <section class="panel cta-panel">
           <div class="cta-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v6.5L4.6 18A2 2 0 006.3 21h11.4a2 2 0 001.7-3L14 9.5V3"/><path d="M9 3h6M7.5 15h9"/></svg></div>
-          <h3>Day 2 hands-on</h3>
-          <p>Six exercises on the three real use cases — HR screening, Finance monthly reporting, and Facilities maintenance comms — plus both presentation tools and your prompt library. Comes with a workbook to download.</p>
+          <h3>Day 2 hands-on lab</h3>
+          <p>Seven exercises that build on one department Project, plus the implementation-hour task.</p>
           <a class="slides-btn" href="coded-alshaya-day-2-lab.html"><span>Launch the lab</span> <span class="ar">→</span></a>
         </section>
+        
         <section class="panel">
           <h3>Resources &amp; links</h3>
           <div class="res-list">
-<a class="res" href="coded-alshaya-day-1.html"><span class="res-ic"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 007 0l2-2a5 5 0 00-7-7l-1 1"/><path d="M14 11a5 5 0 00-7 0l-2 2a5 5 0 007 7l1-1"/></svg></span><span class="res-nm">Day 1 · Prompt</span><span class="res-tag">Day plan</span></a>
-<a class="res" href="coded-alshaya-day-3.html"><span class="res-ic"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 007 0l2-2a5 5 0 00-7-7l-1 1"/><path d="M14 11a5 5 0 00-7 0l-2 2a5 5 0 007 7l1-1"/></svg></span><span class="res-nm">Day 3 · Deliver</span><span class="res-tag">Day plan</span></a>
+<a class="res" href="coded-alshaya-day-1.html"><span class="res-ic"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 007 0l2-2a5 5 0 00-7-7l-1 1"/><path d="M14 11a5 5 0 00-7 0l-2 2a5 5 0 007 7l1-1"/></svg></span><span class="res-nm">Day 1 · Chat</span><span class="res-tag">Day plan</span></a>
+<a class="res" href="coded-alshaya-day-3.html"><span class="res-ic"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 007 0l2-2a5 5 0 00-7-7l-1 1"/><path d="M14 11a5 5 0 00-7 0l-2 2a5 5 0 007 7l1-1"/></svg></span><span class="res-nm">Day 3 · Capstone</span><span class="res-tag">Day plan</span></a>
 <a class="res" href="coded-alshaya-day-2-deck.html" target="_blank"><span class="res-ic"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 007 0l2-2a5 5 0 00-7-7l-1 1"/><path d="M14 11a5 5 0 00-7 0l-2 2a5 5 0 007 7l1-1"/></svg></span><span class="res-nm">Day 2 slide deck</span><span class="res-tag">Slides</span></a>
 <a class="res" href="coded-alshaya-day-2-lab.html"><span class="res-ic"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 007 0l2-2a5 5 0 00-7-7l-1 1"/><path d="M14 11a5 5 0 00-7 0l-2 2a5 5 0 007 7l1-1"/></svg></span><span class="res-nm">Day 2 hands-on lab</span><span class="res-tag">Lab</span></a>
-<a class="res" href="alshaya-day-2-dataset.xlsx" download><span class="res-ic"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 007 0l2-2a5 5 0 00-7-7l-1 1"/><path d="M14 11a5 5 0 00-7 0l-2 2a5 5 0 007 7l1-1"/></svg></span><span class="res-nm">Day 2 dataset workbook</span><span class="res-tag">XLSX</span></a>
+<a class="res" href="alshaya-quarterly-operations-report.pdf" download><span class="res-ic"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 007 0l2-2a5 5 0 00-7-7l-1 1"/><path d="M14 11a5 5 0 00-7 0l-2 2a5 5 0 007 7l1-1"/></svg></span><span class="res-nm">Quarterly operations report</span><span class="res-tag">PDF · L2.3</span></a>
+<a class="res" href="alshaya-day-2-dataset.xlsx" download><span class="res-ic"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 007 0l2-2a5 5 0 00-7-7l-1 1"/><path d="M14 11a5 5 0 00-7 0l-2 2a5 5 0 007 7l1-1"/></svg></span><span class="res-nm">Day 2 dataset</span><span class="res-tag">Excel · L2.3</span></a>
+<a class="res" href="coded-alshaya-day-1-lab.html#t8"><span class="res-ic"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 007 0l2-2a5 5 0 00-7-7l-1 1"/><path d="M14 11a5 5 0 00-7 0l-2 2a5 5 0 007 7l1-1"/></svg></span><span class="res-nm">Day 1 lab, tasks L1.8 and L1.9</span><span class="res-tag">If carried over</span></a>
 <a class="res" href="index.html"><span class="res-ic"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 007 0l2-2a5 5 0 00-7-7l-1 1"/><path d="M14 11a5 5 0 00-7 0l-2 2a5 5 0 007 7l1-1"/></svg></span><span class="res-nm">Programme overview</span><span class="res-tag">Overview</span></a>
           </div>
         </section>
