@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Day 1 deck · Chat. Cohort 4 (22 Dec 2026), 1:00 to 4:00 PM, then Ahmad's implementation hour.
 
-Sequence: welcome + roadmap -> MAP pre-test -> trained knowledge vs web search -> robot-cat
+Sequence: welcome + roadmap -> MAP pre-test -> training vs web search (Claude decides) -> robot-cat
 describe-and-draw -> Goal / Context / Source / Expectations -> break -> uploads (PDF, Excel,
 screenshot) -> Artifacts and files (calculator, dashboard, deck, Word) -> implementation hour.
 Every concept has one short exercise; slide Lx.y = lab task #y in coded-alshaya-day-1-lab.html.
@@ -22,8 +22,8 @@ def add(sid, label, html, attrs="", notes=""):
 add("cover", "Title", cover(1, "AI Takes the", "Manual Work",
     "Day 1 · Chat. Ask well, give the AI your files, and get finished work back. Practiced in Claude.",
     "Tuesday 22 December 2026"),
-    notes="The day before: on a trainee account, confirm web search, Artifacts and file creation (Settings > "
-          "Capabilities) are on. L1.1, L1.6 to L1.9 depend on them.\n\n"
+    notes="The day before: on a trainee account, confirm Artifacts and file creation (Settings > Capabilities) "
+          "are on, and that a question about this week's news returns sources. L1.1 and L1.6 to L1.9 depend on them.\n\n"
           "Doors open at 12:50. Have Claude open on the projector before anyone sits down.\n\n"
           "Ask everyone to log in to their own Claude account now, on their laptop. Check the room: "
           "every trainee should see the Claude chat box before 1:05.")
@@ -43,7 +43,7 @@ add("s1", "Welcome", pad(
 
 add("s2", "Your manual tasks", question(
  "Open Claude now",
- 'Type this into Claude: <span class="hl">“I work in [your department]. Which parts of my week could you take over?”</span>',
+ 'Ask Claude: <span class="hl">“I work in [department]. What could you take off my week?”</span>',
  extra='''  <div class="taskcap b">
     <div class="taskrow">
       <input id="taskInput" type="text" autocomplete="off" spellcheck="false"
@@ -82,24 +82,25 @@ add("map", "MAP pre-test", task("MAP", "Pre-course check", 30, None, 0, [
 add("sec1", "01 · Asking", section("01", "Asking Claude Questions"))
 
 add("know", "Two ways Claude answers", comparison("Two ways Claude <span class=\"hl\">answers</span>",
- "Trained knowledge", "What Claude learned in training. Fast, but can be out of date. No sources.",
- "Web search", "Claude searches first, then answers with links. For anything recent.",
- "Recent or specific? <b>Turn on web search, then open the links.</b>"),
- notes="Show where web search is switched on: the + button under the chat box, then Web search. In the "
-       "newer Claude layout there is no switch and Claude searches by itself; then say 'search the web' or "
-       "'answer only from what you already know, do not search'.\n\n"
-       "Simple rule for the room: general know-how comes from trained knowledge; prices, regulations, news, "
-       "and anything from this year need web search and a quick look at the sources.")
+ "From training", "What it already learned. No links. Can be out of date.",
+ "From a web search", "It searches first. You see the sources and links.",
+ "No switch: <b>Claude decides. Look for the sources.</b>"),
+ notes="There is no web search switch to teach. Claude decides from the question whether to search: a "
+       "general question ('what is retention in a construction contract?') comes from training; a question "
+       "about this week, prices or new rules usually triggers a search.\n\n"
+       "How to tell: while it works you see a searching step, and the answer carries source links. To steer it, "
+       "say so in words: 'search the web for the latest...' or 'answer from what you already know'.\n\n"
+       "Rule for the room: if the answer matters and has no sources, ask for them, then open one.")
 
-add("l11", "L1.1 · Web search", task("L1.1", "With and without web search", 7, LAB, 1, [
-  ("Turn web search off", "Ask about something from this week in your field."),
-  ("Turn web search on", "Ask the same question in a new chat."),
-  ("Compare the two answers", "Which one is current? Which one shows sources?"),
+add("l11", "L1.1 · Did it search?", task("L1.1", "Did Claude search?", 7, LAB, 1, [
+  ("Ask a general question", "Something true for years."),
+  ("Ask a this-week question", "Prices, rules or news in your field."),
+  ("Compare", "Which one searched? Look for sources."),
  ]), ' data-exmin="7"',
  notes="Role ideas are in the lab: Kuwait construction material prices this month (engineering), a new "
        "labor or residency rule (HR), this week's KWD exchange rates (Finance), new retail openings in "
        "Kuwait (BD), public holidays for the coming year (admin).\n\n"
-       "Debrief: the answer without web search often sounds confident and is out of date. That is the "
+       "Debrief: did every this-week answer search? If one did not, it may be out of date while sounding sure. That is the "
        "first 'always check' moment of the day.")
 
 # ------------------------------------------------------------------ robot cat (lead-in to the framework)
@@ -152,8 +153,7 @@ add("sec2", "02 · The framework", section("02", "Goal · Context · Source · E
 add("gcse", "The framework image", image_slide("Microsoft's prompt framework",
  "Four parts of a <span class=\"hl\">good prompt</span>", IMG,
  "Microsoft prompt framework: Goal, Context, Source, Expectations",
- f'Image: Microsoft, “Get started writing prompts in Microsoft Copilot”. <a href="{MSFT}" target="_blank" rel="noopener">support.microsoft.com</a>',
- footer="Microsoft wrote it for Copilot. <b>The same four parts work in Claude and any other AI tool.</b>"),
+ f'Image: Microsoft, “Get started writing prompts in Microsoft Copilot”. <a href="{MSFT}" target="_blank" rel="noopener">support.microsoft.com</a>'),
  notes="Read the example sentence on the image out loud and point to each color.\n\n"
        "Goal: what response you want. Context: why you need it and who is involved. Source: which "
        "information or samples to use. Expectations: how the response should be delivered.")
@@ -163,8 +163,9 @@ add("gcse4", "The four parts", gridcards("The four parts, <span class=\"hl\">in 
   ("🧭", "Context", "Why, and who is involved?"),
   ("📎", "Source", "Which file or text to use?"),
   ("📐", "Expectations", "Format, length, tone, file type.")],
- note="Miss a part and Claude guesses it. <b>The guess is rarely what you wanted.</b>"),
- notes="Keep this slide short. The next slide is the important one for this group.")
+ note="Written for Copilot. <b>Works in Claude and any other AI tool.</b>"),
+ notes="Miss a part and the AI guesses it, and the guess is rarely what you wanted.\n\n"
+       "Keep this slide short. The next slide is the important one for this group.")
 
 add("source", "Source = your files", reveal("📎", "No connectors? <span class=\"hl\">Source</span> is what you give it.",
  '<span class="al">Your accounts today</span>Claude cannot open your email, calendar or Office files. '

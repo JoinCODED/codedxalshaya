@@ -33,7 +33,7 @@ DAYS = [
  "brief": "AI can take over the manual parts of your job, and today you see how. We practice in Claude, and "
           "everything you learn works in other AI tools too. Every trainee has a Claude "
           "account with file creation switched on, but no email or Office connectors, so all the work comes from "
-          "what you paste or upload. We start with the MAP pre-test, then learn when Claude needs web search, "
+          "what you paste or upload. We start with the MAP pre-test, then see when Claude decides to search the web, "
           "describe a drawing to feel why detail matters, and practice Microsoft's prompt framework: Goal, Context, "
           "Source, Expectations. After the break you upload a PDF, a spreadsheet and a screenshot, and end by asking "
           "for an interactive calculator, a dashboard, a PowerPoint file and a Word file. Every exercise is short, "
@@ -41,7 +41,7 @@ DAYS = [
  "ros": [
   ("1:00", "Welcome and the three-day roadmap", "Open Claude in the first minute: ask it which parts of your week it could take over."),
   ("1:10", "MAP pre-test", "30 minutes, alone, no Claude. Not graded. The same check returns on Day 3."),
-  ("1:40", "Asking questions: trained knowledge vs web search", "Lab L1.1: ask about something from this week with and without web search, and compare."),
+  ("1:40", "Asking questions: training vs web search", "Claude decides when to search. Lab L1.1: ask a general question and a this-week question, and spot which one searched."),
   ("1:55", "Describe it, draw it", "Two volunteers, one robot cat. Why Claude cannot see what is in your head."),
   ("2:10", "Goal · Context · Source · Expectations", "Microsoft's prompt framework, and why Source means your files. Lab L1.2: fix a weak prompt for your role."),
   ("2:30", "BREAK", ""),
@@ -55,7 +55,7 @@ DAYS = [
   ("4:35", "Ask for a finished file or Artifact: .docx, .xlsx, .pptx, a calculator or a dashboard. Ahmad checks each prompt."),
   ("4:50", "Three trainees show their result. Everyone keeps their prompt for Day 2."),
  ],
- "leave": ["Choose between trained knowledge and web search, and check the sources.",
+ "leave": ["Tell when Claude searched the web, and check its sources.",
            "Write prompts with Goal, Context, Source and Expectations.",
            "Upload a PDF, a spreadsheet or a screenshot, and check Claude's answer.",
            "Get back an Artifact or a real Word, Excel or PowerPoint file."],

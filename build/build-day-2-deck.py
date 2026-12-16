@@ -208,7 +208,7 @@ add("sched", "Scheduled tasks", reveal("⏰", "Claude can do it <span class=\"hl
  notes="Facts checked in December 2026: 'Scheduled' in the left sidebar (claude.ai/scheduled-task), then New "
        "task: 'Create with Claude' or 'Set up manually'. Pro and Max individually; Team and Enterprise only if "
        "an admin has enabled it. Check on a trainee account before class.\n\n"
-       "Without connectors, the best scheduled tasks use web search: a weekly market or regulation brief.")
+       "Without connectors, the best scheduled tasks ask Claude to search the web: a weekly market or regulation brief.")
 
 add("l26", "L2.6 · Schedule it", task("L2.6", "Set up one repeating task", 10, LAB, 6, [
   ("Open Scheduled in the sidebar", "New task › Create with Claude."),

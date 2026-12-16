@@ -975,6 +975,50 @@ a.ex-open:hover{color:#fff;border-color:rgba(200,50,74,.55);transform:translateY
 .rday .rh{font-size:22px;font-weight:900;color:#fff;margin:6px 0 10px;letter-spacing:-.4px;}
 .rday ul{margin:0;padding-left:18px;color:var(--w7);font-size:14.5px;line-height:1.6;}
 
+
+/* ===== room scale: readable from 10 to 15 m (sizes follow the projector, not the laptop) ===== */
+.demo-h{font-size:min(4.6vw,8.18vh)!important;line-height:1.3}
+.demo-h.sm{font-size:min(4.0vw,7.11vh)!important;line-height:1.3}
+.lead{font-size:min(2.2vw,3.91vh)!important;line-height:1.3}
+.ritem .rt, .rt{font-size:min(2.3vw,4.09vh)!important;line-height:1.3}
+.ritem .rd, .rd{font-size:min(1.8vw,3.20vh)!important;line-height:1.3}
+.rn{font-size:min(1.8vw,3.20vh)!important;line-height:1.3}
+.anchor{font-size:min(2.15vw,3.82vh)!important;line-height:1.3}
+.anchor .al{font-size:min(1.2vw,2.13vh)!important;line-height:1.3}
+.keyline{font-size:min(2.1vw,3.73vh)!important;line-height:1.3}
+.oc-txt{font-size:min(2.3vw,4.09vh)!important;line-height:1.3}
+.topic-tab, .bridge-tag, .topic-eyebrow, .ph-eyebrow, .cmp-col .cl, .rday .rk, .movetag{font-size:min(1.2vw,2.13vh)!important;line-height:1.3}
+.gcard .gh{font-size:min(2.3vw,4.09vh)!important;line-height:1.3}
+.gcard .gt{font-size:min(1.8vw,3.20vh)!important;line-height:1.3}
+.gcard .ge{font-size:min(2.6vw,4.62vh)!important;line-height:1.3}
+.cmp-col .cr{font-size:min(2.2vw,3.91vh)!important;line-height:1.3}
+.cmp-foot{font-size:min(1.9vw,3.38vh)!important;line-height:1.3}
+.exline{font-size:min(2.0vw,3.56vh)!important;line-height:1.3}
+.exline .xm{font-size:min(2.0vw,3.56vh)!important;line-height:1.3}
+.tsnote{font-size:min(1.15vw,2.04vh)!important;line-height:1.3}
+.ex-go{font-size:min(1.2vw,2.13vh)!important;line-height:1.3}
+.rday .rh{font-size:min(2.4vw,4.27vh)!important;line-height:1.3}
+.rday ul{font-size:min(1.9vw,3.38vh)!important;line-height:1.3}
+.ph-q{font-size:min(3.4vw,6.04vh)!important;line-height:1.3}
+.sech{font-size:min(5.4vw,9.60vh)!important;line-height:1.3}
+.cv2-sub{font-size:min(1.55vw,2.76vh)!important;line-height:1.3}
+.cv2-mi, .cv2-standby{font-size:min(1.1vw,1.96vh)!important;line-height:1.3}
+.imgcredit{font-size:min(1.0vw,1.78vh)!important;line-height:1.3}
+.taskrow input, .taskchip{font-size:min(1.7vw,3.02vh)!important;line-height:1.3}
+.rv-emoji{font-size:min(3.6vw,6.40vh)!important;line-height:1.3}
+.slide-pad{padding:min(4.2vw,7.47vh) min(4.6vw,8.18vh) min(8.4vw,14.93vh)!important;max-width:none!important}
+.road,.gcards,.oc-list,.cmp,.exs,.rmap,.anchor,.keyline,.lead,.cmp-foot{max-width:none!important}
+.road{gap:min(1.1vw,1.96vh)!important} .ritem{padding:min(1.15vw,2.04vh) min(1.4vw,2.49vh)!important;gap:min(1.2vw,2.13vh)!important}
+.oc-list{gap:min(0.8vw,1.42vh)!important} .oc-item{padding:min(0.95vw,1.69vh) min(1.4vw,2.49vh)!important}
+.oc-check{width:min(2.2vw,3.91vh)!important;height:min(2.2vw,3.91vh)!important;flex:none}
+.gcards{gap:min(1.1vw,1.96vh)!important} .gcard{padding:min(1.6vw,2.84vh) min(1.4vw,2.49vh)!important}
+.cmp{gap:min(1.1vw,1.96vh)!important} .cmp-col{padding:min(1.5vw,2.67vh) min(1.7vw,3.02vh)!important}
+.keyline,.anchor{padding:min(1.2vw,2.13vh) min(1.6vw,2.84vh)!important;margin-top:min(1.4vw,2.49vh)!important}
+.exline{padding:min(1.0vw,1.78vh) min(1.3vw,2.31vh)!important}
+.demo-h{margin-bottom:min(1.0vw,1.78vh)!important;line-height:1.08!important}
+.ex-go{padding:min(0.9vw,1.60vh) min(1.6vw,2.84vh)!important} .tsnote{padding:min(0.5vw,0.89vh) min(1.1vw,1.96vh)!important}
+.imgwrap img{width:auto!important;height:min(34vw,60.44vh)!important;max-height:none!important;max-width:90vw!important}
+.rday{padding:min(1.6vw,2.84vh)!important}
 /* speaker notes panel (press N) */
 .snotes{display:none;}
 .notes-ov{position:fixed;left:50%;bottom:74px;transform:translateX(-50%);z-index:60;width:min(860px,92vw);
@@ -1311,7 +1355,7 @@ a.ex-open:hover{color:#fff;border-color:rgba(200,50,74,.55);transform:translateY
 <div class="anchor b"><span class="al">Scheduled tasks</span>Write the task once, pick a time, and Claude runs it and leaves the result for you.</div>
 <div class="keyline b">Good for a weekly summary. <b>Bad for anything that sends, pays or deletes.</b></div>
 </div>
-<div class="snotes"><p>Facts checked in December 2026: 'Scheduled' in the left sidebar (claude.ai/scheduled-task), then New task: 'Create with Claude' or 'Set up manually'. Pro and Max individually; Team and Enterprise only if an admin has enabled it. Check on a trainee account before class.</p><p>Without connectors, the best scheduled tasks use web search: a weekly market or regulation brief.</p></div>
+<div class="snotes"><p>Facts checked in December 2026: 'Scheduled' in the left sidebar (claude.ai/scheduled-task), then New task: 'Create with Claude' or 'Set up manually'. Pro and Max individually; Team and Enterprise only if an admin has enabled it. Check on a trainee account before class.</p><p>Without connectors, the best scheduled tasks ask Claude to search the web: a weekly market or regulation brief.</p></div>
 </div>
 
 <div class="slide" id="l26" data-exmin="10">

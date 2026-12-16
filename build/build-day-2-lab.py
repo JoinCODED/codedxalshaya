@@ -147,7 +147,7 @@ TASKS = [
 },
 {
  "app": "Claude · scheduled tasks", "title": "L2.6 · Set up one repeating task",
- "scenario": "A scheduled task runs on its own, every week. With no connectors, the best ones use web search: "
+ "scenario": "A scheduled task runs on its own, every week. With no connectors, the best ones ask Claude to search the web: "
              "a weekly brief on what changed in your field. (~10 min)",
  "launches": OPEN,
  "roles": [

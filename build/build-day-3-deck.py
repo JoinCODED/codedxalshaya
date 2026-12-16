@@ -82,27 +82,6 @@ add("rubric", "What good looks like", bullets("", "What good looks like", [
  ], footer="Not on the list: polish. <b>Checked beats beautiful.</b>"),
  notes="Read this before the first pair presents, so the room knows what to listen for.")
 
-# ------------------------------------------------------------------ close
-add("close", "Wrap", bullets("Three days", "What goes back to work <span class=\"hl\">with you</span>", [
-  "Prompts with <b>Goal, Context, Source, Expectations</b>",
-  "<b>Files in, finished files out</b>: Word, Excel, PowerPoint, Artifacts",
-  "<b>Projects, skills and scheduled tasks</b> that remember your work",
-  "The habit: <b>always check the numbers</b>",
- ], footer="AI can take over the manual parts of your job. <b>You keep the judgment.</b>"),
- notes="Thank the room and the client team. Hand over to Ahmad.")
-
-add("impl", "Implementation hour", bullets("4:00 to 5:00 PM · with Ahmad Maher", "Your 30-day plan", [
-  "<b>3 tasks</b> you will hand to Claude in the next 30 days",
-  "For each: the <b>Source</b> file and the tool (chat, Project, skill, scheduled)",
-  "A one-page <b>30-day plan</b> as a Word file",
-  "Then the <b>feedback survey</b>, and we close",
- ], footer="Use the last task in the Day 3 lab."),
- notes=f"Feedback survey: {FEEDBACK} (also on the Day 3 page). Leave 10 minutes for it before 5:00 PM.")
-
-add("end", "End", endslide("End of the workshop", "Go build", "on Sunday.",
-    "AI in Workflow for Professionals · CODED × Alshaya &amp; Al-Injaz",
-    "Thank you · cohort 4 · December 2026"))
-
 add("c31", "C3.1 · Plan", task("C3.1", "Pick, read, split the work", 10, LAB, 1, [
   ("Pick your scenario or workflow", "Tell Ali. No two pairs the same."),
   ("Create a capstone Project", "Add the workbook and short instructions."),
@@ -164,6 +143,27 @@ add("c37", "C3.7 · Present", task("C3.7", "About eight minutes per pair", 7, LA
  notes="6 pairs x (7 minutes + 1 question) = 48 minutes: finish by 4:00. Load every deck on one laptop during "
        "the break so changeovers take seconds. Press T on this slide to restart the 7-minute timer for each pair.")
 
+
+# ------------------------------------------------------------------ close
+add("close", "Wrap", bullets("Three days", "What goes back to work <span class=\"hl\">with you</span>", [
+  "Prompts with <b>Goal, Context, Source, Expectations</b>",
+  "<b>Files in, finished files out</b>: Word, Excel, PowerPoint, Artifacts",
+  "<b>Projects, skills and scheduled tasks</b> that remember your work",
+  "The habit: <b>always check the numbers</b>",
+ ], footer="AI can take over the manual parts of your job. <b>You keep the judgment.</b>"),
+ notes="Thank the room and the client team. Hand over to Ahmad.")
+
+add("impl", "Implementation hour", bullets("4:00 to 5:00 PM · with Ahmad Maher", "Your 30-day plan", [
+  "<b>3 tasks</b> you will hand to Claude in the next 30 days",
+  "For each: the <b>Source</b> file and the tool (chat, Project, skill, scheduled)",
+  "A one-page <b>30-day plan</b> as a Word file",
+  "Then the <b>feedback survey</b>, and we close",
+ ], footer="Use the last task in the Day 3 lab."),
+ notes=f"Feedback survey: {FEEDBACK} (also on the Day 3 page). Leave 10 minutes for it before 5:00 PM.")
+
+add("end", "End", endslide("End of the workshop", "Go build", "on Sunday.",
+    "AI in Workflow for Professionals · CODED × Alshaya &amp; Al-Injaz",
+    "Thank you · cohort 4 · December 2026"))
 
 if __name__ == "__main__":
     build(S, "coded-alshaya-day-3-deck.html",

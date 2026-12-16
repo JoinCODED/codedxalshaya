@@ -15,32 +15,31 @@ OPEN   = [{"label": "Open Claude", "href": CLAUDE, "note": "Start a new chat for
 
 TASKS = [
 {
- "app": "Claude · web search", "title": "L1.1 · With and without web search",
- "scenario": "Claude answers from what it learned in training, or it searches the web first. You will ask the "
-             "same question both ways and see the difference. (~7 min)",
+ "app": "Claude · web search", "title": "L1.1 · Did Claude search?",
+ "scenario": "There is no web search switch. Claude decides from your question whether to answer from what it "
+             "learned in training or to search the web first. Ask two questions and see which one searched. (~7 min)",
  "launches": OPEN,
  "roles": [
-   {"role": "Engineering", "text": "Ask about something that changes often in your field.",
-    "prompt": "What are the current prices of steel rebar and ready-mix concrete in Kuwait this month? Give sources."},
-   {"role": "HR", "text": "Ask about a recent rule or announcement.",
-    "prompt": "What changes to Kuwait labor or residency rules for private-sector employees were announced in the last three months? Give sources."},
-   {"role": "Finance", "text": "Ask about a figure that moves every week.",
-    "prompt": "What is the KWD to USD exchange rate this week, and has the Central Bank of Kuwait changed its discount rate recently? Give sources."},
-   {"role": "BD", "text": "Ask about something in the market right now.",
-    "prompt": "What new retail or mixed-use projects in Kuwait were announced or opened in the last three months? Give sources."},
-   {"role": "Admin", "text": "Ask about dates people plan around.",
-    "prompt": "What are the official public holidays in Kuwait for 2027? Give sources."},
+   {"role": "Engineering", "text": "General question: “What is retention in a construction contract?” This-week question: reveal below.",
+    "prompt": "What are the current prices of steel rebar and ready-mix concrete in Kuwait this month?"},
+   {"role": "HR", "text": "General question: “What should a probation review form include?” This-week question: reveal below.",
+    "prompt": "What changes to Kuwait labor or residency rules for private-sector employees were announced in the last three months?"},
+   {"role": "Finance", "text": "General question: “What is the difference between a budget variance and a forecast variance?” This-week question: reveal below.",
+    "prompt": "What is the KWD to USD exchange rate this week, and has the Central Bank of Kuwait changed its discount rate recently?"},
+   {"role": "BD", "text": "General question: “What makes a good tenant mix for a mall?” This-week question: reveal below.",
+    "prompt": "What new retail or mixed-use projects in Kuwait were announced or opened in the last three months?"},
+   {"role": "Admin", "text": "General question: “How do I write clear meeting minutes?” This-week question: reveal below.",
+    "prompt": "What are the official public holidays in Kuwait for 2027?"},
  ],
  "steps": [
-   "Turn web search OFF: the + button under the chat box, then Web search. If you do not see the switch, "
-   "start your prompt with “Answer only from what you already know. Do not search the web.”",
-   "Ask the question for your role (or your own question about this week).",
-   "Open a new chat, turn web search ON (or say “Search the web”), and ask the same question.",
-   "Compare: which answer is current, which shows sources, and did the first one admit it might be out of date?"
+   "Ask the general question for your role. Watch: does Claude search, or answer straight away?",
+   "Ask the this-week question for your role (reveal it below, or use your own).",
+   "Compare: which answer searched? Look for a searching step and source links.",
+   "If an answer that matters has no sources, ask: “Search the web and give me your sources.”"
  ],
- "findings": [{"label": "Answer without search", "hint": "one line"},
-              {"label": "Answer with search", "hint": "one line + one source"}],
- "expect": "Two answers side by side, and one sentence on which one you would trust and why.",
+ "findings": [{"label": "General question: did it search?", "hint": "yes / no"},
+              {"label": "This-week question: did it search?", "hint": "yes / no + one source"}],
+ "expect": "Two answers, and one sentence on how you could tell which one searched.",
  "stretch": "Open one of the sources Claude gave. Does the page really say what Claude said it says?"
 },
 {
