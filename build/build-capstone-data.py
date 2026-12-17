@@ -179,13 +179,13 @@ print('S1 planted: summary says B closed 6 in June; its own log shows', june_clo
 # ================================================================ S2 · Finance
 wb = new_wb()
 readme(wb, 'S2', 'The Cost Control Programme', [
-    'Budget vs Actual — the Q3 operating budget, planned against actual',
+    'Budget vs Actual — the Q2 2026 (April to June) operating budget, planned against actual',
     'Cost Detail — twelve months of monthly planned and actual cost, by category',
     'Occupancy & Income — six months of occupancy, rent and collections'])
 copy_source(wb, 'Budget vs Actual')
 
 ws = sheet(wb, 'Cost Detail', 'Monthly operating cost by category — Jul 2025 to Jun 2026',
-           'Sample data — fictional. The Apr–Jun months are the Q3 quarter in the Budget vs Actual sheet.',
+           'Sample data — fictional. The Apr–Jun months are the Q2 quarter in the Budget vs Actual sheet.',
            [12, 30, 16, 16, 40])
 header(ws, 4, ['Month', 'Category', 'Planned (KWD)', 'Actual (KWD)', 'Note'])
 rngB = random.Random(22)

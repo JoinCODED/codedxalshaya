@@ -50,7 +50,7 @@ SKILL_DEFAULT = (
  "Help me create a skill called \"monthly-property-summary\". When I ask for a monthly property performance summary, "
  "the skill should: 1) read the occupancy and income, maintenance and budget data in my files; 2) for the month I name, "
  "calculate occupancy, monthly rent and collection rate for each property, and count open high-priority maintenance "
- "tickets per property; 3) add the portfolio budget variance from the Budget vs Actual sheet (one Q3 table, not split by "
+ "tickets per property; 3) add the portfolio budget variance from the Budget vs Actual sheet (one Q2 2026 table, not split by "
  "property); 4) write a one-page summary with a 3-line headline, a table per property, three risks and three actions; "
  "5) list every number with its sheet so I can check it; 6) create it as a downloadable .docx file. Do not ask me "
  "questions: use sensible defaults and list them at the end. Then write the SKILL.md and package the skill as a ZIP I "

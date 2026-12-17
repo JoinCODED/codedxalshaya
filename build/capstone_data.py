@@ -16,9 +16,9 @@ SCENARIOS = {
  'S2': (
   'S2 · The Cost Control Program',
   'Finance',
-  'Q3 closed with maintenance KWD 7,300 over budget and utilities KWD 2,100 over, while marketing sat KWD 2,600 under. At the same time occupancy at [PROPERTY A] is sliding, income falling while costs rise.',
-  'A Q4 cost-control programme: three concrete measures, each tied to a budget line, plus a monthly variance review so overruns surface in weeks, not quarters.',
-  'Your workbook <b>alshaya-capstone-s2.xlsx</b>, the Q3 budget against actuals, twelve months of monthly cost by category, and six months of occupancy and income.',
+  'Q2 closed with maintenance KWD 7,300 over budget and utilities KWD 2,100 over, while marketing sat KWD 2,600 under. At the same time occupancy at [PROPERTY A] is sliding, income falling while costs rise.',
+  'A Q3 cost-control program: three concrete measures, each tied to a budget line, plus a monthly variance review so overruns surface in weeks, not quarters.',
+  'Your workbook <b>alshaya-capstone-s2.xlsx</b>, the Q2 budget against actuals, twelve months of monthly cost by category, and six months of occupancy and income.',
   'Every saving you promise must trace to a line in your workbook. A saving with no line behind it is a wish, not a measure.',
   'alshaya-capstone-s2.xlsx'),
  'S3': (
@@ -68,7 +68,7 @@ SCN = {
  'S1': ('a contractor performance regime: response-time standards by priority, a weekly scorecard and an escalation path',
    'the facilities team and our maintenance contractors',
    ['open tickets by age and by contractor', 'first-response time against the service level, by priority', 'tenant complaints by month']),
- 'S2': ('a Q4 cost-control programme: three measures tied to budget lines, plus a monthly variance review',
+ 'S2': ('a Q3 cost-control program: three measures tied to budget lines, plus a monthly variance review',
    'department heads',
    ['overspend and underspend by budget category', 'monthly cost by category over twelve months', 'occupancy and income over six months']),
  'S3': ('an upper-floor leasing campaign: incentives funded by the marketing underspend, an occupancy target and a 90-day plan',

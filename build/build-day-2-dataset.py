@@ -141,7 +141,7 @@ BUD = [
 sheet("Budget vs Actual",
       ["Category","Planned (KWD)","Actual (KWD)"],
       BUD, [30,16,16],
-      title="Q3 property operating budget",
+      title="Q2 2026 property operating budget (April to June, whole portfolio)",
       note="Sample data — fictional. Variance is deliberately left for you to calculate.",
       numfmt={2:"#,##0", 3:"#,##0"})
 
@@ -195,7 +195,7 @@ lines = [
  ("Sheets in this workbook", Font(name="Arial", size=11, bold=True)),
  ("Occupancy & Income   — 18 rows. Monthly occupancy, rent and collections, Jan–Jun 2026.", BODY_FONT),
  ("Maintenance Log      — 68 rows. Every ticket raised Apr–Jun 2026, open and closed.", BODY_FONT),
- ("Budget vs Actual     — 5 rows. Q3 operating budget, planned against actual.", BODY_FONT),
+ ("Budget vs Actual     — 5 rows. Q2 2026 (Apr–Jun) operating budget, whole portfolio, planned against actual.", BODY_FONT),
  ("Employee Survey      — 12 rows. Satisfaction scores across four departments.", BODY_FONT),
  ("Candidates           — 12 rows. Anonymous candidate screening sheet for the HR exercise.", BODY_FONT),
  ("", BODY_FONT),
@@ -203,7 +203,9 @@ lines = [
  ("Percentages and day counts are given; every total, average and variance is left for you", BODY_FONT),
  ("to calculate. That calculation is the exercise.", BODY_FONT),
  ("", BODY_FONT),
- ("This workbook is consistent with the Day 1 Quarterly Property Operations Report.", NOTE_FONT),
+ ("This workbook matches the Day 1 Quarterly Property Operations Report (Q2 2026, April to June).", NOTE_FONT),
+ ("Budget vs Actual is the whole portfolio for the quarter. The report shows some cost lines for one", NOTE_FONT),
+ ("property or for the year to date, so those figures are different by design.", NOTE_FONT),
 ]
 for i, (txt, f) in enumerate(lines, 1):
     c = ws.cell(i, 1, txt); c.font = f
