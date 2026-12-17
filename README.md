@@ -67,7 +67,9 @@ Every page is a single self-contained HTML file: CSS and JS inline, logo and ima
 fonts from Google. No bundler, no dependencies. Every page carries `noindex`.
 
 Decks: arrow keys or a presenter remote to move, **T** starts the exercise timer at the task's length,
-**N** shows speaker notes, **?** lists all controls. `#s12` in the URL opens slide 12.
+**N** (or the faint notebook icon top right) opens the notes drawer, **?** lists all controls. `#s12` in the URL opens slide 12.
+Notes are written in small markdown in the deck builders (`notes=` and the `DEMOS` dict): many slides carry a
+**Live demo** with steps, tap-to-copy prompts and sample-file downloads, and every exercise slide links to its lab task.
 Labs: `#t3` in the URL opens task 3; each exercise slide links straight to its lab task.
 
 ## How tasks are written

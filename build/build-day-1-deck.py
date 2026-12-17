@@ -314,6 +314,106 @@ add("end", "End", endslide("End of Day 1", "See you", "tomorrow.",
     "Day 2 · Beyond chat: voice, memory, Projects, skills and scheduled tasks",
     "Wednesday 23 December 2026 · 1:00 – 5:00 PM"))
 
+# ------------------------------------------------------------------ live demos (press N on the slide)
+from task_menu import MENU as _MENU
+_M = {m["id"]: m for m in _MENU}
+REP = "[the quarterly report](alshaya-quarterly-operations-report.pdf)"
+DEMOS = {
+ "s2": """Show it before they try it (1 minute).
+1. Open [Claude](https://claude.ai/new) on the projector.
+2. Copy and send:
+```
+I work in business development at a property developer in Kuwait. What could you take off my week?
+```
+3. Read two items aloud. Ask the room: which of these do you do every week?""",
+ "know": """Show the difference in 3 minutes.
+1. New chat. Copy and send this general question:
+```
+What is retention in a construction contract?
+```
+2. Point out: no searching step, no source links. This came from training.
+3. New chat. Copy and send this question about this week:
+```
+What are the current prices of steel rebar and ready-mix concrete in Kuwait this month?
+```
+4. Point to the searching step and the source links. Click one link and read one line aloud.
+5. Say: no switch. Claude decided, and the sources tell you it searched.""",
+ "gcse": """Turn Microsoft's example into one for this room (1 minute). Copy and send:
+```
+Goal: generate 3 to 5 bullet points to prepare me for a meeting with [TENANT A] about their lease renewal. Context: they asked for a lower rent last week. Source: the notes I paste below. Expectations: simple language, so I can get up to speed quickly.
+
+Notes: lease ends 31 March 2027; current rent KWD 4,250.000 a month; paid late twice this year; their sales are up 8% (their own figure); they want a 10% reduction.
+```
+Point at each part as Claude answers.""",
+ "source": """Show where Source goes (2 minutes).
+1. In a new chat, click the **+** button: show the upload option. Do not upload yet.
+2. Copy this email, paste it, then type one line under it: Summarize this in 3 bullet points.
+```
+From: [FACILITIES]
+Subject: North lift
+The north lift at [PROPERTY B] failed again on Tuesday. The contractor says the motor needs replacing, cost KWD 6,800, 3 nights of work. We need approval by Thursday to book January. Tenants on floors 10 to 14 complained twice this month.
+```
+3. Say: Claude only knows what is in the chat. This email is the Source.""",
+ "gcsex": """Run both prompts live (3 minutes).
+1. New chat. Copy and send the weak prompt:
+```
+Write a reminder about the late rent payments.
+```
+2. Point out: no names, no amounts, no dates. Claude guessed.
+3. New chat. Copy and send the full prompt with its Source:
+```
+Goal: a reminder letter to each tenant with overdue rent. Context: I am in the finance team; the tone gets firmer with each reminder. Source: the list below. Expectations: polite but firm, under 150 words each, amount and due date in bold.
+
+""" + _M["FIN-2"]["source"] + """
+```
+4. Ask the room: which part made the biggest difference? (Usually Source.)""",
+ "uploads": """Upload one of each, fast (4 minutes). Download the three files first:
+
+""" + REP + """ · [the Day 2 dataset](alshaya-day-2-dataset.xlsx) · [the payment certificate](alshaya-payment-certificate.png)
+
+1. New chat. Upload the PDF and send:
+```
+In two lines: what is this document and what period does it cover?
+```
+2. New chat. Upload the workbook and send:
+```
+List the sheets in this workbook, one line each.
+```
+3. New chat. Upload the image and send:
+```
+Read this table and tell me the total it shows.
+```
+Do not check anything yet: the next slide is about checking.""",
+ "check": """Catch Claude repeating a mistake (3 minutes). Download """ + REP + """.
+1. New chat. Upload the report and send:
+```
+What is the portfolio's total annualised rent roll?
+```
+2. Claude will most likely say KWD 4.72 million, because that is what the report says.
+3. Send:
+```
+Add up the rent roll for each property in section 3 yourself. Does it match the total?
+```
+4. It does not: the parts add up to KWD 4,550,000. Say: the summary repeated the mistake; only the check caught it.""",
+ "artifacts": """Show both kinds of result side by side (3 minutes).
+1. New chat. Copy and send:
+```
+Build an interactive Artifact: a service charge calculator. Inputs: unit area in m2 and rate per m2 per month in KWD. Show the monthly and yearly service charge, KWD with 3 decimals.
+```
+2. Change one input in the Artifact so the room sees it is live.
+3. In the same chat, copy and send:
+```
+Now write a one-paragraph notice to tenants explaining the new service charge rate of KWD 2.500 per m2 from 1 January 2027, as a downloadable .docx file.
+```
+4. Point at the two results: the Artifact lives in the chat; the file card downloads.""",
+}
+LAB_LINKS = {sid: f"[Open lab task {sid[1]}.{sid[2:]} on the projector]({LAB}#t{int(sid[2:])})"
+             for sid in ["l11", "l12", "l13", "l14", "l15", "l16", "l17", "l18", "l19"]}
+LAB_LINKS["impl"] = f"[Open the implementation-hour task]({LAB}#t10)"
+for _i, _s in enumerate(S):
+    if _s[0] in LAB_LINKS:
+        S[_i] = _s[:4] + (((_s[4] + "\n\n") if len(_s) > 4 and _s[4] else "") + LAB_LINKS[_s[0]],)
+
 if __name__ == "__main__":
     build(S, "coded-alshaya-day-1-deck.html",
-          "Day 1 · Chat · CODED × Alshaya", "coded-alshaya-day-1.html", "Day 1")
+          "Day 1 · Chat · CODED × Alshaya", "coded-alshaya-day-1.html", "Day 1", demos=DEMOS)

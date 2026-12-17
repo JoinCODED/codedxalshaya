@@ -218,12 +218,33 @@ a.ex-open:hover{color:#fff;border-color:rgba(200,50,74,.55);transform:translateY
 .rday{padding:min(1.6vw,2.84vh)!important}
 /* speaker notes panel (press N) */
 .snotes{display:none;}
-.notes-ov{position:fixed;left:50%;bottom:74px;transform:translateX(-50%);z-index:60;width:min(860px,92vw);
-  max-height:38vh;overflow:auto;background:rgba(14,8,11,.96);border:1px solid rgba(200,50,74,.4);border-radius:14px;
-  padding:16px 20px;color:var(--w8);font-size:15px;line-height:1.55;display:none;box-shadow:0 20px 50px rgba(0,0,0,.5);}
-.notes-ov.on{display:block;}
-.notes-ov .nk{font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--rose-lt);margin-bottom:8px;}
-.notes-ov p{margin:0 0 8px;}
+.notes-ov{position:fixed;top:0;right:0;bottom:0;z-index:400;width:min(460px,40vw);overflow-y:auto;
+  background:rgba(12,7,9,.97);border-left:1px solid rgba(200,50,74,.35);box-shadow:-24px 0 60px rgba(0,0,0,.55);
+  padding:22px 24px 40px;color:var(--w8);font-size:15px;line-height:1.55;transform:translateX(102%);transition:transform .22s ease;}
+.notes-ov.on{transform:none;}
+.notes-ov .nk{display:flex;align-items:center;justify-content:space-between;font-family:var(--mono);font-size:10.5px;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--rose-lt);margin-bottom:14px;}
+.notes-ov .nk button{background:none;border:1px solid var(--w1);color:var(--w6);border-radius:8px;padding:4px 9px;cursor:pointer;font:700 11px var(--mono);}
+.notes-ov p{margin:0 0 10px;}
+.notes-ov h4{font-size:13px;font-family:var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#E9C46A;margin:18px 0 8px;}
+.notes-ov ol,.notes-ov ul{margin:0 0 10px;padding-left:20px;}
+.notes-ov li{margin-bottom:6px;}
+.notes-ov b{color:#fff;}
+.notes-ov code{font-family:var(--mono);font-size:12.5px;background:var(--w06);padding:1px 5px;border-radius:4px;}
+.notes-ov a{color:var(--rose-lt);}
+.nb-copy{position:relative;margin:4px 0 12px;background:rgba(0,0,0,.4);border:1px solid rgba(200,50,74,.35);border-radius:10px;
+  padding:26px 13px 11px;font-family:var(--mono);font-size:12px;line-height:1.55;color:var(--w8);white-space:pre-wrap;cursor:pointer;}
+.nb-copy::before{content:'\\2398  Tap to copy';position:absolute;top:7px;left:12px;font-size:9.5px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--rose-lt);font-weight:700;}
+.nb-copy.copied{border-color:rgba(61,200,115,.6);}
+.nb-copy.copied::before{content:'\\2713  Copied';color:#6fd69a;}
+.nb-dl{display:inline-flex;align-items:center;gap:8px;margin:2px 6px 8px 0;padding:8px 12px;border-radius:9px;
+  border:1px solid rgba(61,200,115,.35);background:rgba(61,200,115,.08);color:var(--w8)!important;text-decoration:none;font-size:13px;font-weight:700;}
+.nb-ico{position:absolute;top:20px;right:22px;z-index:6;width:30px;height:30px;border-radius:8px;display:flex;align-items:center;
+  justify-content:center;background:transparent;border:1px solid transparent;color:var(--w3);cursor:pointer;opacity:.55;transition:opacity .15s,border-color .15s;}
+.nb-ico:hover{opacity:1;border-color:var(--w1);color:var(--w7);}
+.nb-ico svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
+.movetag{right:64px!important;}
 
 /* pills are inline elements inside a flex column — stop them stretching full width */
 .slide-pad > .bridge-tag,
@@ -460,7 +481,7 @@ _CHROME = """
   </div>
 </div>
 <div class="pres-tag" id="prestag"></div>
-<div class="notes-ov" id="notesOv"><div class="nk">Speaker notes · press N to hide</div><div id="notesBody"></div></div>
+<div class="notes-ov" id="notesOv"><div class="nk"><span id="notesHead">Speaker notes</span><button id="notesClose" type="button">Close · N</button></div><div id="notesBody"></div></div>
 """
 
 _SCRIPT = r"""
@@ -577,7 +598,13 @@ function startBreakCountdown(s){if(brkTimer){clearInterval(brkTimer);brkTimer=nu
   brkTimer=setInterval(function(){total--;if(total<=0){total=0;r();clearInterval(brkTimer);brkTimer=null;}else r();},1000);}
 /* ===== speaker notes ===== */
 var NOTES_ON=false;
-function notesRender(){var b=document.getElementById('notesBody');if(!b)return;var n=slides[idx].querySelector('.snotes');b.innerHTML=n?n.innerHTML:'<p>No notes for this slide.</p>';}
+function notesRender(){var b=document.getElementById('notesBody');if(!b)return;var n=slides[idx].querySelector('.snotes');b.innerHTML=n?n.innerHTML:'<p>No notes for this slide.</p>';
+  var h=document.getElementById('notesHead');if(h)h.textContent='Notes \u00b7 slide '+(idx+1)+' of '+total;
+  [].slice.call(b.querySelectorAll('.nb-copy')).forEach(function(el){el.onclick=function(){var t=el.textContent;var ok=function(){el.classList.add('copied');setTimeout(function(){el.classList.remove('copied');},1600);};
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){});}else{var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');ok();}catch(e){}document.body.removeChild(ta);}};});}
+(function(){var c=document.getElementById('notesClose');if(c)c.onclick=function(e){e.stopPropagation();toggleNotes();};
+  var o=document.getElementById('notesOv');if(o)o.addEventListener('click',function(e){e.stopPropagation();});
+  [].slice.call(document.querySelectorAll('.nb-ico')).forEach(function(b){b.addEventListener('click',function(e){e.stopPropagation();if(!NOTES_ON)toggleNotes();else notesRender();});});})();
 function toggleNotes(){NOTES_ON=!NOTES_ON;var o=document.getElementById('notesOv');if(o)o.classList.toggle('on',NOTES_ON);notesRender();}
 taskRender();(function(){var m=(location.hash||'').match(/^#s(\d+)$/);show(m?Math.min(total-1,Math.max(0,+m[1]-1)):0);})();
 /* ===== on-demand BREAK timer ===== */
@@ -609,7 +636,56 @@ FAVICON = ("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F200
 
 
 
-def build(slides, out, title, back_href, back_label):
+NB_ICON = ('<button class="nb-ico" type="button" title="Speaker notes (N)" aria-label="Speaker notes">'
+           '<svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v18M12 8h4M12 12h4"/></svg></button>')
+_FILE = re.compile(r"\.(pdf|xlsx|png|zip|docx|pptx)(#.*)?$")
+
+def _inline(t):
+    t = _html.escape(t, quote=False)
+    t = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", t)
+    t = re.sub(r"`([^`]+)`", r"<code>\1</code>", t)
+    def link(m):
+        label, href = m.group(1), m.group(2)
+        if _FILE.search(href):
+            return f'<a class="nb-dl" href="{href}" download>⬇ {label}</a>'
+        return f'<a href="{href}" target="_blank" rel="noopener">{label} ↗</a>'
+    return re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", link, t)
+
+def md(text):
+    """Small markdown for speaker notes: ## heading, 1. steps, - bullets, ``` copy blocks ```, **bold**, `code`, [links](url)."""
+    out, para, lst, lines = [], [], None, text.split("\n")
+    def flush():
+        nonlocal para, lst
+        if para: out.append("<p>" + " ".join(_inline(x) for x in para) + "</p>"); para = []
+        if lst:
+            start = f' start="{lst[2]}"' if lst[0] == "ol" and lst[2] != 1 else ""
+            out.append(f"<{lst[0]}{start}>" + "".join(f"<li>{_inline(x)}</li>" for x in lst[1]) + f"</{lst[0]}>"); lst = None
+    i = 0
+    while i < len(lines):
+        ln = lines[i]
+        if ln.strip().startswith("```"):
+            flush(); j = i + 1; buf = []
+            while j < len(lines) and not lines[j].strip().startswith("```"):
+                buf.append(lines[j]); j += 1
+            out.append('<div class="nb-copy">' + _html.escape("\n".join(buf), quote=False) + "</div>"); i = j + 1; continue
+        if not ln.strip(): flush()
+        elif ln.startswith("## "): flush(); out.append(f"<h4>{_inline(ln[3:])}</h4>")
+        elif re.match(r"\d+\. ", ln):
+            if para: flush()
+            if not lst or lst[0] != "ol": flush(); lst = ("ol", [], int(ln.split(".")[0]))
+            lst[1].append(re.sub(r"^\d+\. ", "", ln))
+        elif ln.startswith("- "):
+            if para: flush()
+            if not lst or lst[0] != "ul": flush(); lst = ("ul", [], 1)
+            lst[1].append(ln[2:])
+        else:
+            if lst: flush()
+            para.append(ln)
+        i += 1
+    flush()
+    return "".join(out)
+
+def build(slides, out, title, back_href, back_label, demos=None):
     """slides: list of (sid, label, html, attrs[, notes]). Writes site/<out>."""
     global S
     S = slides
@@ -617,8 +693,11 @@ def build(slides, out, title, back_href, back_label):
     for item in slides:
         sid, label, body, attrs = item[:4]
         notes = item[4] if len(item) > 4 else ""
+        demo = (demos or {}).get(sid)
+        if demo:
+            notes = (notes + "\n\n" if notes else "") + "## Live demo\n" + demo.strip("\n")
         if notes:
-            body += '\n<div class="snotes">' + "".join(f"<p>{p}</p>" for p in notes.split("\n\n")) + '</div>'
+            body += '\n<div class="snotes">' + md(notes) + '</div>' + NB_ICON
         norm.append((sid, label, body, attrs))
     slides_html = [f'<div class="{"slide active" if i==0 else "slide"}" id="{sid}"{attrs}>\n{body}\n</div>'
                    for i, (sid, _, body, attrs) in enumerate(norm)]

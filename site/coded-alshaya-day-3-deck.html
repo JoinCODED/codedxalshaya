@@ -1021,12 +1021,33 @@ a.ex-open:hover{color:#fff;border-color:rgba(200,50,74,.55);transform:translateY
 .rday{padding:min(1.6vw,2.84vh)!important}
 /* speaker notes panel (press N) */
 .snotes{display:none;}
-.notes-ov{position:fixed;left:50%;bottom:74px;transform:translateX(-50%);z-index:60;width:min(860px,92vw);
-  max-height:38vh;overflow:auto;background:rgba(14,8,11,.96);border:1px solid rgba(200,50,74,.4);border-radius:14px;
-  padding:16px 20px;color:var(--w8);font-size:15px;line-height:1.55;display:none;box-shadow:0 20px 50px rgba(0,0,0,.5);}
-.notes-ov.on{display:block;}
-.notes-ov .nk{font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--rose-lt);margin-bottom:8px;}
-.notes-ov p{margin:0 0 8px;}
+.notes-ov{position:fixed;top:0;right:0;bottom:0;z-index:400;width:min(460px,40vw);overflow-y:auto;
+  background:rgba(12,7,9,.97);border-left:1px solid rgba(200,50,74,.35);box-shadow:-24px 0 60px rgba(0,0,0,.55);
+  padding:22px 24px 40px;color:var(--w8);font-size:15px;line-height:1.55;transform:translateX(102%);transition:transform .22s ease;}
+.notes-ov.on{transform:none;}
+.notes-ov .nk{display:flex;align-items:center;justify-content:space-between;font-family:var(--mono);font-size:10.5px;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--rose-lt);margin-bottom:14px;}
+.notes-ov .nk button{background:none;border:1px solid var(--w1);color:var(--w6);border-radius:8px;padding:4px 9px;cursor:pointer;font:700 11px var(--mono);}
+.notes-ov p{margin:0 0 10px;}
+.notes-ov h4{font-size:13px;font-family:var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#E9C46A;margin:18px 0 8px;}
+.notes-ov ol,.notes-ov ul{margin:0 0 10px;padding-left:20px;}
+.notes-ov li{margin-bottom:6px;}
+.notes-ov b{color:#fff;}
+.notes-ov code{font-family:var(--mono);font-size:12.5px;background:var(--w06);padding:1px 5px;border-radius:4px;}
+.notes-ov a{color:var(--rose-lt);}
+.nb-copy{position:relative;margin:4px 0 12px;background:rgba(0,0,0,.4);border:1px solid rgba(200,50,74,.35);border-radius:10px;
+  padding:26px 13px 11px;font-family:var(--mono);font-size:12px;line-height:1.55;color:var(--w8);white-space:pre-wrap;cursor:pointer;}
+.nb-copy::before{content:'\2398  Tap to copy';position:absolute;top:7px;left:12px;font-size:9.5px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--rose-lt);font-weight:700;}
+.nb-copy.copied{border-color:rgba(61,200,115,.6);}
+.nb-copy.copied::before{content:'\2713  Copied';color:#6fd69a;}
+.nb-dl{display:inline-flex;align-items:center;gap:8px;margin:2px 6px 8px 0;padding:8px 12px;border-radius:9px;
+  border:1px solid rgba(61,200,115,.35);background:rgba(61,200,115,.08);color:var(--w8)!important;text-decoration:none;font-size:13px;font-weight:700;}
+.nb-ico{position:absolute;top:20px;right:22px;z-index:6;width:30px;height:30px;border-radius:8px;display:flex;align-items:center;
+  justify-content:center;background:transparent;border:1px solid transparent;color:var(--w3);cursor:pointer;opacity:.55;transition:opacity .15s,border-color .15s;}
+.nb-ico:hover{opacity:1;border-color:var(--w1);color:var(--w7);}
+.nb-ico svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
+.movetag{right:64px!important;}
 
 /* pills are inline elements inside a flex column — stop them stretching full width */
 .slide-pad > .bridge-tag,
@@ -1054,7 +1075,7 @@ a.ex-open:hover{color:#fff;border-color:rgba(200,50,74,.55);transform:translateY
   <div class="cv2-standby"><span class="pdot"></span> Ali Taqi · Alshaya &amp; Al-Injaz</div>
   <div class="cv2-cue">press <kbd>→</kbd> to begin · <kbd>?</kbd> for controls · <kbd>N</kbd> for notes</div>
 </div>
-<div class="snotes"><p>Before 1:00 PM: print or prepare the pair list (6 pairs of 2) and the scenario list S1 to S7, so pairs can choose quickly at 1:30.</p></div>
+<div class="snotes"><p>Before 1:00 PM: print or prepare the pair list (6 pairs of 2) and the scenario list S1 to S7, so pairs can choose quickly at 1:30.</p></div><button class="nb-ico" type="button" title="Speaker notes (N)" aria-label="Speaker notes"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v18M12 8h4M12 12h4"/></svg></button>
 </div>
 
 <div class="slide" id="sched">
@@ -1070,7 +1091,7 @@ a.ex-open:hover{color:#fff;border-color:rgba(200,50,74,.55);transform:translateY
 </div>
 
 </div>
-<div class="snotes"><p>4:00 to 5:00 PM is the implementation hour with Ahmad: a 30-day plan for each trainee, the feedback survey, and the close.</p></div>
+<div class="snotes"><p>4:00 to 5:00 PM is the implementation hour with Ahmad: a 30-day plan for each trainee, the feedback survey, and the close.</p></div><button class="nb-ico" type="button" title="Speaker notes (N)" aria-label="Speaker notes"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v18M12 8h4M12 12h4"/></svg></button>
 </div>
 
 <div class="slide" id="map" data-exmin="30">
@@ -1085,7 +1106,7 @@ a.ex-open:hover{color:#fff;border-color:rgba(200,50,74,.55);transform:translateY
 </div>
 <div class="exrow b"><button class="ex-go" onclick="exStart(1800)">▶ Start 30:00</button><span class="tsnote">Link on the Day 3 page · portal survey</span></div>
 </div>
-<div class="snotes"><p>MAP post-test link: https://portal.joincoded.com/sv/alshaya-map-test-ai-in-workflow-post-map (also on the Day 3 page).</p><p>Trainees who finish early read the scenario list in the lab (task C3.1) but do not start building.</p></div>
+<div class="snotes"><p>MAP post-test link: https://portal.joincoded.com/sv/alshaya-map-test-ai-in-workflow-post-map (also on the Day 3 page).</p><p>Trainees who finish early read the scenario list in the lab (task C3.1) but do not start building.</p></div><button class="nb-ico" type="button" title="Speaker notes (N)" aria-label="Speaker notes"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v18M12 8h4M12 12h4"/></svg></button>
 </div>
 
 <div class="slide" id="sec1">
@@ -1109,7 +1130,7 @@ a.ex-open:hover{color:#fff;border-color:rgba(200,50,74,.55);transform:translateY
 </div>
 <div class="keyline b">Everything from Day 1 and Day 2, used on one real piece of work.</div>
 </div>
-<div class="snotes"><p>Make the link explicit: Day 1 gave them prompts, uploads, Artifacts and files. Day 2 gave them Projects and skills. Today uses all of it.</p></div>
+<div class="snotes"><p>Make the link explicit: Day 1 gave them prompts, uploads, Artifacts and files. Day 2 gave them Projects and skills. Today uses all of it.</p></div><button class="nb-ico" type="button" title="Speaker notes (N)" aria-label="Speaker notes"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v18M12 8h4M12 12h4"/></svg></button>
 </div>
 
 <div class="slide" id="pairs">
@@ -1124,7 +1145,7 @@ a.ex-open:hover{color:#fff;border-color:rgba(200,50,74,.55);transform:translateY
 </div>
 <div class="keyline b">Each workbook has <b>one planted inconsistency</b>. Find it before it reaches your brief.</div>
 </div>
-<div class="snotes"><p>S1 Contractor Turnaround (facilities), S2 Cost Control (finance), S3 Upper-Floor Push (leasing), S4 Hiring Sprint (HR), S5 Engagement Turnaround (HR), S6 Tenant Confidence (communications), S7 Launch Readiness (operations). No two pairs on the same scenario.</p><p>Own option: the pair uses the menu task, Project and skill from the implementation hours, with its fictional sample material, so no new files are needed. Answer key for the planted inconsistencies: instructor/coded-alshaya-capstone-data-key.html.</p></div>
+<div class="snotes"><p>S1 Contractor Turnaround (facilities), S2 Cost Control (finance), S3 Upper-Floor Push (leasing), S4 Hiring Sprint (HR), S5 Engagement Turnaround (HR), S6 Tenant Confidence (communications), S7 Launch Readiness (operations). No two pairs on the same scenario.</p><p>Own option: the pair uses the menu task, Project and skill from the implementation hours, with its fictional sample material, so no new files are needed. Answer key for the planted inconsistencies: instructor/coded-alshaya-capstone-data-key.html.</p><h4>Live demo</h4><p>Workbooks, if a pair cannot download from the lab: <a class="nb-dl" href="alshaya-capstone-s1.xlsx" download>⬇ S1</a> · <a class="nb-dl" href="alshaya-capstone-s2.xlsx" download>⬇ S2</a> · <a class="nb-dl" href="alshaya-capstone-s3.xlsx" download>⬇ S3</a> · <a class="nb-dl" href="alshaya-capstone-s4.xlsx" download>⬇ S4</a> · <a class="nb-dl" href="alshaya-capstone-s5.xlsx" download>⬇ S5</a> · <a class="nb-dl" href="alshaya-capstone-s6.xlsx" download>⬇ S6</a> · <a class="nb-dl" href="alshaya-capstone-s7.xlsx" download>⬇ S7</a></p><p>Show the lab's C3.1 on the projector so pairs see the scenario chips.</p></div><button class="nb-ico" type="button" title="Speaker notes (N)" aria-label="Speaker notes"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v18M12 8h4M12 12h4"/></svg></button>
 </div>
 
 <div class="slide" id="roles">
@@ -1137,7 +1158,7 @@ a.ex-open:hover{color:#fff;border-color:rgba(200,50,74,.55);transform:translateY
 </div>
 <div class="cmp-foot b">Swap roles for each deliverable. <b>Both of you present.</b></div>
 </div>
-<div class="snotes"><p>This is the 'always check Claude's work' habit from Day 1, built into the team.</p></div>
+<div class="snotes"><p>This is the 'always check Claude's work' habit from Day 1, built into the team.</p></div><button class="nb-ico" type="button" title="Speaker notes (N)" aria-label="Speaker notes"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v18M12 8h4M12 12h4"/></svg></button>
 </div>
 
 <div class="slide" id="rubric">
@@ -1151,7 +1172,7 @@ a.ex-open:hover{color:#fff;border-color:rgba(200,50,74,.55);transform:translateY
 </div>
 <div class="keyline b">Not on the list: polish. <b>Checked beats beautiful.</b></div>
 </div>
-<div class="snotes"><p>Read this before the first pair presents, so the room knows what to listen for.</p></div>
+<div class="snotes"><p>Read this before the first pair presents, so the room knows what to listen for.</p></div><button class="nb-ico" type="button" title="Speaker notes (N)" aria-label="Speaker notes"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v18M12 8h4M12 12h4"/></svg></button>
 </div>
 
 <div class="slide" id="c31" data-exmin="10">
@@ -1166,7 +1187,10 @@ a.ex-open:hover{color:#fff;border-color:rgba(200,50,74,.55);transform:translateY
 </div>
 <div class="exrow b"><button class="ex-go" onclick="exStart(600)">▶ Start 10:00</button><a class="tsnote ex-open" href="coded-alshaya-day-3-lab.html#t1" target="_blank" rel="noopener">Open lab task C3.1 ↗</a></div>
 </div>
-<div class="snotes"><p>Write the pair list and scenarios on the whiteboard as pairs choose. Every deliverable in the lab has a tab per scenario (S1 to S7 and Own) with the prompt already written.</p></div>
+<div class="snotes"><p>Write the pair list and scenarios on the whiteboard as pairs choose. Every deliverable in the lab has a tab per scenario (S1 to S7 and Own) with the prompt already written.</p><p><a href="coded-alshaya-day-3-lab.html#t1" target="_blank" rel="noopener">Open lab task C3.1 on the projector ↗</a></p><h4>Live demo</h4><p>Set up a Capstone Project live with S2, so pairs see the four clicks (3 minutes).</p><ol><li>Download <a class="nb-dl" href="alshaya-capstone-s2.xlsx" download>⬇ the S2 workbook</a>.</li><li><b>Projects</b> › <b>New project</b> › name it <b>Capstone</b>.</li><li>Edit the instructions and paste:</li></ol><div class="nb-copy">You help a pair of employees prepare a capstone work package for a property and contracting group in Kuwait.
+Files to trust: the scenario workbook in this Project (fictional). Read its README sheet first. If a number is not in the workbook, say so. Never guess a figure.
+Every workbook contains one planted inconsistency between its sheets or against its own totals. Check totals and cross-sheet figures, and point out anything that does not reconcile.
+How to answer: plain English, tables for numbers, KWD with 3 decimals, dates as 22 Dec 2026. Name the sheet for every number. Always end with: Check before sending, and list the numbers to verify.</div><ol start="4"><li>Upload the workbook. Start a chat in the Project and send:</li></ol><div class="nb-copy">From the README sheet, what is this workbook about, in three lines?</div><ol start="5"><li>Say: now your pair does the same with your own scenario. The lab has every step.</li></ol></div><button class="nb-ico" type="button" title="Speaker notes (N)" aria-label="Speaker notes"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v18M12 8h4M12 12h4"/></svg></button>
 </div>
 
 <div class="slide" id="sec2">
@@ -1189,7 +1213,7 @@ a.ex-open:hover{color:#fff;border-color:rgba(200,50,74,.55);transform:translateY
 </div>
 <div class="exrow b"><button class="ex-go" onclick="exStart(1200)">▶ Start 20:00</button><a class="tsnote ex-open" href="coded-alshaya-day-3-lab.html#t2" target="_blank" rel="noopener">Open lab task C3.2 ↗</a></div>
 </div>
-<div class="snotes"><p>Walk the room. Ask each pair: 'Which number in your brief would a director challenge, and where does it come from?'</p></div>
+<div class="snotes"><p>Walk the room. Ask each pair: 'Which number in your brief would a director challenge, and where does it come from?'</p><p><a href="coded-alshaya-day-3-lab.html#t2" target="_blank" rel="noopener">Open lab task C3.2 on the projector ↗</a></p><h4>Live demo</h4><p>Show the first prompt for S2, then hand over (2 minutes). In the Capstone Project from C3.1, copy and send:</p><div class="nb-copy">Goal: a one-page executive brief recommending a Q3 cost-control program: three measures tied to budget lines, plus a monthly variance review. Context: the operations director decides next week and reads it in 90 seconds. Source: the workbook in this Project only. Expectations: sections for situation, three key findings with numbers, recommendation, implementation, next steps; name the sheet for every number; list anything that does not add up; create it as a downloadable .docx file.</div><p>Stop when the file card appears. Point at 'list anything that does not add up': that is where the planted inconsistency usually shows.</p></div><button class="nb-ico" type="button" title="Speaker notes (N)" aria-label="Speaker notes"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v18M12 8h4M12 12h4"/></svg></button>
 </div>
 
 <div class="slide" id="c33" data-exmin="15">
@@ -1204,7 +1228,7 @@ a.ex-open:hover{color:#fff;border-color:rgba(200,50,74,.55);transform:translateY
 </div>
 <div class="exrow b"><button class="ex-go" onclick="exStart(900)">▶ Start 15:00</button><a class="tsnote ex-open" href="coded-alshaya-day-3-lab.html#t3" target="_blank" rel="noopener">Open lab task C3.3 ↗</a></div>
 </div>
-<div class="snotes"><p>If a dashboard is busy, ask for three numbers, one chart per claim, and one sentence each. A chart that proves nothing goes.</p></div>
+<div class="snotes"><p>If a dashboard is busy, ask for three numbers, one chart per claim, and one sentence each. A chart that proves nothing goes.</p><p><a href="coded-alshaya-day-3-lab.html#t3" target="_blank" rel="noopener">Open lab task C3.3 on the projector ↗</a></p></div><button class="nb-ico" type="button" title="Speaker notes (N)" aria-label="Speaker notes"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v18M12 8h4M12 12h4"/></svg></button>
 </div>
 
 <div class="slide" id="c34" data-exmin="15">
@@ -1219,7 +1243,7 @@ a.ex-open:hover{color:#fff;border-color:rgba(200,50,74,.55);transform:translateY
 </div>
 <div class="exrow b"><button class="ex-go" onclick="exStart(900)">▶ Start 15:00</button><a class="tsnote ex-open" href="coded-alshaya-day-3-lab.html#t4" target="_blank" rel="noopener">Open lab task C3.4 ↗</a></div>
 </div>
-<div class="snotes"><p>Ask for .pptx by name. If Claude answers in the chat, reply: 'Create this as a downloadable PowerPoint (.pptx) file.'</p></div>
+<div class="snotes"><p>Ask for .pptx by name. If Claude answers in the chat, reply: 'Create this as a downloadable PowerPoint (.pptx) file.'</p><p><a href="coded-alshaya-day-3-lab.html#t4" target="_blank" rel="noopener">Open lab task C3.4 on the projector ↗</a></p></div><button class="nb-ico" type="button" title="Speaker notes (N)" aria-label="Speaker notes"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v18M12 8h4M12 12h4"/></svg></button>
 </div>
 
 <div class="slide" id="c35" data-exmin="12">
@@ -1234,7 +1258,7 @@ a.ex-open:hover{color:#fff;border-color:rgba(200,50,74,.55);transform:translateY
 </div>
 <div class="exrow b"><button class="ex-go" onclick="exStart(720)">▶ Start 12:00</button><a class="tsnote ex-open" href="coded-alshaya-day-3-lab.html#t5" target="_blank" rel="noopener">Open lab task C3.5 ↗</a></div>
 </div>
-<div class="snotes"><p>Check that the FAQ makes no promise or date that is not in the brief. That is the most common slip.</p></div>
+<div class="snotes"><p>Check that the FAQ makes no promise or date that is not in the brief. That is the most common slip.</p><p><a href="coded-alshaya-day-3-lab.html#t5" target="_blank" rel="noopener">Open lab task C3.5 on the projector ↗</a></p></div><button class="nb-ico" type="button" title="Speaker notes (N)" aria-label="Speaker notes"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v18M12 8h4M12 12h4"/></svg></button>
 </div>
 
 <div class="slide" id="c36" data-exmin="10">
@@ -1249,7 +1273,7 @@ a.ex-open:hover{color:#fff;border-color:rgba(200,50,74,.55);transform:translateY
 </div>
 <div class="exrow b"><button class="ex-go" onclick="exStart(600)">▶ Start 10:00</button><a class="tsnote ex-open" href="coded-alshaya-day-3-lab.html#t6" target="_blank" rel="noopener">Open lab task C3.6 ↗</a></div>
 </div>
-<div class="snotes"><p>Easiest path: in the capstone chat, 'Turn what we did in this chat into a skill for next month.' If skill upload is off, they save the method in the Project instructions.</p></div>
+<div class="snotes"><p>Easiest path: in the capstone chat, 'Turn what we did in this chat into a skill for next month.' If skill upload is off, they save the method in the Project instructions.</p><p><a href="coded-alshaya-day-3-lab.html#t6" target="_blank" rel="noopener">Open lab task C3.6 on the projector ↗</a></p></div><button class="nb-ico" type="button" title="Speaker notes (N)" aria-label="Speaker notes"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v18M12 8h4M12 12h4"/></svg></button>
 </div>
 
 <div class="slide" id="break1" data-min="10">
@@ -1259,7 +1283,7 @@ a.ex-open:hover{color:#fff;border-color:rgba(200,50,74,.55);transform:translateY
   <div class="brk-clock">10:00</div>
   <div class="bs-sub">10 minutes · back on time, please</div>
 </div>
-<div class="snotes"><p>3:00 to 3:10 PM. Pairs load their deck on the presenting laptop during the break.</p></div>
+<div class="snotes"><p>3:00 to 3:10 PM. Pairs load their deck on the presenting laptop during the break.</p></div><button class="nb-ico" type="button" title="Speaker notes (N)" aria-label="Speaker notes"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v18M12 8h4M12 12h4"/></svg></button>
 </div>
 
 <div class="slide" id="sec3">
@@ -1283,7 +1307,7 @@ a.ex-open:hover{color:#fff;border-color:rgba(200,50,74,.55);transform:translateY
 </div>
 <div class="exrow b"><button class="ex-go" onclick="exStart(420)">▶ Start 7:00</button><a class="tsnote ex-open" href="coded-alshaya-day-3-lab.html#t7" target="_blank" rel="noopener">Open lab task C3.7 ↗</a></div>
 </div>
-<div class="snotes"><p>6 pairs x (7 minutes + 1 question) = 48 minutes: finish by 4:00. Load every deck on one laptop during the break so changeovers take seconds. Press T on this slide to restart the 7-minute timer for each pair.</p></div>
+<div class="snotes"><p>6 pairs x (7 minutes + 1 question) = 48 minutes: finish by 4:00. Load every deck on one laptop during the break so changeovers take seconds. Press T on this slide to restart the 7-minute timer for each pair.</p><p><a href="coded-alshaya-day-3-lab.html#t7" target="_blank" rel="noopener">Open lab task C3.7 on the projector ↗</a></p></div><button class="nb-ico" type="button" title="Speaker notes (N)" aria-label="Speaker notes"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v18M12 8h4M12 12h4"/></svg></button>
 </div>
 
 <div class="slide" id="close">
@@ -1298,7 +1322,7 @@ a.ex-open:hover{color:#fff;border-color:rgba(200,50,74,.55);transform:translateY
 </div>
 <div class="keyline b">AI can take over the manual parts of your job. <b>You keep the judgment.</b></div>
 </div>
-<div class="snotes"><p>Thank the room and the client team. Hand over to Ahmad.</p></div>
+<div class="snotes"><p>Thank the room and the client team. Hand over to Ahmad.</p></div><button class="nb-ico" type="button" title="Speaker notes (N)" aria-label="Speaker notes"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v18M12 8h4M12 12h4"/></svg></button>
 </div>
 
 <div class="slide" id="impl">
@@ -1313,7 +1337,7 @@ a.ex-open:hover{color:#fff;border-color:rgba(200,50,74,.55);transform:translateY
 </div>
 <div class="keyline b">Use the last task in the Day 3 lab.</div>
 </div>
-<div class="snotes"><p>Feedback survey: https://portal.joincoded.com/sv/alshayaa-ai-for-workplace-final (also on the Day 3 page). Leave 10 minutes for it before 5:00 PM.</p></div>
+<div class="snotes"><p>Feedback survey: https://portal.joincoded.com/sv/alshayaa-ai-for-workplace-final (also on the Day 3 page). Leave 10 minutes for it before 5:00 PM.</p><p><a href="coded-alshaya-day-3-lab.html#t8" target="_blank" rel="noopener">Open the implementation-hour task ↗</a></p></div><button class="nb-ico" type="button" title="Speaker notes (N)" aria-label="Speaker notes"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v18M12 8h4M12 12h4"/></svg></button>
 </div>
 
 <div class="slide" id="end">
@@ -1381,7 +1405,7 @@ a.ex-open:hover{color:#fff;border-color:rgba(200,50,74,.55);transform:translateY
   </div>
 </div>
 <div class="pres-tag" id="prestag"></div>
-<div class="notes-ov" id="notesOv"><div class="nk">Speaker notes · press N to hide</div><div id="notesBody"></div></div>
+<div class="notes-ov" id="notesOv"><div class="nk"><span id="notesHead">Speaker notes</span><button id="notesClose" type="button">Close · N</button></div><div id="notesBody"></div></div>
 
 <script>
 var slides=[].slice.call(document.querySelectorAll('.slide'));
@@ -1497,7 +1521,13 @@ function startBreakCountdown(s){if(brkTimer){clearInterval(brkTimer);brkTimer=nu
   brkTimer=setInterval(function(){total--;if(total<=0){total=0;r();clearInterval(brkTimer);brkTimer=null;}else r();},1000);}
 /* ===== speaker notes ===== */
 var NOTES_ON=false;
-function notesRender(){var b=document.getElementById('notesBody');if(!b)return;var n=slides[idx].querySelector('.snotes');b.innerHTML=n?n.innerHTML:'<p>No notes for this slide.</p>';}
+function notesRender(){var b=document.getElementById('notesBody');if(!b)return;var n=slides[idx].querySelector('.snotes');b.innerHTML=n?n.innerHTML:'<p>No notes for this slide.</p>';
+  var h=document.getElementById('notesHead');if(h)h.textContent='Notes \u00b7 slide '+(idx+1)+' of '+total;
+  [].slice.call(b.querySelectorAll('.nb-copy')).forEach(function(el){el.onclick=function(){var t=el.textContent;var ok=function(){el.classList.add('copied');setTimeout(function(){el.classList.remove('copied');},1600);};
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){});}else{var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');ok();}catch(e){}document.body.removeChild(ta);}};});}
+(function(){var c=document.getElementById('notesClose');if(c)c.onclick=function(e){e.stopPropagation();toggleNotes();};
+  var o=document.getElementById('notesOv');if(o)o.addEventListener('click',function(e){e.stopPropagation();});
+  [].slice.call(document.querySelectorAll('.nb-ico')).forEach(function(b){b.addEventListener('click',function(e){e.stopPropagation();if(!NOTES_ON)toggleNotes();else notesRender();});});})();
 function toggleNotes(){NOTES_ON=!NOTES_ON;var o=document.getElementById('notesOv');if(o)o.classList.toggle('on',NOTES_ON);notesRender();}
 taskRender();(function(){var m=(location.hash||'').match(/^#s(\d+)$/);show(m?Math.min(total-1,Math.max(0,+m[1]-1)):0);})();
 /* ===== on-demand BREAK timer ===== */

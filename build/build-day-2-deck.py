@@ -255,6 +255,100 @@ add("end", "End", endslide("End of Day 2", "See you", "tomorrow.",
     "Day 3 · Capstone: MAP post-test, build in pairs, present",
     "Thursday 24 December 2026 · 1:00 – 5:00 PM"))
 
+# ------------------------------------------------------------------ live demos (press N on the slide)
+import runpy as _rp, pathlib as _pl
+from task_menu import MENU as _MENU
+_M = {m["id"]: m for m in _MENU}
+_L2 = _rp.run_path(str(_pl.Path(__file__).with_name("build-day-2-lab.py")))
+DL = "[the quarterly report](alshaya-quarterly-operations-report.pdf) · [the Day 2 dataset](alshaya-day-2-dataset.xlsx)"
+DEMOS = {
+ "voice": """Mirror your phone to the projector if you can (3 minutes).
+1. In the Claude phone app, tap the **microphone** and read this aloud, then show the text before you send:
+
+Goal: a short reply to a tenant who asked when the car park lights will be fixed. Context: the contractor starts on Sunday. Source: the work takes three nights. Expectations: polite, under 80 words.
+
+2. Tap the **sound-wave** button for voice mode and say: A contractor is three weeks late and I meet them tomorrow. Ask me two questions, then give me a plan.
+3. Answer one question out loud, then stop and show the transcript.
+No phone mirroring? Show **Win + H** dictation in the browser instead.""",
+ "conn": """Use your own account only, with a test mailbox or nothing confidential on screen (4 minutes).
+1. Open **Settings** › **Connectors** and show the Gmail, Google Calendar and Microsoft 365 entries.
+2. In a new chat, copy and send:
+```
+Find my last three emails about the quarterly review and list what is still open, with who owes what.
+```
+3. Then:
+```
+What is on my calendar tomorrow? Flag anything that clashes.
+```
+4. Close by saying it plainly: these trainee accounts do not have connectors, and that is fine for this course.""",
+ "mem": """Show where each setting lives (2 minutes). Do not change company settings.
+1. Click your initials (bottom left) › **Settings** › **Profile**: point to the personal preferences box.
+2. Open **Memory** (or **Your Claude**): show the memory switches and what each one means.
+3. Open **Projects**: say we build one in 20 minutes.""",
+ "memgood": """Before and after, live (3 minutes).
+1. New chat. Copy and send:
+```
+""" + _L2["TEST_Q"] + """
+```
+2. Paste these preferences into **Settings** › **Profile** and save:
+```
+I am a finance officer at a property developer in Kuwait. Use KWD with 3 decimals. Put numbers in tables. Keep answers short. Mark anything that is an estimate or an assumption.
+```
+3. New chat, same question. Show the difference: table, KWD, assumptions marked.
+4. Remove your demo preferences afterwards if you do not want them.""",
+ "proj": """Build one Project in front of the room (4 minutes). Download """ + DL + """.
+1. **Projects** › **New project** › name it **Finance Assistant**.
+2. Edit the instructions and paste:
+```
+""" + _L2["PROJ"]["Finance"][1] + """
+```
+3. Upload both files to the Project knowledge.
+4. Start a chat in the Project and send:
+```
+""" + _L2["PROJ"]["Finance"][2] + """
+```
+5. Point out: it names the sheet, and it ends with what to check. That is the instructions working.""",
+ "skillparts": """Create a skill live (4 minutes).
+1. New chat. Copy and send:
+```
+""" + _M["ADM-1"]["skill"] + """
+```
+2. Scroll through the SKILL.md Claude writes: name, description, steps, rules.
+3. Download the ZIP. Open **Customize** › **Skills** › **+** and upload it.
+4. New chat. Copy and send:
+```
+Turn these notes into minutes:
+
+""" + _M["ADM-1"]["source"] + """
+```
+5. Show that the minutes follow the skill: decisions, actions with owners, 'not agreed' where the notes are silent.""",
+ "find": """Add a ready-made skill (2 minutes).
+1. Download one: [minutes-to-actions](alshaya-skill-minutes-to-actions.zip) · [tenant-notice](alshaya-skill-tenant-notice.zip) · [variance-explainer](alshaya-skill-variance-explainer.zip)
+2. **Customize** › **Skills** › **+** › upload the tenant-notice ZIP.
+3. New chat. Copy and send:
+```
+Use the tenant-notice skill with these facts:
+
+""" + _M["ENG-2"]["source"] + """
+```
+4. Say: read any skill before you add it. A skill is instructions you are trusting.""",
+ "sched": """Set up one task live (3 minutes). If **Scheduled** is not in your sidebar, show this from the help page instead.
+1. Click **Scheduled** › **New task** › **Create with Claude**.
+2. Copy and send:
+```
+""" + _L2["WEEKLY"]["BD"] + """
+```
+3. Check the day, time and time zone (Kuwait, UTC+3), save, then click **Run now**.
+4. Open the result and click one source link.""",
+}
+LAB_LINKS = {sid: f"[Open lab task L2.{sid[2:]} on the projector]({LAB}#t{int(sid[2:])})"
+             for sid in ["l21", "l22", "l23", "l24", "l25", "l26", "l27"]}
+LAB_LINKS["impl"] = f"[Open the implementation-hour task]({LAB}#t8)"
+LAB_LINKS["carry"] = f"[Open L1.8 in the Day 2 lab]({LAB}#t9) · [Open L1.9]({LAB}#t10)"
+for _i, _s in enumerate(S):
+    if _s[0] in LAB_LINKS:
+        S[_i] = _s[:4] + (((_s[4] + "\n\n") if len(_s) > 4 and _s[4] else "") + LAB_LINKS[_s[0]],)
+
 if __name__ == "__main__":
     build(S, "coded-alshaya-day-2-deck.html",
-          "Day 2 · Beyond Chat · CODED × Alshaya", "coded-alshaya-day-2.html", "Day 2")
+          "Day 2 · Beyond Chat · CODED × Alshaya", "coded-alshaya-day-2.html", "Day 2", demos=DEMOS)

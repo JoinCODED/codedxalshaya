@@ -166,6 +166,35 @@ add("end", "End", endslide("End of the workshop", "Go build", "on Sunday.",
     "AI in Workflow for Professionals · CODED × Alshaya &amp; Al-Injaz",
     "Thank you · cohort 4 · December 2026"))
 
+# ------------------------------------------------------------------ live demos (press N on the slide)
+from capstone_data import SCENARIOS as _SC, SCN as _SCN, CAPSTONE_INSTRUCTIONS as _CI
+DEMOS = {
+ "pairs": "Workbooks, if a pair cannot download from the lab: " + " · ".join(
+     f"[{k}]({v[6]})" for k, v in _SC.items()) + "\n\nShow the lab's C3.1 on the projector so pairs see the scenario chips.",
+ "c31": """Set up a Capstone Project live with S2, so pairs see the four clicks (3 minutes).
+1. Download [the S2 workbook](alshaya-capstone-s2.xlsx).
+2. **Projects** › **New project** › name it **Capstone**.
+3. Edit the instructions and paste:
+```
+""" + _CI + """
+```
+4. Upload the workbook. Start a chat in the Project and send:
+```
+From the README sheet, what is this workbook about, in three lines?
+```
+5. Say: now your pair does the same with your own scenario. The lab has every step.""",
+ "c32": """Show the first prompt for S2, then hand over (2 minutes). In the Capstone Project from C3.1, copy and send:
+```
+Goal: a one-page executive brief recommending """ + _SCN["S2"][0] + """. Context: the operations director decides next week and reads it in 90 seconds. Source: the workbook in this Project only. Expectations: sections for situation, three key findings with numbers, recommendation, implementation, next steps; name the sheet for every number; list anything that does not add up; create it as a downloadable .docx file.
+```
+Stop when the file card appears. Point at 'list anything that does not add up': that is where the planted inconsistency usually shows.""",
+}
+LAB_LINKS = {f"c3{n}": f"[Open lab task C3.{n} on the projector]({LAB}#t{n})" for n in range(1, 8)}
+LAB_LINKS["impl"] = f"[Open the implementation-hour task]({LAB}#t8)"
+for _i, _s in enumerate(S):
+    if _s[0] in LAB_LINKS:
+        S[_i] = _s[:4] + (((_s[4] + "\n\n") if len(_s) > 4 and _s[4] else "") + LAB_LINKS[_s[0]],)
+
 if __name__ == "__main__":
     build(S, "coded-alshaya-day-3-deck.html",
-          "Day 3 · Capstone · CODED × Alshaya", "coded-alshaya-day-3.html", "Day 3")
+          "Day 3 · Capstone · CODED × Alshaya", "coded-alshaya-day-3.html", "Day 3", demos=DEMOS)
