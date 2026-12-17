@@ -8,8 +8,8 @@ Slide C3.y = lab task #y in coded-alshaya-day-3-lab.html.
 from deck_kit import *
 
 LAB  = "coded-alshaya-day-3-lab.html"
-POST = "https://portal.joincoded.com/sv/alshaya-map-test-ai-in-workflow-post-map"
-FEEDBACK = "https://portal.joincoded.com/sv/alshayaa-ai-for-workplace-final"
+POST = "https://platform.joincoded.com/sv/alshaya-map-test-ai-in-workflow-post-cohort-4"
+FEEDBACK = "https://platform.joincoded.com/sv/alshaya-ai-in-workflow-final-survey-cohort-4"
 
 S = []
 def add(sid, label, html, attrs="", notes=""):

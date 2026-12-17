@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Day 3 capstone data: the seven scenarios, what each pair needs per scenario, and the capstone Project instructions."""
 
-FEEDBACK = 'https://portal.joincoded.com/sv/alshayaa-ai-for-workplace-final'
+FEEDBACK = 'https://platform.joincoded.com/sv/alshaya-ai-in-workflow-final-survey-cohort-4'
 
 # id: (title, department, situation, initiative, data, watch out, workbook file)
 SCENARIOS = {

@@ -10,9 +10,9 @@ ROOT  = pathlib.Path(__file__).resolve().parent.parent
 SITE  = ROOT / "site"
 SHELL = (pathlib.Path(__file__).resolve().parent / "templates/day-page-shell.html").read_text()
 
-PRE  = "https://portal.joincoded.com/sv/alshaya-map-test-ai-in-workflow-pre-map"
-POST = "https://portal.joincoded.com/sv/alshaya-map-test-ai-in-workflow-post-map"
-FEED = "https://portal.joincoded.com/sv/alshayaa-ai-for-workplace-final"
+PRE  = "https://platform.joincoded.com/sv/alshaya-map-test-ai-in-workflow-pre-cohort-4"
+POST = "https://platform.joincoded.com/sv/alshaya-map-test-ai-in-workflow-post-cohort-4"
+FEED = "https://platform.joincoded.com/sv/alshaya-ai-in-workflow-final-survey-cohort-4"
 
 I_CAL  = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4.5" width="18" height="17" rx="2.5"/><path d="M16 2.5v4M8 2.5v4M3 10h18"/></svg>'
 I_CLK  = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5l3 2"/></svg>'

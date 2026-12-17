@@ -85,7 +85,7 @@ python3 -m http.server 8777 --directory site &      # then, with Playwright inst
 node qa/pages.cjs   # every page loads with no JS errors; deck timer and notes work
 node qa/sweep.cjs   # every lab task under every option: nothing locked, empty, null or unfilled
 node qa/fit.cjs     # every slide fits above the nav bar at 1440x810 and 1920x1080
-grep -ri ctft . --exclude-dir=.git   # only the MAP key, until it is updated
+grep -ri ctft site build --exclude=map_questions.py   # expect nothing
 ```
 Set `CHROME=/path/to/chrome` and `NODE_PATH` to your Playwright install if needed. Known fit flags that are fine:
 the cover's "press → to begin" hint and slide 3's hidden "Clear all" button. Also look at screenshots yourself, and
@@ -107,12 +107,17 @@ Recheck these before each cohort; the UI changes often.
 
 ## Open items
 
-- **MAP test**: `instructor/coded-alshaya-map-test-key.html` still tests CTFT, Gamma, prompt libraries and the inbox
-  connector. Replace Q10, Q11, Q15, Q17, Q18, Q19, Q21, Q22 (and probably Q24) with questions on Goal/Context/Source/
-  Expectations and the new Claude features; keep 30 questions and the 10 / 11 / 9 split; give Ali an old-vs-new list
-  to update the two portal surveys by hand. Do not edit the portal.
-- Portal survey links used on the pages: `alshaya-map-test-ai-in-workflow-pre-map`, `…-post-map`,
-  `alshayaa-ai-for-workplace-final`. Cohort 3 found the portal titles reversed (Day 1 survey titled "Post"): check.
+- Portal (cohort 4, ALSHA-Dec/Dec-26, folder "Alshaya Surveys", all published, all shared with ahmadmaher@,
+  moudhi@ and yousif.d@joincoded.com):
+  - PRE `0ee4fe82-9e2a-440a-9a55-9100afb81aa6` · platform.joincoded.com/sv/alshaya-map-test-ai-in-workflow-pre-cohort-4
+  - POST `e740f0ca-2e66-431b-bc12-4c354206cb8a` · …/alshaya-map-test-ai-in-workflow-post-cohort-4 (copy of PRE)
+  - Final `84a9a437-f55a-41af-a4ab-ece04c3e616a` · …/alshaya-ai-in-workflow-final-survey-cohort-4 (cohort 3 items,
+    3 replaced: search/sources, Goal/Context/Source/Expectations, Project + skill; plus an Ahmad Maher section)
+- MAP questions live in `build/map_questions.py` (single source: portal payload, key line, instructor key via
+  `build/build-map-key.py`). If a question changes, update the portal PRE and POST with the same text, then rerun
+  the key. 14 questions changed from cohort 3; the key lists old vs new.
+- The portal tools cannot set the intro and closing screens: all three still show the default "Welcome / We'd love
+  to hear from you" intro. Set them in the portal editor if wanted.
 - Check by hand in a trainee account before Day 1: Artifacts and file creation on; a this-week question returns
   sources; Profile and Memory visible; skill upload allowed; Scheduled in the sidebar; voice mode works.
 - The notes drawer shows on the projected screen when open; open it only when needed if presenting from one screen.

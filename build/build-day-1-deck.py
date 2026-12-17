@@ -9,7 +9,7 @@ Every concept has one short exercise; slide Lx.y = lab task #y in coded-alshaya-
 from deck_kit import *
 
 LAB  = "coded-alshaya-day-1-lab.html"
-PRE  = "https://portal.joincoded.com/sv/alshaya-map-test-ai-in-workflow-pre-map"
+PRE  = "https://platform.joincoded.com/sv/alshaya-map-test-ai-in-workflow-pre-cohort-4"
 IMG  = SITE / "microsoft-prompt-framework.png"
 MSFT = ("https://support.microsoft.com/topic/"
         "f6c3b467-f07c-4db1-ae54-ffac96184dd5")

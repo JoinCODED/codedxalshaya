@@ -106,14 +106,13 @@ The test itself lives in the CODED portal as two published surveys. The day page
 
 | Survey | Linked from | Link used on the pages |
 |---|---|---|
-| MAP pre · Day 1, before class | `coded-alshaya-day-1.html`, Day 1 deck | `portal.joincoded.com/sv/alshaya-map-test-ai-in-workflow-pre-map` |
-| MAP post · Day 3, 1:00 PM | `coded-alshaya-day-3.html`, Day 3 deck | `portal.joincoded.com/sv/alshaya-map-test-ai-in-workflow-post-map` |
-| Workshop feedback · Day 3, implementation hour | `coded-alshaya-day-3.html`, Day 3 deck and lab | `portal.joincoded.com/sv/alshayaa-ai-for-workplace-final` |
+| MAP pre · Day 1, before class | `coded-alshaya-day-1.html`, Day 1 deck | `platform.joincoded.com/sv/alshaya-map-test-ai-in-workflow-pre-cohort-4` |
+| MAP post · Day 3, 1:00 PM | `coded-alshaya-day-3.html`, Day 3 deck | `platform.joincoded.com/sv/alshaya-map-test-ai-in-workflow-post-cohort-4` |
+| Workshop feedback · Day 3, implementation hour | `coded-alshaya-day-3.html`, Day 3 deck and lab | `platform.joincoded.com/sv/alshaya-ai-in-workflow-final-survey-cohort-4` |
 
-The feedback survey is a separate 16-question satisfaction form owned by yousif.d@joincoded.com, not one of the MAP pair.
-
-Cohort 3 found the portal survey **titles** reversed (the Day 1 survey was titled "(Post)"). Check the titles in the
-portal before Day 1.
+The questions live in `build/map_questions.py` (the key is generated from it by `build/build-map-key.py`).
+The feedback survey is a separate 18-question satisfaction form (6-point scale, Ali Taqi and Ahmad Maher sections).
+All three are cohort 4 copies (ALSHA-Dec/Dec-26), published and shared with ahmadmaher@, moudhi@ and yousif.d@joincoded.com.
 
 The key stays outside `site/` with the other instructor material, so it never deploys.
 
@@ -138,6 +137,7 @@ python3 build-day-3-lab.py
 python3 build-day-pages.py          # run after the decks and labs: it reads their slide and task counts
 python3 build-payment-certificate.py # needs google-chrome (or CHROME=/path)
 python3 build-skills.py              # the three L2.5 skill ZIPs (text in skills_data.py)
+python3 build-map-key.py             # instructor MAP key from map_questions.py (never into site/)
 # lab content lives in build-day-N-lab.py, task_menu.py and capstone_data.py
 # unchanged since cohort 3, only if the data must change:
 python3 build-day-2-dataset.py      # needs openpyxl
