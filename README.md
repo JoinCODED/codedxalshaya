@@ -68,7 +68,7 @@ fonts from Google. No bundler, no dependencies. Every page carries `noindex`.
 
 Decks: arrow keys or a presenter remote to move, **T** starts the exercise timer at the task's length,
 **N** (or the faint notebook icon top right) opens the notes drawer, **?** lists all controls. `#s12` in the URL opens slide 12.
-Notes are written in small markdown in the deck builders (`notes=` and the `DEMOS` dict): many slides carry a
+Notes are instructor checklists (bullets of at most 7 words, enforced by the build) in the `NOTES` and `DEMOS` dicts; many slides carry a
 **Live demo** with steps, tap-to-copy prompts and sample-file downloads, and every exercise slide links to its lab task.
 Labs: `#t3` in the URL opens task 3; each exercise slide links straight to its lab task.
 

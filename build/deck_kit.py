@@ -229,6 +229,12 @@ a.ex-open:hover{color:#fff;border-color:rgba(200,50,74,.55);transform:translateY
 .notes-ov h4{font-size:13px;font-family:var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#E9C46A;margin:18px 0 8px;}
 .notes-ov ol,.notes-ov ul{margin:0 0 10px;padding-left:20px;}
 .notes-ov li{margin-bottom:6px;}
+.notes-ov ul{list-style:none;padding-left:0;}
+.notes-ov ul li{position:relative;padding:5px 8px 5px 30px;border-radius:7px;cursor:pointer;user-select:none;}
+.notes-ov ul li:hover{background:var(--w06);}
+.notes-ov ul li::before{content:'';position:absolute;left:8px;top:8px;width:13px;height:13px;border:1.5px solid var(--w4);border-radius:4px;}
+.notes-ov ul li.done{color:var(--w4);text-decoration:line-through;}
+.notes-ov ul li.done::before{background:#3dc873;border-color:#3dc873;}
 .notes-ov b{color:#fff;}
 .notes-ov code{font-family:var(--mono);font-size:12.5px;background:var(--w06);padding:1px 5px;border-radius:4px;}
 .notes-ov a{color:var(--rose-lt);}
@@ -597,9 +603,11 @@ function startBreakCountdown(s){if(brkTimer){clearInterval(brkTimer);brkTimer=nu
   function r(){var m=Math.floor(total/60),sec=total%60;clock.textContent=m+':'+(sec<10?'0':'')+sec;}r();
   brkTimer=setInterval(function(){total--;if(total<=0){total=0;r();clearInterval(brkTimer);brkTimer=null;}else r();},1000);}
 /* ===== speaker notes ===== */
-var NOTES_ON=false;
+var NOTES_ON=false,TICKS={};
 function notesRender(){var b=document.getElementById('notesBody');if(!b)return;var n=slides[idx].querySelector('.snotes');b.innerHTML=n?n.innerHTML:'<p>No notes for this slide.</p>';
-  var h=document.getElementById('notesHead');if(h)h.textContent='Notes \u00b7 slide '+(idx+1)+' of '+total;
+  var h=document.getElementById('notesHead');if(h)h.textContent='Checklist \u00b7 slide '+(idx+1)+' of '+total;
+  var done=TICKS[idx]=TICKS[idx]||{};[].slice.call(b.querySelectorAll('ul li')).forEach(function(li,k){if(done[k])li.classList.add('done');
+    li.onclick=function(e){if(e.target.closest('a'))return;done[k]=!done[k];li.classList.toggle('done',!!done[k]);};});
   [].slice.call(b.querySelectorAll('.nb-copy')).forEach(function(el){el.onclick=function(){var t=el.textContent;var ok=function(){el.classList.add('copied');setTimeout(function(){el.classList.remove('copied');},1600);};
     if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){});}else{var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');ok();}catch(e){}document.body.removeChild(ta);}};});}
 (function(){var c=document.getElementById('notesClose');if(c)c.onclick=function(e){e.stopPropagation();toggleNotes();};
@@ -651,6 +659,18 @@ def _inline(t):
         return f'<a href="{href}" target="_blank" rel="noopener">{label} ↗</a>'
     return re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", link, t)
 
+def check_notes(sid, text):
+    """Notes are a checklist: every line is '## heading' or '- bullet' of at most 7 words (copy blocks excepted)."""
+    fence = False
+    for ln in text.split("\n"):
+        st = ln.strip()
+        if st.startswith("```"): fence = not fence; continue
+        if fence or not st or st.startswith("## "): continue
+        assert st.startswith("- "), f"{sid}: notes line is not a bullet: {st[:60]!r}"
+        plain = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", st[2:]).replace("**", "").replace("`", "")
+        n = len(plain.split())
+        assert n <= 7, f"{sid}: bullet has {n} words (max 7): {plain!r}"
+
 def md(text):
     """Small markdown for speaker notes: ## heading, 1. steps, - bullets, ``` copy blocks ```, **bold**, `code`, [links](url)."""
     out, para, lst, lines = [], [], None, text.split("\n")
@@ -697,6 +717,7 @@ def build(slides, out, title, back_href, back_label, demos=None):
         if demo:
             notes = (notes + "\n\n" if notes else "") + "## Live demo\n" + demo.strip("\n")
         if notes:
+            check_notes(sid, notes)
             body += '\n<div class="snotes">' + md(notes) + '</div>' + NB_ICON
         norm.append((sid, label, body, attrs))
     slides_html = [f'<div class="{"slide active" if i==0 else "slide"}" id="{sid}"{attrs}>\n{body}\n</div>'

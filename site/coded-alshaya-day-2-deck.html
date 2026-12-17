@@ -1032,6 +1032,12 @@ a.ex-open:hover{color:#fff;border-color:rgba(200,50,74,.55);transform:translateY
 .notes-ov h4{font-size:13px;font-family:var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#E9C46A;margin:18px 0 8px;}
 .notes-ov ol,.notes-ov ul{margin:0 0 10px;padding-left:20px;}
 .notes-ov li{margin-bottom:6px;}
+.notes-ov ul{list-style:none;padding-left:0;}
+.notes-ov ul li{position:relative;padding:5px 8px 5px 30px;border-radius:7px;cursor:pointer;user-select:none;}
+.notes-ov ul li:hover{background:var(--w06);}
+.notes-ov ul li::before{content:'';position:absolute;left:8px;top:8px;width:13px;height:13px;border:1.5px solid var(--w4);border-radius:4px;}
+.notes-ov ul li.done{color:var(--w4);text-decoration:line-through;}
+.notes-ov ul li.done::before{background:#3dc873;border-color:#3dc873;}
 .notes-ov b{color:#fff;}
 .notes-ov code{font-family:var(--mono);font-size:12.5px;background:var(--w06);padding:1px 5px;border-radius:4px;}
 .notes-ov a{color:var(--rose-lt);}
@@ -1075,7 +1081,7 @@ a.ex-open:hover{color:#fff;border-color:rgba(200,50,74,.55);transform:translateY
   <div class="cv2-standby"><span class="pdot"></span> Ali Taqi · Alshaya &amp; Al-Injaz</div>
   <div class="cv2-cue">press <kbd>→</kbd> to begin · <kbd>?</kbd> for controls · <kbd>N</kbd> for notes</div>
 </div>
-<div class="snotes"><p>The day before: send trainees the Claude phone app link and ask them to sign in (needed for dictation and voice in L2.1).</p><p>Before 1:00 PM: on a trainee account, open Settings and check which of these it show: Profile preferences, Memory, Projects, Customize &gt; Skills, and Scheduled in the sidebar. Adjust the day if one is missing for this organization.</p></div><button class="nb-ico" type="button" title="Speaker notes (N)" aria-label="Speaker notes"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v18M12 8h4M12 12h4"/></svg></button>
+<div class="snotes"><ul><li>Send phone app link day before</li><li>Check trainee account settings</li><li>Profile preferences visible?</li><li>Memory visible?</li><li>Customize, Skills visible?</li><li>Scheduled in the sidebar?</li></ul></div><button class="nb-ico" type="button" title="Speaker notes (N)" aria-label="Speaker notes"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v18M12 8h4M12 12h4"/></svg></button>
 </div>
 
 <div class="slide" id="recap">
@@ -1090,7 +1096,7 @@ a.ex-open:hover{color:#fff;border-color:rgba(200,50,74,.55);transform:translateY
 </div>
 <div class="keyline b">Today: stop repeating yourself. <b>Set the AI up to keep your context.</b></div>
 </div>
-<div class="snotes"><p>Ask two trainees to show the file or Artifact they made in yesterday's implementation hour. Keep it to five minutes.</p></div><button class="nb-ico" type="button" title="Speaker notes (N)" aria-label="Speaker notes"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v18M12 8h4M12 12h4"/></svg></button>
+<div class="snotes"><ul><li>Two trainees show yesterday's result</li><li>Five minutes maximum</li><li>Today: stop repeating yourself</li></ul></div><button class="nb-ico" type="button" title="Speaker notes (N)" aria-label="Speaker notes"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v18M12 8h4M12 12h4"/></svg></button>
 </div>
 
 <div class="slide" id="carry">
@@ -1104,7 +1110,7 @@ a.ex-open:hover{color:#fff;border-color:rgba(200,50,74,.55);transform:translateY
 </div>
 
 </div>
-<div class="snotes"><p>Skip this slide if Day 1 finished both tasks. Otherwise give 15 minutes here; every later block shifts about 10 minutes, so trim the recap and pull-it-together. Both tasks are copied into the Day 2 lab as tasks 9 and 10: coded-alshaya-day-2-lab.html#t9 and coded-alshaya-day-2-lab.html#t10.</p><p><a href="coded-alshaya-day-2-lab.html#t9" target="_blank" rel="noopener">Open L1.8 in the Day 2 lab ↗</a> · <a href="coded-alshaya-day-2-lab.html#t10" target="_blank" rel="noopener">Open L1.9 ↗</a></p></div><button class="nb-ico" type="button" title="Speaker notes (N)" aria-label="Speaker notes"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v18M12 8h4M12 12h4"/></svg></button>
+<div class="snotes"><ul><li>Skip if L1.8, L1.9 done</li><li>Otherwise 15 minutes here</li><li>Later blocks shift 10 minutes</li><li><a href="coded-alshaya-day-2-lab.html#t9" target="_blank" rel="noopener">Open L1.8 in this lab ↗</a></li><li><a href="coded-alshaya-day-2-lab.html#t10" target="_blank" rel="noopener">Open L1.9 in this lab ↗</a></li></ul></div><button class="nb-ico" type="button" title="Speaker notes (N)" aria-label="Speaker notes"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v18M12 8h4M12 12h4"/></svg></button>
 </div>
 
 <div class="slide" id="sec1">
@@ -1125,7 +1131,7 @@ a.ex-open:hover{color:#fff;border-color:rgba(200,50,74,.55);transform:translateY
 </div>
 <div class="cmp-foot b">Dictation: the Claude phone app. On a laptop: Windows <b>Win + H</b>.</div>
 </div>
-<div class="snotes"><p>Facts checked in December 2026: dictation (the microphone in the prompt box) is a Claude mobile app feature. Voice mode (spoken conversation) is in beta on mobile, desktop and web, on all plans.</p><p>On Windows laptops, Win + H types what you say into any box, including Claude. On a Mac, press the Fn (globe) key twice.</p><h4>Live demo</h4><p>Mirror your phone to the projector if you can (3 minutes).</p><ol><li>In the Claude phone app, tap the <b>microphone</b> and read this aloud, then show the text before you send:</li></ol><p>Goal: a short reply to a tenant who asked when the car park lights will be fixed. Context: the contractor starts on Sunday. Source: the work takes three nights. Expectations: polite, under 80 words.</p><ol start="2"><li>Tap the <b>sound-wave</b> button for voice mode and say: A contractor is three weeks late and I meet them tomorrow. Ask me two questions, then give me a plan.</li><li>Answer one question out loud, then stop and show the transcript.</li></ol><p>No phone mirroring? Show <b>Win + H</b> dictation in the browser instead.</p></div><button class="nb-ico" type="button" title="Speaker notes (N)" aria-label="Speaker notes"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v18M12 8h4M12 12h4"/></svg></button>
+<div class="snotes"><ul><li>Dictation: speak, check, send</li><li>Voice chat: think out loud</li><li>Dictation: phone app</li><li>Laptop: Win + H</li></ul><h4>Live demo</h4><ul><li>Mirror your phone if possible</li><li>Tap microphone; read aloud:</li></ul><div class="nb-copy">Goal: a short reply to a tenant who asked when the car park lights will be fixed. Context: the contractor starts on Sunday. Source: the work takes three nights. Expectations: polite, under 80 words.</div><ul><li>Show the text before sending</li><li>Start voice mode; say:</li></ul><div class="nb-copy">A contractor is three weeks late and I meet them tomorrow. Ask me two questions, then give me a plan.</div><ul><li>Answer one question aloud</li><li>No mirroring? Show Win + H</li></ul></div><button class="nb-ico" type="button" title="Speaker notes (N)" aria-label="Speaker notes"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v18M12 8h4M12 12h4"/></svg></button>
 </div>
 
 <div class="slide" id="l21" data-exmin="8">
@@ -1140,7 +1146,7 @@ a.ex-open:hover{color:#fff;border-color:rgba(200,50,74,.55);transform:translateY
 </div>
 <div class="exrow b"><button class="ex-go" onclick="exStart(480)">▶ Start 8:00</button><a class="tsnote ex-open" href="coded-alshaya-day-2-lab.html#t1" target="_blank" rel="noopener">Open lab task L2.1 ↗</a></div>
 </div>
-<div class="snotes"><p>Use phones for this one. Headphones help in a room of 12.</p><p>Voice chat scenario in the lab: a contractor is three weeks late and you meet them tomorrow. Claude asks questions and helps you plan what to say.</p><p><a href="coded-alshaya-day-2-lab.html#t1" target="_blank" rel="noopener">Open lab task L2.1 on the projector ↗</a></p></div><button class="nb-ico" type="button" title="Speaker notes (N)" aria-label="Speaker notes"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v18M12 8h4M12 12h4"/></svg></button>
+<div class="snotes"><ul><li>Use phones; headphones help</li><li>Facts for voice chat in lab</li><li>Read the transcript afterwards</li><li><a href="coded-alshaya-day-2-lab.html#t1" target="_blank" rel="noopener">Open lab task L2.1 ↗</a></li></ul></div><button class="nb-ico" type="button" title="Speaker notes (N)" aria-label="Speaker notes"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v18M12 8h4M12 12h4"/></svg></button>
 </div>
 
 <div class="slide" id="sec2">
@@ -1162,7 +1168,7 @@ a.ex-open:hover{color:#fff;border-color:rgba(200,50,74,.55);transform:translateY
   <div class="exline good b"><span class="xm">▸</span><div><b>Office files</b>: read a SharePoint or OneDrive document in place</div></div>
 </div>
 </div>
-<div class="snotes"><p>Run this as a demo from your own account (Gmail and Google Calendar, or Microsoft 365). Show one email summary and one calendar question. Five minutes.</p><p>Microsoft 365 (Outlook, SharePoint, OneDrive, Teams) is one connector. On Team and Enterprise plans an owner must enable each connector, and Microsoft 365 also needs a Microsoft admin's consent.</p><h4>Live demo</h4><p>Use your own account only, with a test mailbox or nothing confidential on screen (4 minutes).</p><ol><li>Open <b>Settings</b> › <b>Connectors</b> and show the Gmail, Google Calendar and Microsoft 365 entries.</li><li>In a new chat, copy and send:</li></ol><div class="nb-copy">Find my last three emails about the quarterly review and list what is still open, with who owes what.</div><ol start="3"><li>Then:</li></ol><div class="nb-copy">What is on my calendar tomorrow? Flag anything that clashes.</div><ol start="4"><li>Close by saying it plainly: these trainee accounts do not have connectors, and that is fine for this course.</li></ol></div><button class="nb-ico" type="button" title="Speaker notes (N)" aria-label="Speaker notes"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v18M12 8h4M12 12h4"/></svg></button>
+<div class="snotes"><ul><li>Demo only, your own account</li><li>Email, calendar, Office files</li><li>Admins enable connectors</li><li>Microsoft 365 needs admin consent</li></ul><h4>Live demo</h4><ul><li>Own account, nothing confidential</li><li>Show Settings, Connectors</li><li>Send the email question:</li></ul><div class="nb-copy">Find my last three emails about the quarterly review and list what is still open, with who owes what.</div><ul><li>Send the calendar question:</li></ul><div class="nb-copy">What is on my calendar tomorrow? Flag anything that clashes.</div><ul><li>Repeat: trainees have no connectors</li></ul></div><button class="nb-ico" type="button" title="Speaker notes (N)" aria-label="Speaker notes"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v18M12 8h4M12 12h4"/></svg></button>
 </div>
 
 <div class="slide" id="noconn">
@@ -1171,7 +1177,7 @@ a.ex-open:hover{color:#fff;border-color:rgba(200,50,74,.55);transform:translateY
 <div class="anchor b"><span class="al">This week</span>No email, calendar or Office connectors. That is an admin decision, and it is a sensible one for now.</div>
 <div class="keyline b">Everything today works <b>without</b> them: you bring the files, Claude does the work.</div>
 </div>
-<div class="snotes"><p>Say this plainly, so nobody spends the afternoon looking for a missing button.</p><p>If someone asks how to get connectors at work: that is a request to their IT team, and nothing should be connected until IT and their manager approve it.</p></div><button class="nb-ico" type="button" title="Speaker notes (N)" aria-label="Speaker notes"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v18M12 8h4M12 12h4"/></svg></button>
+<div class="snotes"><ul><li>Say it plainly: no connectors</li><li>Admin decision, a sensible one</li><li>Today works without them</li><li>At work: ask IT first</li></ul></div><button class="nb-ico" type="button" title="Speaker notes (N)" aria-label="Speaker notes"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v18M12 8h4M12 12h4"/></svg></button>
 </div>
 
 <div class="slide" id="sec3">
@@ -1192,7 +1198,7 @@ a.ex-open:hover{color:#fff;border-color:rgba(200,50,74,.55);transform:translateY
 </div>
 <div class="cmp-foot b">Settings › Profile · Settings › Memory</div>
 </div>
-<div class="snotes"><p>Paths checked in December 2026: Profile preferences are under Settings &gt; Profile ('What personal preferences should Claude consider in responses?'). Memory settings ('Generate memory from chat history', 'Search and reference chats') are under Settings &gt; Memory (newer layout: Settings &gt; Your Claude).</p><p>Memory availability and defaults depend on the plan and the organization's settings. Check on a trainee account before class.</p><h4>Live demo</h4><p>Show where each setting lives (2 minutes). Do not change company settings.</p><ol><li>Click your initials (bottom left) › <b>Settings</b> › <b>Profile</b>: point to the personal preferences box.</li><li>Open <b>Memory</b> (or <b>Your Claude</b>): show the memory switches and what each one means.</li><li>Open <b>Projects</b>: say we build one in 20 minutes.</li></ol></div><button class="nb-ico" type="button" title="Speaker notes (N)" aria-label="Speaker notes"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v18M12 8h4M12 12h4"/></svg></button>
+<div class="snotes"><ul><li>Preferences: every chat</li><li>Memory: learns from past chats</li><li>Project instructions: one work area</li><li>Settings, Profile and Memory</li></ul><h4>Live demo</h4><ul><li>Initials, Settings, Profile</li><li>Point to the preferences box</li><li>Open Memory or Your Claude</li><li>Explain each switch</li><li>Change no company settings</li></ul></div><button class="nb-ico" type="button" title="Speaker notes (N)" aria-label="Speaker notes"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v18M12 8h4M12 12h4"/></svg></button>
 </div>
 
 <div class="slide" id="memgood">
@@ -1205,7 +1211,7 @@ a.ex-open:hover{color:#fff;border-color:rgba(200,50,74,.55);transform:translateY
 </div>
 <div class="keyline b">Role, units, format, and how careful to be. <b>Never passwords or personal data.</b></div>
 </div>
-<div class="snotes"><p>Good items for this group: role and department, currency and date format, English or Arabic, preferred length, 'ask me before you assume', 'mark estimates clearly'.</p><h4>Live demo</h4><p>Before and after, live (3 minutes).</p><ol><li>New chat. Copy and send:</li></ol><div class="nb-copy">Draft a short update on our maintenance backlog for my manager. Facts (fictional): 40 open tickets across the portfolio, 11 of them older than 30 days, against a 5-day service standard; tenant complaints tripled this quarter; one contractor has stopped closing tickets.</div><ol start="2"><li>Paste these preferences into <b>Settings</b> › <b>Profile</b> and save:</li></ol><div class="nb-copy">I am a finance officer at a property developer in Kuwait. Use KWD with 3 decimals. Put numbers in tables. Keep answers short. Mark anything that is an estimate or an assumption.</div><ol start="3"><li>New chat, same question. Show the difference: table, KWD, assumptions marked.</li><li>Remove your demo preferences afterwards if you do not want them.</li></ol></div><button class="nb-ico" type="button" title="Speaker notes (N)" aria-label="Speaker notes"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v18M12 8h4M12 12h4"/></svg></button>
+<div class="snotes"><ul><li>Role and department</li><li>Units, format, language</li><li>Mark estimates and assumptions</li><li>Never passwords or personal data</li></ul><h4>Live demo</h4><ul><li>New chat; send the test question</li></ul><div class="nb-copy">Draft a short update on our maintenance backlog for my manager. Facts (fictional): 40 open tickets across the portfolio, 11 of them older than 30 days, against a 5-day service standard; tenant complaints tripled this quarter; one contractor has stopped closing tickets.</div><ul><li>Paste preferences into Profile; save</li></ul><div class="nb-copy">I am a finance officer at a property developer in Kuwait. Use KWD with 3 decimals. Put numbers in tables. Keep answers short. Mark anything that is an estimate or an assumption.</div><ul><li>New chat; same question again</li><li>Point: table, KWD, assumptions marked</li><li>Remove demo preferences afterwards</li></ul></div><button class="nb-ico" type="button" title="Speaker notes (N)" aria-label="Speaker notes"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v18M12 8h4M12 12h4"/></svg></button>
 </div>
 
 <div class="slide" id="l22" data-exmin="10">
@@ -1221,7 +1227,7 @@ a.ex-open:hover{color:#fff;border-color:rgba(200,50,74,.55);transform:translateY
 </div>
 <div class="exrow b"><button class="ex-go" onclick="exStart(600)">▶ Start 10:00</button><a class="tsnote ex-open" href="coded-alshaya-day-2-lab.html#t2" target="_blank" rel="noopener">Open lab task L2.2 ↗</a></div>
 </div>
-<div class="snotes"><p>Test question in the lab: 'Draft a short update on our maintenance backlog for my manager.' Before preferences it is generic; after, it should use the role, units and format.</p><p><a href="coded-alshaya-day-2-lab.html#t2" target="_blank" rel="noopener">Open lab task L2.2 on the projector ↗</a></p></div><button class="nb-ico" type="button" title="Speaker notes (N)" aria-label="Speaker notes"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v18M12 8h4M12 12h4"/></svg></button>
+<div class="snotes"><ul><li>Test question before and after</li><li>Preferences text is in the lab</li><li>Do not change company settings</li><li><a href="coded-alshaya-day-2-lab.html#t2" target="_blank" rel="noopener">Open lab task L2.2 ↗</a></li></ul></div><button class="nb-ico" type="button" title="Speaker notes (N)" aria-label="Speaker notes"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v18M12 8h4M12 12h4"/></svg></button>
 </div>
 
 <div class="slide" id="sec4">
@@ -1238,11 +1244,11 @@ a.ex-open:hover{color:#fff;border-color:rgba(200,50,74,.55);transform:translateY
 <div class="anchor b"><span class="al">Inside a Project</span><b>Instructions</b> Claude follows in every chat, and <b>files</b> it can read every time. Upload once, use all month.</div>
 <div class="keyline b">Your department assistant: <b>the same rules and files, every chat.</b></div>
 </div>
-<div class="snotes"><p>Projects are in the left sidebar. Create one, write instructions, add files to project knowledge. Each project file can be up to 30 MB.</p><p>Example: a 'Property Operations Assistant' with the quarterly report and the Day 2 dataset, and instructions to always use KWD, cite the sheet, and flag anything that needs checking.</p><h4>Live demo</h4><p>Build one Project in front of the room (4 minutes). Download <a class="nb-dl" href="alshaya-quarterly-operations-report.pdf" download>⬇ the quarterly report</a> · <a class="nb-dl" href="alshaya-day-2-dataset.xlsx" download>⬇ the Day 2 dataset</a>.</p><ol><li><b>Projects</b> › <b>New project</b> › name it <b>Finance Assistant</b>.</li><li>Edit the instructions and paste:</li></ol><div class="nb-copy">You are the finance assistant for a property development and contracting group in Kuwait. You help the finance team prepare budget notes, variance explanations and summaries for managers.
+<div class="snotes"><ul><li>Projects in the left sidebar</li><li>Instructions plus files</li><li>Files up to 30 MB each</li><li>Upload once, use all month</li></ul><h4>Live demo</h4><ul><li>Download <a class="nb-dl" href="alshaya-quarterly-operations-report.pdf" download>⬇ Quarterly report</a></li><li>Download <a class="nb-dl" href="alshaya-day-2-dataset.xlsx" download>⬇ Day 2 dataset</a></li><li>New project: Finance Assistant</li><li>Paste the instructions:</li></ul><div class="nb-copy">You are the finance assistant for a property development and contracting group in Kuwait. You help the finance team prepare budget notes, variance explanations and summaries for managers.
 Files to trust: the quarterly operations report and the Day 2 dataset in this Project (fictional). If a number is not in these files, say so. Never guess a figure.
 How to answer: plain English, short paragraphs or bullet points, tables for numbers, KWD with 3 decimals, dates as 22 Dec 2026. Name the file and the sheet or page for every number.
 Always end with: Check before sending, and list the numbers or facts I should verify.
-Never invent sources, names or numbers, or include personal data in an output.</div><ol start="3"><li>Upload both files to the Project knowledge.</li><li>Start a chat in the Project and send:</li></ol><div class="nb-copy">Which budget lines are over budget in the Budget vs Actual sheet, and by how much?</div><ol start="5"><li>Point out: it names the sheet, and it ends with what to check. That is the instructions working.</li></ol></div><button class="nb-ico" type="button" title="Speaker notes (N)" aria-label="Speaker notes"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v18M12 8h4M12 12h4"/></svg></button>
+Never invent sources, names or numbers, or include personal data in an output.</div><ul><li>Upload both files</li><li>Ask the test question:</li></ul><div class="nb-copy">Which budget lines are over budget in the Budget vs Actual sheet, and by how much?</div><ul><li>Point: names sheet, ends with checks</li></ul></div><button class="nb-ico" type="button" title="Speaker notes (N)" aria-label="Speaker notes"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v18M12 8h4M12 12h4"/></svg></button>
 </div>
 
 <div class="slide" id="projins">
@@ -1257,7 +1263,7 @@ Never invent sources, names or numbers, or include personal data in an output.</
 </div>
 <div class="keyline b">It is Goal, Context, Source, Expectations, <b>saved for every chat.</b></div>
 </div>
-<div class="snotes"><p>Point out the link to Day 1: project instructions are simply the framework written once.</p></div><button class="nb-ico" type="button" title="Speaker notes (N)" aria-label="Speaker notes"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v18M12 8h4M12 12h4"/></svg></button>
+<div class="snotes"><ul><li>It is the framework, saved</li><li>Which files to trust</li><li>What never to do</li></ul></div><button class="nb-ico" type="button" title="Speaker notes (N)" aria-label="Speaker notes"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v18M12 8h4M12 12h4"/></svg></button>
 </div>
 
 <div class="slide" id="l23" data-exmin="10">
@@ -1273,7 +1279,7 @@ Never invent sources, names or numbers, or include personal data in an output.</
 </div>
 <div class="exrow b"><button class="ex-go" onclick="exStart(600)">▶ Start 10:00</button><a class="tsnote ex-open" href="coded-alshaya-day-2-lab.html#t3" target="_blank" rel="noopener">Open lab task L2.3 ↗</a></div>
 </div>
-<div class="snotes"><p>Ten minutes is enough with the lab's instructions template; trainees who need longer finish in the implementation hour. Keep this Project. Skills, scheduled tasks and the pull-it-together run all use it, and Ahmad builds on it in the implementation hour.</p><p><a href="coded-alshaya-day-2-lab.html#t3" target="_blank" rel="noopener">Open lab task L2.3 on the projector ↗</a></p></div><button class="nb-ico" type="button" title="Speaker notes (N)" aria-label="Speaker notes"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v18M12 8h4M12 12h4"/></svg></button>
+<div class="snotes"><ul><li>Ten minutes with the template</li><li>Keep this Project all day</li><li>Slow? Finish in Ahmad's hour</li><li><a href="coded-alshaya-day-2-lab.html#t3" target="_blank" rel="noopener">Open lab task L2.3 ↗</a></li></ul></div><button class="nb-ico" type="button" title="Speaker notes (N)" aria-label="Speaker notes"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v18M12 8h4M12 12h4"/></svg></button>
 </div>
 
 <div class="slide" id="break1" data-min="10">
@@ -1283,7 +1289,7 @@ Never invent sources, names or numbers, or include personal data in an output.</
   <div class="brk-clock">10:00</div>
   <div class="bs-sub">10 minutes · back on time, please</div>
 </div>
-<div class="snotes"><p>2:30 to 2:40 PM.</p></div><button class="nb-ico" type="button" title="Speaker notes (N)" aria-label="Speaker notes"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v18M12 8h4M12 12h4"/></svg></button>
+<div class="snotes"><ul><li>Break 2:30 to 2:40</li></ul></div><button class="nb-ico" type="button" title="Speaker notes (N)" aria-label="Speaker notes"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v18M12 8h4M12 12h4"/></svg></button>
 </div>
 
 <div class="slide" id="sec5">
@@ -1304,7 +1310,7 @@ Never invent sources, names or numbers, or include personal data in an output.</
 </div>
 <div class="cmp-foot b">A skill replaces the prompt you keep copying from an old chat. <b>Write the method once.</b></div>
 </div>
-<div class="snotes"><p>Skills replace the old 'prompt library' idea: instead of saving prompts in a document, you save the method as a skill and Claude picks it up when it is relevant.</p><p>Facts checked in December 2026: a skill is a folder with a SKILL.md file, uploaded as a ZIP at Customize &gt; Skills. It needs 'Code execution and file creation' to be on. On Team and Enterprise plans an owner controls skills under Organization settings &gt; Plugins &amp; skills.</p></div><button class="nb-ico" type="button" title="Speaker notes (N)" aria-label="Speaker notes"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v18M12 8h4M12 12h4"/></svg></button>
+<div class="snotes"><ul><li>Skills replace prompt libraries</li><li>Project: where the work lives</li><li>Skill: how one task is done</li><li>Upload as ZIP in Customize, Skills</li><li>Needs code execution switched on</li><li>Team plans: owner controls skills</li></ul></div><button class="nb-ico" type="button" title="Speaker notes (N)" aria-label="Speaker notes"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v18M12 8h4M12 12h4"/></svg></button>
 </div>
 
 <div class="slide" id="skillparts">
@@ -1319,7 +1325,7 @@ Never invent sources, names or numbers, or include personal data in an output.</
 </div>
 <div class="keyline b">You do not write it alone: <b>ask Claude to draft the skill with you.</b></div>
 </div>
-<div class="snotes"><p>Live demo (3 minutes): in a chat, say 'Help me create a skill for a monthly property performance summary. Ask me questions first.' Claude drafts the SKILL.md and packages it. Download the ZIP and upload it at Customize &gt; Skills.</p><h4>Live demo</h4><p>Create a skill live (4 minutes).</p><ol><li>New chat. Copy and send:</li></ol><div class="nb-copy">Help me create a skill called "minutes-to-actions". When I paste meeting notes, it lists decisions, actions with owner and due date ('not agreed' if missing) and open questions as tables, then drafts a short follow-up email. Do not ask me questions: use sensible defaults and list them at the end. Then write the SKILL.md and package the skill as a ZIP I can upload.</div><ol start="2"><li>Scroll through the SKILL.md Claude writes: name, description, steps, rules.</li><li>Download the ZIP. Open <b>Customize</b> › <b>Skills</b> › <b>+</b> and upload it.</li><li>New chat. Copy and send:</li></ol><div class="nb-copy">Turn these notes into minutes:
+<div class="snotes"><ul><li>Name and description</li><li>Steps, format, checks</li><li>Claude drafts it with you</li></ul><h4>Live demo</h4><ul><li>New chat; send the skill prompt</li></ul><div class="nb-copy">Help me create a skill called "minutes-to-actions". When I paste meeting notes, it lists decisions, actions with owner and due date ('not agreed' if missing) and open questions as tables, then drafts a short follow-up email. Do not ask me questions: use sensible defaults and list them at the end. Then write the SKILL.md and package the skill as a ZIP I can upload.</div><ul><li>Scroll through the SKILL.md</li><li>Download ZIP; upload in Skills</li><li>New chat; send the notes</li></ul><div class="nb-copy">Turn these notes into minutes:
 
 MEETING NOTES · Operations weekly · 15 Dec 2026 (fictional)
 Present: ops manager, facilities lead, leasing lead, finance officer
@@ -1327,7 +1333,7 @@ Present: ops manager, facilities lead, leasing lead, finance officer
 - Leasing: coffee brand viewing Sunday. Need unit G-09 cleaned before. Facilities?
 - Finance: utilities over budget 10%. Ops manager wants meter readings by end of month.
 - Agreed: monthly tenant newsletter starts January. Leasing lead to draft.
-- Parking B1 painting 5 to 12 Jan. Notice needed. Who? Not decided.</div><ol start="5"><li>Show that the minutes follow the skill: decisions, actions with owners, 'not agreed' where the notes are silent.</li></ol></div><button class="nb-ico" type="button" title="Speaker notes (N)" aria-label="Speaker notes"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v18M12 8h4M12 12h4"/></svg></button>
+- Parking B1 painting 5 to 12 Jan. Notice needed. Who? Not decided.</div><ul><li>Point: owners, dates, 'not agreed'</li></ul></div><button class="nb-ico" type="button" title="Speaker notes (N)" aria-label="Speaker notes"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v18M12 8h4M12 12h4"/></svg></button>
 </div>
 
 <div class="slide" id="l24" data-exmin="10">
@@ -1343,7 +1349,7 @@ Present: ops manager, facilities lead, leasing lead, finance officer
 </div>
 <div class="exrow b"><button class="ex-go" onclick="exStart(600)">▶ Start 10:00</button><a class="tsnote ex-open" href="coded-alshaya-day-2-lab.html#t4" target="_blank" rel="noopener">Open lab task L2.4 ↗</a></div>
 </div>
-<div class="snotes"><p>Run the 3-minute live demo on the previous slide first, so trainees see the whole flow once. Role options in the lab: monthly property performance summary (default), monthly budget variance note (Finance), weekly site progress report (engineering), new-joiner welcome pack (HR), tenant enquiry reply (BD), meeting minutes to action list (admin).</p><p>If an account cannot upload skills (setting off or plan limit), keep the SKILL.md text and paste it into the Project instructions instead. Note who could not, for the admin.</p><p><a href="coded-alshaya-day-2-lab.html#t4" target="_blank" rel="noopener">Open lab task L2.4 on the projector ↗</a></p></div><button class="nb-ico" type="button" title="Speaker notes (N)" aria-label="Speaker notes"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v18M12 8h4M12 12h4"/></svg></button>
+<div class="snotes"><ul><li>Six skill options in the lab</li><li>Questions? Use sensible defaults</li><li>Cannot upload? Paste into instructions</li><li>Note who could not upload</li><li><a href="coded-alshaya-day-2-lab.html#t4" target="_blank" rel="noopener">Open lab task L2.4 ↗</a></li></ul></div><button class="nb-ico" type="button" title="Speaker notes (N)" aria-label="Speaker notes"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v18M12 8h4M12 12h4"/></svg></button>
 </div>
 
 <div class="slide" id="find">
@@ -1356,13 +1362,13 @@ Present: ops manager, facilities lead, leasing lead, finance officer
 </div>
 <div class="cmp-foot b">Read a skill before you use it. <b>Only add skills from sources you trust.</b></div>
 </div>
-<div class="snotes"><p>A skill can include instructions and scripts, so treat it like software: only from trusted sources, and read the SKILL.md first.</p><p>Anthropic also publishes example skills at github.com/anthropics/skills, for after the course. In class, trainees use the three ready skills in the lab (L2.5), so nobody has to download or zip anything.</p><h4>Live demo</h4><p>Add a ready-made skill (2 minutes).</p><ol><li>Download one: <a class="nb-dl" href="alshaya-skill-minutes-to-actions.zip" download>⬇ minutes-to-actions</a> · <a class="nb-dl" href="alshaya-skill-tenant-notice.zip" download>⬇ tenant-notice</a> · <a class="nb-dl" href="alshaya-skill-variance-explainer.zip" download>⬇ variance-explainer</a></li><li><b>Customize</b> › <b>Skills</b> › <b>+</b> › upload the tenant-notice ZIP.</li><li>New chat. Copy and send:</li></ol><div class="nb-copy">Use the tenant-notice skill with these facts:
+<div class="snotes"><ul><li>Only skills from trusted sources</li><li>Read SKILL.md before adding</li><li>Three ready skills in the lab</li><li>More examples: Anthropic on GitHub</li></ul><h4>Live demo</h4><ul><li><a class="nb-dl" href="alshaya-skill-tenant-notice.zip" download>⬇ Download tenant-notice skill</a></li><li>Customize, Skills, +, upload</li><li>New chat; send this:</li></ul><div class="nb-copy">Use the tenant-notice skill with these facts:
 
 PLANNED WORKS (fictional)
 - Work: replace the north lift motor, [PROPERTY B]
 - When: 3 nights, 6 to 8 January 2027, 11:00 PM to 6:00 AM
 - Impact: north lift closed at night; south lift and stairs open; some noise near units G-01 to G-06
-- Contractor: [CONTRACTOR B] · Site contact: facilities desk, ext. 2040</div><ol start="4"><li>Say: read any skill before you add it. A skill is instructions you are trusting.</li></ol></div><button class="nb-ico" type="button" title="Speaker notes (N)" aria-label="Speaker notes"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v18M12 8h4M12 12h4"/></svg></button>
+- Contractor: [CONTRACTOR B] · Site contact: facilities desk, ext. 2040</div><ul><li>Say: read before you trust</li></ul></div><button class="nb-ico" type="button" title="Speaker notes (N)" aria-label="Speaker notes"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v18M12 8h4M12 12h4"/></svg></button>
 </div>
 
 <div class="slide" id="l25" data-exmin="8">
@@ -1377,7 +1383,7 @@ PLANNED WORKS (fictional)
 </div>
 <div class="exrow b"><button class="ex-go" onclick="exStart(480)">▶ Start 8:00</button><a class="tsnote ex-open" href="coded-alshaya-day-2-lab.html#t5" target="_blank" rel="noopener">Open lab task L2.5 ↗</a></div>
 </div>
-<div class="snotes"><p>The three skill ZIPs are on the site and linked inside the lab task, each with a sample to try. If a trainee cannot upload skills, they paste the SKILL.md text from the tab into a chat and ask Claude to follow it.</p><p><a href="coded-alshaya-day-2-lab.html#t5" target="_blank" rel="noopener">Open lab task L2.5 on the projector ↗</a></p></div><button class="nb-ico" type="button" title="Speaker notes (N)" aria-label="Speaker notes"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v18M12 8h4M12 12h4"/></svg></button>
+<div class="snotes"><ul><li>ZIPs are inside the lab</li><li>Cannot upload? Paste SKILL.md text</li><li><a href="coded-alshaya-day-2-lab.html#t5" target="_blank" rel="noopener">Open lab task L2.5 ↗</a></li></ul></div><button class="nb-ico" type="button" title="Speaker notes (N)" aria-label="Speaker notes"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v18M12 8h4M12 12h4"/></svg></button>
 </div>
 
 <div class="slide" id="sec6">
@@ -1394,7 +1400,7 @@ PLANNED WORKS (fictional)
 <div class="anchor b"><span class="al">Scheduled tasks</span>Write the task once, pick a time, and Claude runs it and leaves the result for you.</div>
 <div class="keyline b">Good for a weekly summary. <b>Bad for anything that sends, pays or deletes.</b></div>
 </div>
-<div class="snotes"><p>Facts checked in December 2026: 'Scheduled' in the left sidebar (claude.ai/scheduled-task), then New task: 'Create with Claude' or 'Set up manually'. Pro and Max individually; Team and Enterprise only if an admin has enabled it. Check on a trainee account before class.</p><p>Without connectors, the best scheduled tasks ask Claude to search the web: a weekly market or regulation brief.</p><h4>Live demo</h4><p>Set up one task live (3 minutes). If <b>Scheduled</b> is not in your sidebar, show this from the help page instead.</p><ol><li>Click <b>Scheduled</b> › <b>New task</b> › <b>Create with Claude</b>.</li><li>Copy and send:</li></ol><div class="nb-copy">Every Sunday at 8:00 AM: search the web for Kuwait real estate and retail news from the past 7 days. Give me 5 bullet points, each with one line on why it matters to a property developer, and a source link for each.</div><ol start="3"><li>Check the day, time and time zone (Kuwait, UTC+3), save, then click <b>Run now</b>.</li><li>Open the result and click one source link.</li></ol></div><button class="nb-ico" type="button" title="Speaker notes (N)" aria-label="Speaker notes"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v18M12 8h4M12 12h4"/></svg></button>
+<div class="snotes"><ul><li>Sidebar: Scheduled, New task</li><li>Pro, Max, or admin-enabled</li><li>Good: weekly brief with sources</li><li>Never: send, pay or delete</li></ul><h4>Live demo</h4><ul><li>Scheduled, New task, Create with Claude</li><li>Send the weekly brief:</li></ul><div class="nb-copy">Every Sunday at 8:00 AM: search the web for Kuwait real estate and retail news from the past 7 days. Give me 5 bullet points, each with one line on why it matters to a property developer, and a source link for each.</div><ul><li>Check Kuwait time zone; save</li><li>Run now; open one source</li><li>No Scheduled? Show help page</li></ul></div><button class="nb-ico" type="button" title="Speaker notes (N)" aria-label="Speaker notes"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v18M12 8h4M12 12h4"/></svg></button>
 </div>
 
 <div class="slide" id="l26" data-exmin="10">
@@ -1409,7 +1415,7 @@ PLANNED WORKS (fictional)
 </div>
 <div class="exrow b"><button class="ex-go" onclick="exStart(600)">▶ Start 10:00</button><a class="tsnote ex-open" href="coded-alshaya-day-2-lab.html#t6" target="_blank" rel="noopener">Open lab task L2.6 ↗</a></div>
 </div>
-<div class="snotes"><p>Weekly briefs that need no connectors: Kuwait real estate and construction news (BD, engineering), labor and residency rule changes (HR), exchange and interest rates (Finance), upcoming public holidays and events (admin).</p><p><a href="coded-alshaya-day-2-lab.html#t6" target="_blank" rel="noopener">Open lab task L2.6 on the projector ↗</a></p></div><button class="nb-ico" type="button" title="Speaker notes (N)" aria-label="Speaker notes"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v18M12 8h4M12 12h4"/></svg></button>
+<div class="snotes"><ul><li>Web-search briefs need no connectors</li><li>Check Kuwait time zone</li><li>No Scheduled? Watch Ahmad's screen</li><li><a href="coded-alshaya-day-2-lab.html#t6" target="_blank" rel="noopener">Open lab task L2.6 ↗</a></li></ul></div><button class="nb-ico" type="button" title="Speaker notes (N)" aria-label="Speaker notes"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v18M12 8h4M12 12h4"/></svg></button>
 </div>
 
 <div class="slide" id="sec7">
@@ -1433,7 +1439,7 @@ PLANNED WORKS (fictional)
 </div>
 <div class="exrow b"><button class="ex-go" onclick="exStart(600)">▶ Start 10:00</button><a class="tsnote ex-open" href="coded-alshaya-day-2-lab.html#t7" target="_blank" rel="noopener">Open lab task L2.7 ↗</a></div>
 </div>
-<div class="snotes"><p>This is the shape of the capstone tomorrow: Project + skill + files + a finished file, checked.</p><p><a href="coded-alshaya-day-2-lab.html#t7" target="_blank" rel="noopener">Open lab task L2.7 on the projector ↗</a></p></div><button class="nb-ico" type="button" title="Speaker notes (N)" aria-label="Speaker notes"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v18M12 8h4M12 12h4"/></svg></button>
+<div class="snotes"><ul><li>Project, skill, files, finished file</li><li>This is tomorrow's capstone shape</li><li>One check per file</li><li><a href="coded-alshaya-day-2-lab.html#t7" target="_blank" rel="noopener">Open lab task L2.7 ↗</a></li></ul></div><button class="nb-ico" type="button" title="Speaker notes (N)" aria-label="Speaker notes"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v18M12 8h4M12 12h4"/></svg></button>
 </div>
 
 <div class="slide" id="close">
@@ -1448,7 +1454,7 @@ PLANNED WORKS (fictional)
 </div>
 <div class="keyline b">Tomorrow: you build a full work package in pairs, and present it.</div>
 </div>
-<div class="snotes"><p>Ask each trainee: which manual task will your Project take over first?</p><p>Remind the room that these ideas are not Claude-only: most AI tools have saved instructions, workspaces for files and reusable task setups under their own names. Learn the idea, not the button.</p></div><button class="nb-ico" type="button" title="Speaker notes (N)" aria-label="Speaker notes"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v18M12 8h4M12 12h4"/></svg></button>
+<div class="snotes"><ul><li>Ask: which task goes first?</li><li>Ideas work in any AI tool</li></ul></div><button class="nb-ico" type="button" title="Speaker notes (N)" aria-label="Speaker notes"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v18M12 8h4M12 12h4"/></svg></button>
 </div>
 
 <div class="slide" id="impl">
@@ -1463,7 +1469,7 @@ PLANNED WORKS (fictional)
 </div>
 <div class="keyline b">Use the 'Implementation hour' task at the end of the Day 2 lab.</div>
 </div>
-<div class="snotes"><p>Hand over to Ahmad at 4:00. Every menu task tab holds the Project instructions, the skill prompt and test material. Trainees who want this task as their Day 3 capstone (the Own option) should start it here.</p><p><a href="coded-alshaya-day-2-lab.html#t8" target="_blank" rel="noopener">Open the implementation-hour task ↗</a></p></div><button class="nb-ico" type="button" title="Speaker notes (N)" aria-label="Speaker notes"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v18M12 8h4M12 12h4"/></svg></button>
+<div class="snotes"><ul><li>Hand over to Ahmad at 4:00</li><li>Menu task becomes Project plus skill</li><li>Everything is in the task tab</li><li>Own capstone? Tell Ahmad</li><li><a href="coded-alshaya-day-2-lab.html#t8" target="_blank" rel="noopener">Open the implementation-hour task ↗</a></li></ul></div><button class="nb-ico" type="button" title="Speaker notes (N)" aria-label="Speaker notes"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v18M12 8h4M12 12h4"/></svg></button>
 </div>
 
 <div class="slide" id="end">
@@ -1646,9 +1652,11 @@ function startBreakCountdown(s){if(brkTimer){clearInterval(brkTimer);brkTimer=nu
   function r(){var m=Math.floor(total/60),sec=total%60;clock.textContent=m+':'+(sec<10?'0':'')+sec;}r();
   brkTimer=setInterval(function(){total--;if(total<=0){total=0;r();clearInterval(brkTimer);brkTimer=null;}else r();},1000);}
 /* ===== speaker notes ===== */
-var NOTES_ON=false;
+var NOTES_ON=false,TICKS={};
 function notesRender(){var b=document.getElementById('notesBody');if(!b)return;var n=slides[idx].querySelector('.snotes');b.innerHTML=n?n.innerHTML:'<p>No notes for this slide.</p>';
-  var h=document.getElementById('notesHead');if(h)h.textContent='Notes \u00b7 slide '+(idx+1)+' of '+total;
+  var h=document.getElementById('notesHead');if(h)h.textContent='Checklist \u00b7 slide '+(idx+1)+' of '+total;
+  var done=TICKS[idx]=TICKS[idx]||{};[].slice.call(b.querySelectorAll('ul li')).forEach(function(li,k){if(done[k])li.classList.add('done');
+    li.onclick=function(e){if(e.target.closest('a'))return;done[k]=!done[k];li.classList.toggle('done',!!done[k]);};});
   [].slice.call(b.querySelectorAll('.nb-copy')).forEach(function(el){el.onclick=function(){var t=el.textContent;var ok=function(){el.classList.add('copied');setTimeout(function(){el.classList.remove('copied');},1600);};
     if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){});}else{var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');ok();}catch(e){}document.body.removeChild(ta);}};});}
 (function(){var c=document.getElementById('notesClose');if(c)c.onclick=function(e){e.stopPropagation();toggleNotes();};
