@@ -55,7 +55,8 @@ Preview locally: `python3 -m http.server 8777 --directory site`, then open http:
 | `microsoft-prompt-framework.png` | Microsoft's prompt framework image (credited on the slide; embedded in the deck as a data URI) |
 | `coded-alshaya-day-2.html` | Day 2 plan |
 | `coded-alshaya-day-2-deck.html` | Day 2 deck · 32 slides |
-| `coded-alshaya-day-2-lab.html` | Day 2 trainee lab · 8 tasks (L2.1 – L2.7 + implementation hour) |
+| `coded-alshaya-day-2-lab.html` | Day 2 trainee lab · 10 tasks (L2.1 – L2.7, implementation hour, then L1.8 and L1.9 as optional carry-overs) |
+| `alshaya-skill-*.zip` | Day 2 L2.5 · three ready-made skills (minutes-to-actions, tenant-notice, variance-explainer) |
 | `alshaya-day-2-dataset.xlsx` | Workbook used on Day 1 (L1.4, L1.7) and Day 2 (Projects) · 6 sheets, sample data |
 | `coded-alshaya-day-3.html` | Day 3 plan: MAP post-test, capstone, presentations |
 | `coded-alshaya-day-3-deck.html` | Day 3 deck · 21 slides |
@@ -68,6 +69,14 @@ fonts from Google. No bundler, no dependencies. Every page carries `noindex`.
 Decks: arrow keys or a presenter remote to move, **T** starts the exercise timer at the task's length,
 **N** shows speaker notes, **?** lists all controls. `#s12` in the URL opens slide 12.
 Labs: `#t3` in the URL opens task 3; each exercise slide links straight to its lab task.
+
+## How tasks are written
+
+Every task is self-contained: source text sits in the task as a tap-to-copy block and files download inside the
+task, so trainees only leave the tab to use Claude. Trainees are never asked to invent requirements, examples or
+sample data: role tabs (HR, Finance, BD, engineering, admin) carry ready material, and the implementation hours
+use a **task menu** of 10 common manual tasks (`build/task_menu.py`), each with fictional sample material, a
+framework prompt, Project instructions and a skill prompt. The Day 3 "Own" capstone option uses the same menu.
 
 ## Sample data
 
@@ -120,6 +129,7 @@ python3 build-day-3-deck.py
 python3 build-day-3-lab.py
 python3 build-day-pages.py          # run after the decks and labs: it reads their slide and task counts
 python3 build-payment-certificate.py # needs google-chrome (or CHROME=/path)
+python3 build-skills.py              # the three L2.5 skill ZIPs (text in skills_data.py)
 # unchanged since cohort 3, only if the data must change:
 python3 build-day-2-dataset.py      # needs openpyxl
 python3 build-ops-report.py         # needs reportlab

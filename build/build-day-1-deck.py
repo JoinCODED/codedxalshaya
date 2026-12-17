@@ -66,7 +66,7 @@ add("roadmap", "Three-day roadmap", roadmap("Three days, <span class=\"hl\">one 
  ], now=1),
  notes="Every day runs 1:00 to 4:00 PM with Ali, then 4:00 to 5:00 PM implementation with Ahmad.\n\n"
        "Day 1 is everything inside a chat. Day 2 makes Claude remember and repeat your work. Day 3 you "
-       "use all of it on a real workflow from your own department.")
+       "use all of it on a scenario workbook or on the menu task they set up in the implementation hours.")
 
 add("map", "MAP pre-test", task("MAP", "Pre-course check", 30, None, 0, [
   ("Open the link Ali shares", "A short knowledge check. It is not graded."),
@@ -93,8 +93,8 @@ add("know", "Two ways Claude answers", comparison("Two ways Claude <span class=\
        "Rule for the room: if the answer matters and has no sources, ask for them, then open one.")
 
 add("l11", "L1.1 · Did it search?", task("L1.1", "Did Claude search?", 7, LAB, 1, [
-  ("Ask a general question", "Something true for years."),
-  ("Ask a this-week question", "Prices, rules or news in your field."),
+  ("Ask the general question", "It is in your role tab."),
+  ("Ask the this-week question", "Also in your role tab."),
   ("Compare", "Which one searched? Look for sources."),
  ]), ' data-exmin="7"',
  notes="Role ideas are in the lab: Kuwait construction material prices this month (engineering), a new "
@@ -256,9 +256,9 @@ add("artifacts", "Artifacts vs files", comparison("Two kinds of <span class=\"hl
        "come from the same kind of prompt; the difference is what you ask for in Expectations.")
 
 add("l16", "L1.6 · Calculator", task("L1.6", "Build a pricing calculator", 8, LAB, 6, [
-  ("Choose lease pricing or bid pricing", "Property or contracting. Prompts are in the lab."),
-  ("Ask for an interactive calculator", "Say which inputs you want to change."),
-  ("Test it with one real-looking case", "Check one result with your own calculator."),
+  ("Pick lease or bid pricing", "Copy the prompt from your tab."),
+  ("Send it", "The calculator opens next to the chat."),
+  ("Type in the lab's test case", "Compare with the expected result."),
  ]), ' data-exmin="8"',
  notes="Lease pricing: area in m², rent per m², service charge, rent-free months, yearly increase -> "
        "yearly and total lease value. Bid pricing: materials, labor, equipment, overhead %, margin % -> "
@@ -266,8 +266,8 @@ add("l16", "L1.6 · Calculator", task("L1.6", "Build a pricing calculator", 8, L
        "Ask one trainee to change an input live on the projector.")
 
 add("l17", "L1.7 · Dashboard", task("L1.7", "Dashboard, chart and summary", 10, LAB, 7, [
-  ("Upload the Day 2 dataset again", "Use the sheet for your role."),
-  ("Ask for a dashboard with one chart", "Add a short written summary under it."),
+  ("Upload the Day 2 dataset again", "It is in the task."),
+  ("Send the prompt from your tab", "Dashboard, chart and written summary."),
   ("Check the chart against the sheet", "Does the biggest bar match the data?"),
  ]), ' data-exmin="10"',
  notes="Same spreadsheet as L1.4, so trainees see one file turned into a visual and a written summary.\n\n"
@@ -275,16 +275,16 @@ add("l17", "L1.7 · Dashboard", task("L1.7", "Dashboard, chart and summary", 10,
 
 add("l18", "L1.8 · Slide deck", movable(task("L1.8", "Make a slide deck", 10, LAB, 8, [
   ("Use your L1.3 summary chat", "Claude already has the report."),
-  ("Ask for a 5-slide PowerPoint file", "Say the audience and what each slide covers."),
-  ("Download and open it", "Fix one slide by hand."),
+  ("Send the prompt from the lab", "It asks for a 5-slide .pptx file."),
+  ("Download, check two numbers", "Then fix one slide by hand."),
  ])), ' data-exmin="10"',
  notes="If Day 1 runs long, skip this slide and the next one and start Day 2 with them (the Day 2 deck has "
        "them as its first exercise).\n\n"
        "Ask for '.pptx' by name. Claude creates the file in the chat; the trainee downloads it.")
 
 add("l19", "L1.9 · Word file", movable(task("L1.9", "Make a Word document", 10, LAB, 9, [
-  ("Pick a document for your role", "Memo, notice, report or letter."),
-  ("Ask for a .docx file, not text", "Name headings, length and tone."),
+  ("Pick your role tab", "Memo, letter, proposal, method statement or notice."),
+  ("Send the prompt", "It asks for a .docx file, not text."),
   ("Download and open it in Word", "Check the facts before you would send it."),
  ])), ' data-exmin="10"',
  notes="The point is a real downloadable .docx, not a reply you copy out of the chat. If Claude answers "
@@ -300,12 +300,14 @@ add("close", "Wrap", bullets("Today you made", "Real work, <span class=\"hl\">fr
  notes="Quick round: each trainee names the one thing they will try at work this week.")
 
 add("impl", "Implementation hour", bullets("4:00 to 5:00 PM · with Ahmad Maher", "Implementation hour", [
-  "List <b>3 manual tasks</b> from your own week",
-  "Pick one. Write a <b>Goal, Context, Source, Expectations</b> prompt",
-  "Run it on a sample or made-up version of your file",
+  "Pick <b>3 manual tasks</b> from the lab's menu of 10",
+  "Write a <b>Goal, Context, Source, Expectations</b> prompt for one",
+  "Run it on the <b>sample material</b> in its tab",
   "Produce a <b>file or Artifact</b> you could really use",
  ], footer="Use the 'Implementation hour' task at the end of the Day 1 lab."),
- notes="Hand over to Ahmad at 4:00. The capture from slide 3 is a good starting list.\n\n"
+ notes="Hand over to Ahmad at 4:00. The lab gives a menu of 10 common manual tasks (2 per department), each with "
+       "fictional sample material and a ready prompt behind Reveal, so nobody has to invent a task or a file. "
+       "If a trainee's real task is not on the menu, Ahmad picks the nearest one with them.\n\n"
        "Reminder for the room: use sample or made-up data, never real tenant, salary or contract records.")
 
 add("end", "End", endslide("End of Day 1", "See you", "tomorrow.",

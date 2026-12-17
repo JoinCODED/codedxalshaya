@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Day 3 deck · Capstone. Cohort 4 (24 Dec 2026), 1:00 to 4:00 PM, then Ahmad's implementation hour.
 
-1:00 MAP post-test -> 1:30 planning (6 pairs, S1 to S7 or own workflow) -> 1:45 build five deliverables ->
+1:00 MAP post-test -> 1:30 planning (6 pairs, S1 to S7 or their menu task) -> 1:45 build five deliverables ->
 3:00 break -> 3:10 presentations (about 8 min per pair) -> 4:00 implementation hour: 30-day plan, survey, close.
 Slide C3.y = lab task #y in coded-alshaya-day-3-lab.html.
 """
@@ -23,7 +23,7 @@ add("cover", "Title", cover(3, "Two Days of Skills.", "One Real Package.",
 
 add("sched", "The day at a glance", steps("Today", "The day at a glance", "Every block runs on a visible timer", [
   ("1:00 · MAP post-test", "30 minutes, alone, no Claude."),
-  ("1:30 · Plan in pairs", "Pick a scenario or your own workflow."),
+  ("1:30 · Plan in pairs", "Pick a scenario workbook or your menu task."),
   ("1:45 · Build", "Five deliverables, builder and checker."),
   ("3:10 · Present", "About 8 minutes per pair."),
  ]),
@@ -54,18 +54,19 @@ add("goal", "One package", bullets("The capstone", "One recommendation. <span cl
 
 add("pairs", "Pairs and scenarios", pad(
  '<h2 class="demo-h sm b">Six pairs, <span class="hl">seven scenarios</span></h2>\n'
- '<div class="anchor b">Pick one scenario workbook, or a real workflow from your own department.</div>\n'
+ '<div class="anchor b">Pick one scenario workbook, or the menu task you set up in the implementation hours.</div>\n'
  '<div class="gcards">\n'
  '  <div class="gcard b"><div class="ge">🛠️</div><div class="gh">S1 · S7</div><div class="gt">Contractor turnaround · launch readiness</div></div>\n'
  '  <div class="gcard b"><div class="ge">💰</div><div class="gh">S2 · S3</div><div class="gt">Cost control · upper-floor leasing</div></div>\n'
  '  <div class="gcard b"><div class="ge">👥</div><div class="gh">S4 · S5</div><div class="gt">Hiring sprint · engagement</div></div>\n'
- '  <div class="gcard b"><div class="ge">📣</div><div class="gh">S6 · Own</div><div class="gt">Tenant confidence · your workflow</div></div>\n'
+ '  <div class="gcard b"><div class="ge">📣</div><div class="gh">S6 · Own</div><div class="gt">Tenant confidence · your menu task</div></div>\n'
  '</div>\n'
  '<div class="keyline b">Each workbook has <b>one planted inconsistency</b>. Find it before it reaches your brief.</div>'),
  notes="S1 Contractor Turnaround (facilities), S2 Cost Control (finance), S3 Upper-Floor Push (leasing), S4 Hiring "
        "Sprint (HR), S5 Engagement Turnaround (HR), S6 Tenant Confidence (communications), S7 Launch Readiness "
        "(operations). No two pairs on the same scenario.\n\n"
-       "Own workflow: sample files only, with made-up names and numbers. Answer key for the planted "
+       "Own option: the pair uses the menu task, Project and skill from the implementation hours, with its fictional "
+       "sample material, so no new files are needed. Answer key for the planted "
        "inconsistencies: instructor/coded-alshaya-capstone-data-key.html.")
 
 add("roles", "Builder and checker", comparison("Builder and <span class=\"hl\">checker</span>",
@@ -87,13 +88,13 @@ add("c31", "C3.1 · Plan", task("C3.1", "Pick, read, split the work", 10, LAB, 1
   ("Create a capstone Project", "Add the workbook and short instructions."),
   ("Write who builds and who checks", "For all five deliverables."),
  ], pill="Plan"), ' data-exmin="10"',
- notes="Write the pair list and scenarios on the whiteboard as pairs choose. A pair using its own workflow must use made-up data; check their sample files before they upload.")
+ notes="Write the pair list and scenarios on the whiteboard as pairs choose. Every deliverable in the lab has a tab per scenario (S1 to S7 and Own) with the prompt already written.")
 
 # ------------------------------------------------------------------ build
 add("sec2", "02 · Build", section("02", "Build It With Claude"))
 
 add("c32", "C3.2 · Brief", task("C3.2", "Executive brief as a Word file", 20, LAB, 2, [
-  ("Prompt for a one-page brief", "Goal, Context, Source, Expectations."),
+  ("Send your scenario's prompt", "It is in your scenario tab."),
   ("Ask for a .docx file", "Recommendation near the top."),
   ("Checker verifies every number", "And finds the planted inconsistency."),
  ], pill="Build"), ' data-exmin="20"',
@@ -101,7 +102,7 @@ add("c32", "C3.2 · Brief", task("C3.2", "Executive brief as a Word file", 20, L
        "it come from?'")
 
 add("c33", "C3.3 · Dashboard", task("C3.3", "Dashboard or chart with insights", 15, LAB, 3, [
-  ("One chart per claim", "Two or three claims at most."),
+  ("Three charts, one per claim", "The prompt is in your scenario tab."),
   ("One insight under each chart", "A sentence, not a paragraph."),
   ("Checker recalculates one number", "Per chart, from the workbook."),
  ], pill="Build"), ' data-exmin="15"',
@@ -124,7 +125,7 @@ add("c35", "C3.5 · Comms", task("C3.5", "Communication pack: email and FAQ", 12
 add("c36", "C3.6 · Reusable", task("C3.6", "Make it reusable: a skill or Project", 10, LAB, 6, [
   ("Pick skill or Project", "What would you keep for next month?"),
   ("Ask Claude to draft it from today's chat", "Then upload or save it."),
-  ("Test it once", "A short request is enough."),
+  ("Test it once", "With the test request in the lab."),
  ], pill="Build"), ' data-exmin="10"',
  notes="Easiest path: in the capstone chat, 'Turn what we did in this chat into a skill for next month.' If skill upload is off, they save the method in the Project instructions.")
 

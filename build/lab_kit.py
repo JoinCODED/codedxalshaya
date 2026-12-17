@@ -6,7 +6,8 @@ app / title / scenario / expect:
   files      [{label, href, note}]           downloadable sample files
   dataset    {label, href, note, head, rows, more}   preview of a workbook sheet
   launches   [{label, href, note}]           big buttons (Open Claude, etc.)
-  roles      [{role, text, weak?, prompt?}]  one tab per job role (cohort 3 feedback)
+  roles      [{role, text, weak?, blocks?, files?, prompt?}]  one tab per job role or option;
+                                            blocks = [{label, text}] visible tap-to-copy (source text, test cases)
   widget     str                             raw HTML block (e.g. the scenario picker)
   builder    True                            Goal / Context / Source / Expectations builder
   steps      [str]
@@ -237,6 +238,13 @@ details.reveal .prompt{margin:0}
 .role-panel .weak{font-family:var(--mono);font-size:12.5px;color:var(--ink-dim);background:rgba(0,0,0,.25);border:1px dashed var(--w1);border-radius:9px;padding:10px 12px;margin-top:8px}
 .lw-fields label{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-dim);margin-top:4px}
 .impl{border-left:3px solid var(--gold)}
+.blk-k{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-dim);margin:14px 0 6px}
+.lw-pre.blk{background:rgba(0,0,0,.3);border:1px solid var(--w1);border-radius:10px;padding:26px 14px 12px;cursor:pointer;position:relative;font-size:12px}
+.lw-pre.blk:hover{border-color:rgba(200,50,74,.4)}
+.lw-pre.blk::after{content:'tap to copy';position:absolute;top:6px;right:10px;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-faint)}
+.lw-pre.blk.copied{border-color:var(--green-bd)}
+.lw-pre.blk.copied::after{content:'copied \\2713';color:var(--green-lt)}
+.role-panel .roles-note{font-size:13px;color:var(--ink-dim);margin-top:8px}
 """
 
 SCRIPT = """
@@ -278,11 +286,13 @@ SCRIPT = """
     return `<div class="dataset"><div class="ds-k">Sample file${files.length>1?'s':''}</div>${files.map(f=>
       `<div class="ds-note">${f.note||''}</div><a class="dl" href="${f.href}" download><span class="ic">\\u2b07</span><span>Download<small>${esc(f.label)}</small></span></a>`).join('<div style="height:12px"></div>')}</div>`;
   }
-  function rolesBlock(roles){
-    return `<div class="roles"><div class="rk">Pick your role</div>
+  function rolesBlock(roles,label){
+    return `<div class="roles"><div class="rk">${label||'Pick your role'}</div>
       <div class="lw-tabs">${roles.map((r,i)=>`<button class="lw-tab role-tab${i===0?' on':''}" data-ri="${i}">${esc(r.role)}</button>`).join('')}</div>
       ${roles.map((r,i)=>`<div class="role-panel" data-ri="${i}" ${i?'hidden':''}>${r.text}
         ${r.weak?`<div class="weak">Weak prompt: \\u201c${esc(r.weak)}\\u201d</div>`:''}
+        ${(r.blocks||[]).map((b,bi)=>`<div class="blk-k">${esc(b.label)}</div><pre class="lw-pre copyable blk" data-ri="${i}" data-bi="${bi}">${esc(b.text)}</pre>`).join('')}
+        ${(r.files||[]).map(f=>`<a class="dl" href="${f.href}" download style="margin-top:10px"><span class="ic">\\u2b07</span><span>Download<small>${esc(f.label)}</small></span></a>`).join(' ')}
         ${r.prompt?`<details class="reveal"><summary>\\ud83d\\udd13 Stuck? Reveal a suggested prompt</summary><div class="prompt rolebox" data-ri="${i}"><span class="copy-tag">tap to copy</span>${esc(r.prompt)}</div></details>`:''}
       </div>`).join('')}</div>`;
   }
@@ -318,7 +328,7 @@ SCRIPT = """
       ${t.files?filesBlock(t.files):''}
       ${t.launches?t.launches.map(l=>`<a class="launch-btn" href="${l.href}" target="_blank" rel="noopener"><span><b>${esc(l.label)}</b><span class="sub">${esc(l.note||'')}</span></span><span class="ar">\\u2192</span></a>`).join(''):''}
       ${t.gcse?`<div class="gcse-note"><b>Write the prompt yourself</b> with <b>Goal \\u00b7 Context \\u00b7 Source \\u00b7 Expectations</b>. Source is the file you upload or the text you paste. Stuck? Reveal a suggested prompt.</div>`:''}
-      ${t.roles?rolesBlock(t.roles):''}
+      ${t.roles?rolesBlock(t.roles,t.rolesLabel):''}
       ${t.steps?`<div class="step-card"><div class="sc-k">Steps</div><ol>${t.steps.map(s=>'<li>'+s+'</li>').join('')}</ol>
         ${t.goal?goalBlock(t.goal):''}
         ${t.prompt?`<details class="reveal"><summary>\\ud83d\\udd13 Stuck? Reveal a suggested prompt</summary><div class="prompt" id="promptBox"><span class="copy-tag">tap to copy</span>${esc(t.prompt)}</div></details>`:''}
@@ -358,7 +368,7 @@ SCRIPT = """
     v.querySelectorAll('.psbox').forEach(box=>box.onclick=()=>copy(t.promptSteps[+box.dataset.ps].prompt,box));
     v.querySelectorAll('.rolebox').forEach(box=>box.onclick=()=>copy(t.roles[+box.dataset.ri].prompt,box));
     v.querySelectorAll('.st-prompt').forEach(sp=>sp.onclick=()=>copy(sp.dataset.p,sp));
-    v.querySelectorAll('.lw-pre.copyable').forEach(pre=>pre.onclick=()=>copy(pre.innerText,pre));
+    v.querySelectorAll('.lw-pre.copyable').forEach(pre=>pre.onclick=()=>copy(pre.dataset.bi!==undefined?t.roles[+pre.dataset.ri].blocks[+pre.dataset.bi].text:pre.innerText,pre));
     v.querySelectorAll('.role-tab').forEach(tb=>tb.onclick=()=>{
       v.querySelectorAll('.role-tab').forEach(x=>x.classList.toggle('on',x===tb));
       v.querySelectorAll('.role-panel').forEach(p=>p.hidden=p.dataset.ri!==tb.dataset.ri);
@@ -403,6 +413,11 @@ def build(tasks, out, day, title, chip, key, tip):
     for t in tasks:
         for k in ("app", "title", "scenario", "expect"):
             assert k in t, f"task {t.get('title')} missing {k}"
+        if t.pop("visiblePrompts", None):          # the role prompt is the task itself: show it, do not hide it
+            for r in t.get("roles", []):
+                if "prompt" in r:
+                    r["blocks"] = r.get("blocks", []) + [{"label": t.get("promptLabel", "Prompt · tap to copy"), "text": r.pop("prompt")}]
+        t.pop("promptLabel", None)
     script = (SCRIPT.replace("__TASKS__", json.dumps(tasks, ensure_ascii=False))
                     .replace("__KEY__", key).replace("${BUILDER}", gcse_builder().replace("`", "\\\\`")))
     page = f"""<!DOCTYPE html>

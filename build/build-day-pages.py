@@ -49,9 +49,9 @@ DAYS = [
   ("3:15", "Artifacts and files", "Lab L1.6: a pricing calculator. Lab L1.7: a dashboard and chart with a written summary. Lab L1.8: a PowerPoint deck. Lab L1.9: a Word document.", "L1.8 and L1.9 can move to Day 2"),
  ],
  "impl": [
-  ("4:00", "List three manual tasks from your own week, and how long each takes. Share one with the room."),
-  ("4:10", "Pick the task that repeats most. Write a Goal, Context, Source, Expectations prompt for it in the lab builder."),
-  ("4:25", "Make a sample version of the file or text it needs (made-up names and numbers), then run the prompt."),
+  ("4:00", "Read the lab's menu of 10 common manual tasks and pick the three closest to your week. Share one with the room."),
+  ("4:10", "Open the tab for one of them and write a Goal, Context, Source, Expectations prompt for it in the lab builder."),
+  ("4:25", "Run the prompt in Claude with the fictional sample material from the tab."),
   ("4:35", "Ask for a finished file or Artifact: .docx, .xlsx, .pptx, a calculator or a dashboard. Ahmad checks each prompt."),
   ("4:50", "Three trainees show their result. Everyone keeps their prompt for Day 2."),
  ],
@@ -93,11 +93,11 @@ DAYS = [
   ("3:45", "Pull it together", "Lab L2.7: one task, start to finish, inside your Project."),
  ],
  "impl": [
-  ("4:00", "Pick the task from yesterday's implementation hour (or a new one). Ahmad confirms it is a good fit."),
-  ("4:10", "Create your own department Project. Write instructions with the L2.3 template and add sample files."),
-  ("4:25", "Ask Claude to draft one skill for a real task from your job. Read it, fix it, upload it."),
-  ("4:45", "Run the skill once inside the Project and download the result."),
-  ("4:55", "Decide your Day 3 capstone: one of the seven scenarios, or this workflow."),
+  ("4:00", "Open the tab for your menu task from yesterday (or pick one from the menu now). Everything you need is in it."),
+  ("4:10", "Create a Project for the task and paste the ready instructions from the tab."),
+  ("4:25", "Send the skill prompt from the tab, read the skill Claude writes, and upload it."),
+  ("4:45", "Test it inside the Project with the sample material from the tab, and download the result."),
+  ("4:55", "Decide your Day 3 capstone: one of the seven scenarios, or this menu task."),
  ],
  "leave": ["Dictate prompts and think a problem through in voice chat.",
            "Set preferences so every chat knows your role.",
@@ -106,33 +106,33 @@ DAYS = [
  "chips": ["Dictation", "Voice chat", "Connectors (demo)", "Preferences", "Memory", "Projects",
            "Project instructions", "Skills", "Finding skills", "Scheduled tasks"],
  "deck_note": "Voice, memory, Projects, skills and scheduled tasks, with every exercise.",
- "lab_note": "Seven exercises that build on one department Project, plus the implementation-hour task.",
+ "lab_note": "Seven exercises that build on one department Project, the implementation-hour task, and the two Day 1 tasks in case they carry over. Every input is inside the task.",
  "extra": [],
  "res": [("Quarterly operations report", "alshaya-quarterly-operations-report.pdf", "PDF · L2.3", True),
          ("Day 2 dataset", "alshaya-day-2-dataset.xlsx", "Excel · L2.3", True),
-         ("Day 1 lab, tasks L1.8 and L1.9", "coded-alshaya-day-1-lab.html#t8", "If carried over", False)],
+         ("Carried-over tasks L1.8 and L1.9", "coded-alshaya-day-2-lab.html#t9", "Only if needed", False)],
 },
 {
  "n": 3, "pill": "Day 3 · Capstone", "title": "Capstone: Build It, Then Present It",
  "lede": "The MAP post-test, then six pairs build a full work package with Claude from a scenario workbook "
-         "or their own department's workflow, and present it.",
+         "or the menu task they set up in the implementation hours, and present it.",
  "date": "Thursday 24 December 2026",
  "brief": "Today you use everything from Days 1 and 2 on one real piece of work. After the MAP post-test, you work "
-          "in pairs: pick one of the seven scenario workbooks, or a real workflow from your own department with "
-          "made-up data. Inside a capstone Project you build five deliverables: an executive brief as a Word file, a "
+          "in pairs: pick one of the seven scenario workbooks, or the menu task you set up in the implementation hours. "
+          "Inside a capstone Project you build five deliverables: an executive brief as a Word file, a "
           "dashboard or chart Artifact with insights, a PowerPoint deck, a communication pack (internal email and "
           "FAQ), and one reusable skill or Project. One of you builds, the other checks every number. Each pair "
           "presents for about eight minutes. Each scenario workbook has one planted inconsistency: find it before it "
           "reaches your brief.",
  "ros": [
   ("1:00", "MAP post-test", "30 minutes, alone, no Claude. The same check as Day 1."),
-  ("1:30", "Planning", "Lab C3.1: six pairs; each picks one of the 7 scenario workbooks or a real workflow from their department, and splits the work."),
+  ("1:30", "Planning", "Lab C3.1: six pairs; each picks one of the 7 scenario workbooks or their menu task, and splits the work."),
   ("1:45", "Build with Claude", "Labs C3.2 to C3.6: executive brief (.docx), dashboard or chart Artifact, slide deck (.pptx), communication pack, and one reusable skill or Project."),
   ("3:00", "BREAK", ""),
   ("3:10", "Presentations", "Lab C3.7: about 8 minutes per pair (7 minutes to present, then one question from the room)."),
  ],
  "impl": [
-  ("4:00", "Write your 30-day plan: three tasks you will hand to Claude, with the Source file and the tool for each."),
+  ("4:00", "Pick three tasks from the menu for your 30-day plan: one for week 1, one for weeks 2 to 3, one for week 4."),
   ("4:20", "Ask Claude to turn the plan into a one-page Word file with a start date for each task."),
   ("4:30", "Round the room: each trainee shares their first task."),
   ("4:40", "Workshop feedback survey (about 5 minutes)."),
@@ -142,7 +142,7 @@ DAYS = [
            "Produce a brief, a dashboard, a deck and a communication pack with Claude.",
            "Turn a one-off piece of work into a reusable skill or Project.",
            "Leave with a 30-day plan of three tasks to hand to Claude."],
- "chips": ["MAP post-test", "Pairs", "Scenario workbooks", "Your own workflow", "Executive brief", "Dashboard",
+ "chips": ["MAP post-test", "Pairs", "Scenario workbooks", "Your menu task", "Executive brief", "Dashboard",
            "Slide deck", "Email and FAQ", "Skill or Project", "Presentations", "30-day plan"],
  "deck_note": "The capstone brief, the build blocks with timers, and the presentation running order.",
  "lab_note": "The seven scenarios, the five deliverables, the presentation outline and the 30-day plan.",
@@ -228,7 +228,7 @@ def page(d):
           <ol class="ros">
 {impl}
           </ol>
-          <p class="muted">Use sample or made-up data only, never real tenant, salary or contract records. The steps are the last task in the Day {n} lab.</p>
+          <p class="muted">Every task comes with fictional sample material, so nobody uploads real tenant, salary or contract records. The steps are the last task in the Day {n} lab.</p>
           <a class="slides-btn" href="coded-alshaya-day-{n}-lab.html#t{d["impl_task"]}"><span>Open the implementation-hour task</span> <span class="ar">→</span></a>
         </section>
       </div>
@@ -273,8 +273,9 @@ def counts(n):
     deck = (SITE / f"coded-alshaya-day-{n}-deck.html").read_text()
     lab  = (SITE / f"coded-alshaya-day-{n}-lab.html").read_text()
     slides = len(re.findall(r'<div class="slide(?: active)?" id=', deck))
-    tasks  = len(re.findall(r'"title": ?"', lab.split("const TASKS = ", 1)[1].split("\n", 1)[0]))
-    return slides, tasks
+    titles = re.findall(r'"title": ?"([^"]*)"', lab.split("const TASKS = ", 1)[1].split("\n", 1)[0])
+    impl = next(i for i, t in enumerate(titles) if t.startswith("Implementation hour")) + 1
+    return slides, impl
 
 if __name__ == "__main__":
     for d in DAYS:

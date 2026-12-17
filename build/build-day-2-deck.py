@@ -38,7 +38,8 @@ add("carry", "Carried over from Day 1", movable(steps("Only if needed", "Carried
   ("L1.9 · Word document", "A real .docx file for your role, not text in the chat."),
  ]), "Day 1 carry-over"),
  notes=f"Skip this slide if Day 1 finished both tasks. Otherwise give 15 minutes here; every later block shifts about "
-       f"10 minutes, so trim the recap and pull-it-together. Links: {LAB1}#t8 and {LAB1}#t9.")
+       f"10 minutes, so trim the recap and pull-it-together. Both tasks are copied into the Day 2 lab as tasks 9 and 10: "
+       f"{LAB}#t9 and {LAB}#t10.")
 
 # ------------------------------------------------------------------ 01 voice
 add("sec1", "01 · Voice", section("01", "Talk Instead of Type"))
@@ -106,7 +107,7 @@ add("memgood", "Good preferences", badgood("What to put in your <span class=\"hl
 
 add("l22", "L2.2 · Memory", task("L2.2", "Set your preferences, then compare", 10, LAB, 2, [
   ("Ask a test question first", "Save Claude's answer."),
-  ("Write your preferences", "Settings › Profile. Role, units, format, tone."),
+  ("Paste your preferences", "From your role tab into Settings › Profile."),
   ("Check Memory settings", "Settings › Memory. See what is on."),
   ("Ask the same question again", "New chat. What changed?"),
  ]), ' data-exmin="10"',
@@ -134,8 +135,8 @@ add("projins", "Good instructions", bullets("Project instructions", "What good i
  notes="Point out the link to Day 1: project instructions are simply the framework written once.")
 
 add("l23", "L2.3 · Project", task("L2.3", "Build a department assistant", 10, LAB, 3, [
-  ("Create a Project", "Name it for your department."),
-  ("Paste the instructions", "Start from the lab template, then edit."),
+  ("Create a Project", "Name it as your tab says."),
+  ("Paste the instructions", "Copy them from your role tab."),
   ("Add the two files", "The quarterly report and the Day 2 dataset."),
   ("Ask it two questions", "Check that it follows your rules."),
  ]), ' data-exmin="10"',
@@ -169,10 +170,10 @@ add("skillparts", "Inside a skill", bullets("A skill file", "What a skill <span 
        "upload it at Customize > Skills.")
 
 add("l24", "L2.4 · Write a skill", task("L2.4", "Write a skill for a recurring task", 10, LAB, 4, [
-  ("Pick a monthly or weekly task", "Default: monthly property performance summary."),
-  ("Ask Claude to draft the skill", "Use the lab prompt. Answer its questions."),
+  ("Pick your role tab", "Default: property performance summary."),
+  ("Send the skill prompt", "It is in your role tab."),
   ("Upload it", "Customize › Skills › add the ZIP."),
-  ("Test it in your Project", "Ask for this month's summary."),
+  ("Test it in your Project", "Send the test request from your tab."),
  ]), ' data-exmin="10"',
  notes="Run the 3-minute live demo on the previous slide first, so trainees see the whole flow once. Role options in the lab: monthly property performance summary (default), monthly budget variance "
        "note (Finance), weekly site progress report (engineering), new-joiner welcome pack (HR), tenant "
@@ -183,20 +184,20 @@ add("l24", "L2.4 · Write a skill", task("L2.4", "Write a skill for a recurring 
 add("find", "Finding skills", gridcards("Where to <span class=\"hl\">find skills</span>",
  [("🧩", "Customize › Skills", "Skills already added to your account or shared by your organization."),
   ("🏢", "Your organization", "Admins can publish approved skills to everyone."),
-  ("📚", "Anthropic examples", "Public example skills at github.com/anthropics/skills.")],
+  ("📚", "This course", "Three ready skills in the lab, with a sample to try each.")],
  note="Read a skill before you use it. <b>Only add skills from sources you trust.</b>"),
  notes="A skill can include instructions and scripts, so treat it like software: only from trusted sources, "
        "and read the SKILL.md first.\n\n"
-       "For the exercise, use Anthropic's public examples, or a skill another trainee made in L2.4 (export "
-       "and share the ZIP).")
+       "Anthropic also publishes example skills at github.com/anthropics/skills, for after the course. In class, "
+       "trainees use the three ready skills in the lab (L2.5), so nobody has to download or zip anything.")
 
 add("l25", "L2.5 · Find a skill", task("L2.5", "Find a skill and try it", 8, LAB, 5, [
   ("Open Customize › Skills", "See what is already there."),
-  ("Pick one from the lab list", "Or a skill your neighbor made."),
+  ("Download one of three skills", "Each comes with a sample to try."),
   ("Read its SKILL.md, then try it", "Does it fit your work?"),
  ]), ' data-exmin="8"',
- notes="If nobody can download from GitHub on the training network, pair trainees up and swap the skills they "
-       "made in L2.4.")
+ notes="The three skill ZIPs are on the site and linked inside the lab task, each with a sample to try. If a "
+       "trainee cannot upload skills, they paste the SKILL.md text from the tab into a chat and ask Claude to follow it.")
 
 # ------------------------------------------------------------------ 06 scheduled tasks
 add("sec6", "06 · Scheduled", section("06", "Scheduled Tasks"))
@@ -212,7 +213,7 @@ add("sched", "Scheduled tasks", reveal("⏰", "Claude can do it <span class=\"hl
 
 add("l26", "L2.6 · Schedule it", task("L2.6", "Set up one repeating task", 10, LAB, 6, [
   ("Open Scheduled in the sidebar", "New task › Create with Claude."),
-  ("Describe a weekly summary", "Use the lab prompt for your role."),
+  ("Paste the task prompt", "From your role tab."),
   ("Pick a day and time", "Then run it once now to test."),
  ]), ' data-exmin="10"',
  notes="Weekly briefs that need no connectors: Kuwait real estate and construction news (BD, engineering), "
@@ -225,8 +226,8 @@ add("sec7", "07 · Together", section("07", "Pull It Together"))
 add("l27", "L2.7 · Start to finish", task("L2.7", "One task, start to finish, in your Project", 10, LAB, 7, [
   ("Open your department Project", "Instructions and files are already there."),
   ("Run your skill", "On a real-shaped task."),
-  ("Ask for a finished file", "Word, Excel or PowerPoint."),
-  ("Check it, then save the chat", "One number, one fact, one tone check."),
+  ("Send the request from your tab", "It asks for a Word file."),
+  ("Check one number or fact", "Against the dataset or the source."),
  ]), ' data-exmin="10"',
  notes="This is the shape of the capstone tomorrow: Project + skill + files + a finished file, checked.")
 
@@ -241,12 +242,13 @@ add("close", "Wrap", bullets("Today you set up", "Your AI now <span class=\"hl\"
        "for files and reusable task setups under their own names. Learn the idea, not the button.")
 
 add("impl", "Implementation hour", bullets("4:00 to 5:00 PM · with Ahmad Maher", "Implementation hour", [
-  "Build <b>your own department Project</b>",
-  "Write one <b>skill</b> for a real task from your job",
-  "Test it on a <b>sample or made-up</b> version of your file",
+  "Take your <b>menu task</b> from Day 1",
+  "Build a <b>Project</b> for it, with one <b>skill</b> inside",
+  "Test it on the <b>sample material</b> in its tab",
   "Bring it tomorrow: it can be your <b>capstone</b>",
  ], footer="Use the 'Implementation hour' task at the end of the Day 2 lab."),
- notes="Hand over to Ahmad at 4:00. Trainees who want to use a real workflow for the Day 3 capstone should "
+ notes="Hand over to Ahmad at 4:00. Every menu task tab holds the Project instructions, the skill prompt and test "
+       "material. Trainees who want this task as their Day 3 capstone (the Own option) should "
        "start it here.")
 
 add("end", "End", endslide("End of Day 2", "See you", "tomorrow.",
