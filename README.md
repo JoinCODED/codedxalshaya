@@ -72,11 +72,17 @@ Labs: `#t3` in the URL opens task 3; each exercise slide links straight to its l
 
 ## How tasks are written
 
-Every task is self-contained: source text sits in the task as a tap-to-copy block and files download inside the
-task, so trainees only leave the tab to use Claude. Trainees are never asked to invent requirements, examples or
-sample data: role tabs (HR, Finance, BD, engineering, admin) carry ready material, and the implementation hours
-use a **task menu** of 10 common manual tasks (`build/task_menu.py`), each with fictional sample material, a
-framework prompt, Project instructions and a skill prompt. The Day 3 "Own" capstone option uses the same menu.
+Every lab task is a **guided flow**: numbered steps, one action each, with the control for that action inside the
+step (Open Claude button, role or scenario chips, tap-to-copy box, download, quick check with instant feedback, or an
+answer field checked on the spot). Steps after a choice stay locked until the trainee chooses; then only the content
+for their role, scenario or task appears. A choice carries over within the day (role in L1.1 is preselected in L1.2;
+the scenario in C3.1 carries through C3.6). Answer checks store a hash, not the answer, so the page source does not
+give answers away.
+
+Two rules the build enforces: trainees are never sent somewhere else to fetch an input, and never asked to invent
+content. The implementation hours use a **task menu** of 10 common manual tasks (`build/task_menu.py`), each with
+fictional sample material, a framework prompt, Project instructions and a skill prompt. `lab_kit.py` fails the build
+if a step has no instruction, a per-option value is missing, or a `[placeholder]` is left in a prompt.
 
 ## Sample data
 
@@ -130,6 +136,7 @@ python3 build-day-3-lab.py
 python3 build-day-pages.py          # run after the decks and labs: it reads their slide and task counts
 python3 build-payment-certificate.py # needs google-chrome (or CHROME=/path)
 python3 build-skills.py              # the three L2.5 skill ZIPs (text in skills_data.py)
+# lab content lives in build-day-N-lab.py, task_menu.py and capstone_data.py
 # unchanged since cohort 3, only if the data must change:
 python3 build-day-2-dataset.py      # needs openpyxl
 python3 build-ops-report.py         # needs reportlab

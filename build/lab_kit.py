@@ -1,25 +1,25 @@
 # -*- coding: utf-8 -*-
-"""Shared trainee-lab kit for the Alshaya day labs (rail + task runner + notes in localStorage).
+"""Shared trainee-lab kit: guided tasks, one action per step.
 
-One task runner for all three days. A task is a dict; every key is optional except
-app / title / scenario / expect:
-  files      [{label, href, note}]           downloadable sample files
-  dataset    {label, href, note, head, rows, more}   preview of a workbook sheet
-  launches   [{label, href, note}]           big buttons (Open Claude, etc.)
-  roles      [{role, text, weak?, blocks?, files?, prompt?}]  one tab per job role or option;
-                                            blocks = [{label, text}] visible tap-to-copy (source text, test cases)
-  widget     str                             raw HTML block (e.g. the scenario picker)
-  builder    True                            Goal / Context / Source / Expectations builder
-  steps      [str]
-  goal       str                             what the prompt must achieve
-  prompt     str                             suggested prompt, hidden behind "Reveal"
-  starters   [str]                           tap-to-copy prompt menu
-  promptSteps[{label, goal?, prompt?, findings?}]
-  findings   [{label, hint}]
-  stretch, challenge  str
+A task is {app, title, intro, flow: [step, ...], expect, stretch?}. Each step has "t" (the instruction)
+and at most a few of these widgets, rendered in this order:
+  open      True                      Open Claude button (https://claude.ai/new)
+  link      {label, href}             any other button (e.g. a survey)
+  choose    {key, opts, multi?, details?, slots?}  chips; later steps stay locked until chosen.
+                                      The choice is remembered for the whole day (role in L1.1 -> L1.2).
+  download  [{label, href}] or {option: [...]}
+  show      text or {option: text}    something to read (showLabel optional)
+  copy      text or {option: text}    tap-to-copy box (copyLabel optional); {{key}} is filled from choices
+  reveal    text or {option: text}    hidden behind "Stuck? Reveal a suggested prompt" (tap to copy)
+  builder   True                      Goal / Context / Source / Expectations builder
+  check     {q?, opts: [{l, fb, ok}]} buttons with instant feedback (ok False = amber, not a fail)
+  answer    {label, ph, norm, h, ok, no}  checked on the spot against a hash (answer not in the page)
+  inputs    [{label, ph}]             free notes, saved in the browser
+  when      {key, is: [..]} or {key, not: [..]}  show the step only for some choices
+  by        which choice key resolves {option: ...} values (default "role")
 Deep link: page.html#t3 opens task 3.
 """
-import json, pathlib, os
+import json, pathlib, os, re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
@@ -31,16 +31,56 @@ if not LOGOF.exists():
     raise SystemExit(f"missing {LOGOF}\nSet CODED_WB_TEMPLATES to the plugin's workshop-builder-templates folder.")
 LOGO  = LOGOF.read_text().strip()
 CLAUDE = "https://claude.ai/new"
+ROLES = ["HR", "Finance", "BD", "Engineering", "Admin"]
 
-def gcse_builder():
-    """Goal / Context / Source / Expectations builder: four fields -> one prompt to copy."""
-    return """<div class="lw-fields">
+# ---------- authoring helpers ----------
+def OPEN(t="Open Claude in a new tab. Keep this lab open next to it."):
+    return {"t": t, "open": True}
+
+def CHOOSE(t, key, opts, when=None, **kw):
+    s = {"t": t, "choose": dict({"key": key, "opts": opts}, **kw)}
+    if when: s["when"] = when
+    return s
+
+_MONTHS = {m: i + 1 for i, m in enumerate(["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"])}
+def norm(v, kind):
+    v = str(v)
+    if kind == "num":
+        x = re.sub(r"[^0-9.\-]", "", v)
+        try: f = round(float(x), 3)
+        except ValueError: return ""
+        return str(int(f)) if f == int(f) else str(f)
+    if kind == "date":
+        low = v.lower()
+        mon = next((n for k, n in _MONTHS.items() if k in low), None)
+        nums = [int(n) for n in re.findall(r"\d+", low)]
+        if mon is None and len(nums) >= 2: return f"{nums[0]}-{nums[1]}"
+        return f"{nums[0]}-{mon}" if nums and mon else ""
+    return re.sub(r"[^a-z0-9]", "", v.lower())
+
+def fnv(s):
+    h = 0x811c9dc5
+    for b in ("alshaya:" + s).encode():
+        h ^= b; h = (h * 0x01000193) & 0xffffffff
+    return format(h, "x")
+
+def ANSWER(t, label, value, kind="num", ok="Correct.", no="Not quite. Look again.", ph="", **kw):
+    """value: one value, a list of accepted values, or {option: value(s)}. kind: num | date | text, or {option: kind}."""
+    def hs(v, k): return [fnv(norm(x, k)) for x in (v if isinstance(v, list) else [v])]
+    kof = (lambda o: kind[o]) if isinstance(kind, dict) else (lambda o: kind)
+    h = {o: hs(v, kof(o)) for o, v in value.items()} if isinstance(value, dict) else hs(value, kind)
+    return dict({"t": t, "answer": {"label": label, "ph": ph, "norm": kind, "h": h, "ok": ok, "no": no}}, **kw)
+
+def CHECK(t, opts, q=None, **kw):
+    return dict({"t": t, "check": {"q": q, "opts": [{"l": l, "fb": fb, "ok": ok} for l, fb, ok in opts]}}, **kw)
+
+BUILDER = """<div class="lw-fields">
 <label for="lwG">Goal · what response do you want?</label><input id="lwG" placeholder="e.g. A one-page summary of the attached report">
 <label for="lwC">Context · why, and who is involved?</label><input id="lwC" placeholder="e.g. I brief the operations director on Sunday">
-<label for="lwS">Source · which file, text or sample?</label><input id="lwS" placeholder="e.g. Use the attached PDF only">
+<label for="lwS">Source · which file, text or sample?</label><input id="lwS" placeholder="e.g. The text I paste below">
 <label for="lwE">Expectations · format, length, tone, file type</label><input id="lwE" placeholder="e.g. 5 bullet points, plain English, under 150 words">
 <div class="lw-row"><button class="lw-btn" id="lwBuild" type="button">Assemble</button><button class="lw-btn ghost" id="lwCopy" type="button">Copy</button>
-<a class="lw-test" href="https://claude.ai/new" target="_blank" rel="noopener">Test in Claude ↗</a><span class="lw-hint" id="lwCopyHint"></span></div>
+<span class="lw-hint" id="lwCopyHint"></span></div>
 <textarea class="lw-out" id="lwOut" placeholder="Your assembled prompt appears here. Edit it freely."></textarea></div>"""
 
 CSS = """
@@ -245,163 +285,173 @@ details.reveal .prompt{margin:0}
 .lw-pre.blk.copied{border-color:var(--green-bd)}
 .lw-pre.blk.copied::after{content:'copied \\2713';color:var(--green-lt)}
 .role-panel .roles-note{font-size:13px;color:var(--ink-dim);margin-top:8px}
+
+/* ===== guided flow: one action per step ===== */
+.flow{counter-reset:none;margin:0 0 22px}
+.st{position:relative;display:grid;grid-template-columns:34px 1fr;gap:14px;padding:18px 20px;margin-bottom:12px;
+  background:linear-gradient(180deg,var(--surf2),var(--surf));border:1px solid var(--w1);border-radius:14px}
+.st.done{border-color:rgba(61,200,115,.35)}
+.st.locked{opacity:.45}
+.st-n{width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-family:var(--mono);
+  font-size:13px;font-weight:700;color:var(--rose-lt);background:rgba(200,50,74,.14);border:1px solid rgba(200,50,74,.35)}
+.st.done .st-n{color:var(--green-lt);background:rgba(61,200,115,.12);border-color:rgba(61,200,115,.4)}
+.st-t{font-size:15px;line-height:1.55;color:var(--ink);padding-top:4px}
+.st-t b{color:#fff}
+.st-w{margin-top:12px;display:flex;flex-direction:column;gap:10px}
+.st-lock{font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--ink-faint);margin-top:8px}
+.st-open{display:inline-flex;align-self:flex-start;align-items:center;gap:10px;padding:11px 18px;border-radius:10px;color:#fff;font-weight:800;
+  font-size:14px;background:linear-gradient(135deg,var(--crimson),var(--maroon));box-shadow:0 6px 18px rgba(200,50,74,.28)}
+.st-open:hover{transform:translateY(-1px)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{padding:9px 15px;border-radius:10px;font-size:13.5px;font-weight:700;cursor:pointer;background:var(--w06);
+  border:1px solid var(--w1);color:var(--ink-dim);font-family:var(--f)}
+.chip.on{border-color:rgba(200,50,74,.6);color:#fff;background:rgba(200,50,74,.2)}
+.chip:hover{border-color:rgba(200,50,74,.4)}
+.st-show{background:var(--card);border:1px solid var(--line-2);border-radius:10px;padding:13px 15px;font-size:14px;line-height:1.6;
+  color:var(--ink);white-space:pre-wrap}
+.st-k{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-dim);margin-bottom:-4px}
+.st-copy{position:relative;background:rgba(0,0,0,.32);border:1px solid rgba(200,50,74,.35);border-radius:10px;padding:30px 15px 13px;
+  font-family:var(--mono);font-size:12.5px;line-height:1.6;color:var(--ink);white-space:pre-wrap;cursor:pointer}
+.st-copy::before{content:'\\2398  Tap to copy';position:absolute;top:8px;left:14px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--rose-lt);font-weight:700}
+.st-copy:hover{border-color:rgba(200,50,74,.7)}
+.st-copy.copied{border-color:var(--green-bd)}
+.st-copy.copied::before{content:'\\2713  Copied. Now paste it into Claude';color:var(--green-lt)}
+.ck-q{font-size:14px;font-weight:700;color:var(--ink)}
+.ck-row{display:flex;gap:8px;flex-wrap:wrap}
+.ck-btn{padding:9px 16px;border-radius:10px;font-size:13.5px;font-weight:700;cursor:pointer;background:var(--w06);border:1px solid var(--w1);
+  color:var(--ink);font-family:var(--f)}
+.ck-btn.on{border-color:rgba(200,50,74,.6);background:rgba(200,50,74,.18)}
+.fb{border-radius:10px;padding:11px 14px;font-size:13.5px;line-height:1.55}
+.fb.ok{background:rgba(61,200,115,.09);border:1px solid rgba(61,200,115,.35);color:var(--ink)}
+.fb.warn{background:rgba(233,196,106,.08);border:1px solid rgba(233,196,106,.38);color:var(--ink)}
+.fb b{color:#fff}
+.an-row{display:flex;gap:8px;flex-wrap:wrap}
+.an-row input,.st-in input{flex:1;min-width:180px;background:var(--base);border:1px solid var(--w1);border-radius:9px;padding:10px 12px;
+  color:var(--ink);font-family:var(--f);font-size:14px}
+.an-row input:focus,.st-in input:focus{outline:none;border-color:rgba(200,50,74,.5)}
+.st-in{display:flex;flex-direction:column;gap:5px}
+.st-in span{font-size:12.5px;font-weight:700;color:var(--ink-dim)}
+details.st-rev>summary{cursor:pointer;font-family:var(--mono);font-size:12px;font-weight:700;color:var(--rose-lt);list-style:none}
+details.st-rev>summary::-webkit-details-marker{display:none}
+details.st-rev[open]>summary{margin-bottom:10px;color:var(--ink-dim)}
 """
 
 SCRIPT = """
   const TASKS = __TASKS__;
   const KEY = '__KEY__';
+  const BUILDER = __BUILDER__;
   let state = {}; try { state = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+  state.choices = state.choices || {}; state.t = state.t || {};
   let cur = 0;
   { const m = (location.hash || '').match(/#t(\\d+)/); if (m) { const n = +m[1] - 1; if (n >= 0 && n < TASKS.length) cur = n; } }
-
-  function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
-  const navList=document.getElementById('navList');
-  function buildNav(){
-    navList.innerHTML='';
-    TASKS.forEach((t,i)=>{
-      const el=document.createElement('div');
-      el.className='nav-item'+(i===cur?' active':'')+((state[i]&&state[i].done)?' done':'');
-      el.innerHTML='<span class="ni-n">'+((state[i]&&state[i].done)?'\\u2713':(i+1))+'</span><span class="ni-t">'+t.title+'</span>';
-      el.onclick=()=>{cur=i;render();window.scrollTo(0,0)};
-      navList.appendChild(el);
-    });
-  }
-  function updateProg(){
-    const done=Object.values(state).filter(x=>x&&x.done).length;
-    document.getElementById('progFill').style.width=(done/TASKS.length*100)+'%';
-    document.getElementById('progLabel').textContent=done+' of '+TASKS.length+' done';
-  }
   function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+  function ts(){return state.t[cur]=state.t[cur]||{chk:{},ans:{},inp:{}};}
+  function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+  function attr(s){return esc(s).replace(/"/g,'&quot;');}
+  const MON={jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12};
+  function norm(v,k){v=String(v);
+    if(k==='num'){const x=parseFloat(v.replace(/[^0-9.\\-]/g,''));if(isNaN(x))return '';const f=Math.round(x*1000)/1000;return String(f);}
+    if(k==='date'){const low=v.toLowerCase();let mon=null;for(const m in MON){if(low.indexOf(m)>=0){mon=MON[m];break;}}
+      const nums=(low.match(/\\d+/g)||[]).map(Number);if(mon===null&&nums.length>=2)return nums[0]+'-'+nums[1];return (nums.length&&mon)?nums[0]+'-'+mon:'';}
+    return v.toLowerCase().replace(/[^a-z0-9]/g,'');}
+  function fnv(s){let h=0x811c9dc5;const b=new TextEncoder().encode('alshaya:'+s);for(const x of b){h^=x;h=Math.imul(h,0x01000193)>>>0;}return h.toString(16);}
+  function pick(v,by){if(v===undefined||v===null)return null;if(typeof v==='object'&&!Array.isArray(v)){const c=state.choices[by||'role'];return (c!==undefined&&c!==null&&!Array.isArray(c))?(v[c]===undefined?null:v[c]):null;}return v;}
+  function fill(text){return String(text).replace(/\\{\\{(\\w+)\\}\\}/g,(m,k)=>{
+      const st=findChoose(k);const c=state.choices[k];if(!st||c===undefined)return m;
+      const arr=Array.isArray(c)?c:[c];const det=st.details||{};const slots=st.slots||[];
+      return arr.map((o,i)=>(slots[i]?slots[i]+': ':'')+(det[o]||o)).join('; ');});}
+  function findChoose(k){for(const t of TASKS)for(const s of t.flow)if(s.choose&&s.choose.key===k)return s.choose;return null;}
+  function visible(s){if(!s.when)return true;const c=state.choices[s.when.key];
+    if(s.when.is)return s.when.is.indexOf(c)>=0; if(s.when.not)return c!==undefined&&s.when.not.indexOf(c)<0; return true;}
+  function chosen(ch){const c=state.choices[ch.key];if(ch.multi)return Array.isArray(c)&&c.length>=ch.multi;return c!==undefined&&c!==null;}
 
-  function datasetBlock(d){
-    return `<div class="dataset"><div class="ds-k">Sample data</div>
-      <div class="ds-note">${d.note}</div>
-      <a class="dl" href="${d.href}" download><span class="ic">\\u2b07</span><span>Download<small>${esc(d.label)}</small></span></a>
-      ${d.head?`<div class="ds-table-wrap"><table class="ds-table">
-        <thead><tr>${d.head.map(h=>'<th>'+esc(h)+'</th>').join('')}</tr></thead>
-        <tbody>${d.rows.map(r=>'<tr>'+r.map(c=>'<td>'+esc(c)+'</td>').join('')+'</tr>').join('')}</tbody>
-      </table><div class="ds-more">${esc(d.more||'')}</div></div>`:''}</div>`;
-  }
-  function filesBlock(files){
-    return `<div class="dataset"><div class="ds-k">Sample file${files.length>1?'s':''}</div>${files.map(f=>
-      `<div class="ds-note">${f.note||''}</div><a class="dl" href="${f.href}" download><span class="ic">\\u2b07</span><span>Download<small>${esc(f.label)}</small></span></a>`).join('<div style="height:12px"></div>')}</div>`;
-  }
-  function rolesBlock(roles,label){
-    return `<div class="roles"><div class="rk">${label||'Pick your role'}</div>
-      <div class="lw-tabs">${roles.map((r,i)=>`<button class="lw-tab role-tab${i===0?' on':''}" data-ri="${i}">${esc(r.role)}</button>`).join('')}</div>
-      ${roles.map((r,i)=>`<div class="role-panel" data-ri="${i}" ${i?'hidden':''}>${r.text}
-        ${r.weak?`<div class="weak">Weak prompt: \\u201c${esc(r.weak)}\\u201d</div>`:''}
-        ${(r.blocks||[]).map((b,bi)=>`<div class="blk-k">${esc(b.label)}</div><pre class="lw-pre copyable blk" data-ri="${i}" data-bi="${bi}">${esc(b.text)}</pre>`).join('')}
-        ${(r.files||[]).map(f=>`<a class="dl" href="${f.href}" download style="margin-top:10px"><span class="ic">\\u2b07</span><span>Download<small>${esc(f.label)}</small></span></a>`).join(' ')}
-        ${r.prompt?`<details class="reveal"><summary>\\ud83d\\udd13 Stuck? Reveal a suggested prompt</summary><div class="prompt rolebox" data-ri="${i}"><span class="copy-tag">tap to copy</span>${esc(r.prompt)}</div></details>`:''}
-      </div>`).join('')}</div>`;
-  }
-  function findVal(k){return (state[cur]&&state[cur].findings&&state[cur].findings[k])||''}
-  function findInput(k,f){
-    const v=findVal(k);
-    return `<label class="find"><span>${esc(f.label)}</span><input class="find-in${v?' filled':''}" data-fk="${k}" placeholder="${esc(f.hint||'')}" value="${String(v).replace(/"/g,'&quot;')}"></label>`;
-  }
-  function findingsBlock(findings,prefix){
-    return `<div class="findings-k">\\u270e Record what you found</div><div class="findings">${findings.map((f,i)=>findInput(prefix+'_'+i,f)).join('')}</div>`;
-  }
-  function goalBlock(g){return `<div class="goal"><div class="gk">Your goal</div>${esc(g)}</div>`;}
-  function promptStepsBlock(steps){
-    return steps.map((ps,si)=>`<div class="pstep">
-      <div class="pstep-h"><span class="pstep-n">${si+1}</span>${esc(ps.label)}</div>
-      ${ps.goal?goalBlock(ps.goal):''}
-      ${ps.prompt?`<details class="reveal"><summary>\\ud83d\\udd13 Stuck? Reveal a suggested prompt</summary><div class="prompt psbox" data-ps="${si}"><span class="copy-tag">tap to copy</span>${esc(ps.prompt)}</div></details>`:''}
-      ${ps.findings?findingsBlock(ps.findings,'s'+si):''}
-    </div>`).join('');
+  const navList=document.getElementById('navList');
+  function buildNav(){navList.innerHTML='';TASKS.forEach((t,i)=>{const el=document.createElement('div');
+    const d=state.t[i]&&state.t[i].done;el.className='nav-item'+(i===cur?' active':'')+(d?' done':'');
+    el.innerHTML='<span class="ni-n">'+(d?'\\u2713':(i+1))+'</span><span class="ni-t">'+t.title+'</span>';
+    el.onclick=()=>{cur=i;render();window.scrollTo(0,0)};navList.appendChild(el);});}
+  function updateProg(){const done=Object.values(state.t).filter(x=>x&&x.done).length;
+    document.getElementById('progFill').style.width=(done/TASKS.length*100)+'%';
+    document.getElementById('progLabel').textContent=done+' of '+TASKS.length+' done';}
+
+  function stepHTML(s,i,n,locked){
+    const st=ts();const by=s.by||'role';let w='';
+    if(!locked){
+      if(s.open)w+=`<a class="st-open" href="https://claude.ai/new" target="_blank" rel="noopener">Open Claude \\u2197</a>`;
+      if(s.link)w+=`<a class="st-open" href="${s.link.href}" target="_blank" rel="noopener">${esc(s.link.label)} \\u2197</a>`;
+      if(s.choose){const c=state.choices[s.choose.key];const arr=Array.isArray(c)?c:[c];
+        w+=`<div class="chips">${s.choose.opts.map(o=>`<button class="chip${arr.indexOf(o)>=0?' on':''}" data-ck="${attr(s.choose.key)}" data-opt="${attr(o)}" data-multi="${s.choose.multi||0}">${esc(o)}</button>`).join('')}</div>`;
+        if(s.choose.multi)w+=`<div class="st-lock">Pick ${s.choose.multi}. Picked: ${Array.isArray(c)?c.length:0}</div>`;}
+      const dl=pick(s.download,by);if(dl)w+=`<div class="chips">${dl.map(f=>`<a class="dl" href="${f.href}" download><span class="ic">\\u2b07</span><span>Download<small>${esc(f.label)}</small></span></a>`).join('')}</div>`;
+      const sh=pick(s.show,by);if(sh!==null){if(s.showLabel)w+=`<div class="st-k">${esc(s.showLabel)}</div>`;w+=`<div class="st-show">${sh}</div>`;}
+      const cp=pick(s.copy,by);if(cp!==null){if(s.copyLabel)w+=`<div class="st-k">${esc(s.copyLabel)}</div>`;w+=`<div class="st-copy" data-copy="${i}">${esc(fill(cp))}</div>`;}
+      if(s.builder)w+=BUILDER;
+      const rv=pick(s.reveal,by);if(rv!==null)w+=`<details class="st-rev"><summary>\\ud83d\\udd13 Stuck? Reveal a suggested prompt</summary><div class="st-copy" data-rev="${i}">${esc(rv)}</div></details>`;
+      if(s.check){const sel=st.chk[i];w+=(s.check.q?`<div class="ck-q">${esc(s.check.q)}</div>`:'')+`<div class="ck-row">${s.check.opts.map((o,k)=>`<button class="ck-btn${sel===k?' on':''}" data-ck-i="${i}" data-k="${k}">${esc(o.l)}</button>`).join('')}</div>`;
+        if(sel!==undefined){const o=s.check.opts[sel];w+=`<div class="fb ${o.ok?'ok':'warn'}">${o.fb}</div>`;}}
+      if(s.answer){const a=s.answer;const v=st.ans[i]||{};
+        w+=`<div class="st-in"><span>${esc(a.label)}</span><div class="an-row"><input data-an="${i}" placeholder="${attr(a.ph||'')}" value="${attr(v.val||'')}"><button class="lw-btn" data-an-go="${i}">Check</button></div></div>`;
+        if(v.res!==undefined)w+=`<div class="fb ${v.res?'ok':'warn'}">${v.res?a.ok:a.no}</div>`;}
+      if(s.inputs)w+=s.inputs.map((f,k)=>`<label class="st-in"><span>${esc(f.label)}</span><input data-in="${i}_${k}" placeholder="${attr(f.ph||'')}" value="${attr(st.inp[i+'_'+k]||'')}"></label>`).join('');
+    }
+    const txt=pick(s.t,by);
+    const done=(s.check&&st.chk[i]!==undefined)||(s.answer&&st.ans[i]&&st.ans[i].res)||(s.choose&&chosen(s.choose));
+    return `<div class="st${locked?' locked':''}${done?' done':''}"><div class="st-n">${done?'\\u2713':n}</div><div><div class="st-t">${txt===null?'':txt}</div>${locked?'<div class="st-lock">Do the step above first.</div>':(w?`<div class="st-w">${w}</div>`:'')}</div></div>`;
   }
 
   function render(){
-    const t=TASKS[cur];const st=state[cur]||{};
+    const t=TASKS[cur];const st=ts();
     history.replaceState(null,'','#t'+(cur+1));
     document.getElementById('crumb').textContent='Task '+(cur+1)+' \\u00b7 '+t.app;
+    let n=0,locked=false,steps='';
+    t.flow.forEach((s,i)=>{if(!visible(s))return;n++;steps+=stepHTML(s,i,n,locked);if(s.choose&&!chosen(s.choose))locked=true;});
     const v=document.getElementById('view');
-    v.innerHTML=`
-      <div class="task-tag"><span class="app">${t.app}</span> Task ${cur+1} of ${TASKS.length}</div>
-      <h1 class="task-h">${t.title}</h1>
-      <p class="scn">${t.scenario}</p>
-      ${t.widget?t.widget:''}
-      ${t.dataset?datasetBlock(t.dataset):''}
-      ${t.files?filesBlock(t.files):''}
-      ${t.launches?t.launches.map(l=>`<a class="launch-btn" href="${l.href}" target="_blank" rel="noopener"><span><b>${esc(l.label)}</b><span class="sub">${esc(l.note||'')}</span></span><span class="ar">\\u2192</span></a>`).join(''):''}
-      ${t.gcse?`<div class="gcse-note"><b>Write the prompt yourself</b> with <b>Goal \\u00b7 Context \\u00b7 Source \\u00b7 Expectations</b>. Source is the file you upload or the text you paste. Stuck? Reveal a suggested prompt.</div>`:''}
-      ${t.roles?rolesBlock(t.roles,t.rolesLabel):''}
-      ${t.steps?`<div class="step-card"><div class="sc-k">Steps</div><ol>${t.steps.map(s=>'<li>'+s+'</li>').join('')}</ol>
-        ${t.goal?goalBlock(t.goal):''}
-        ${t.prompt?`<details class="reveal"><summary>\\ud83d\\udd13 Stuck? Reveal a suggested prompt</summary><div class="prompt" id="promptBox"><span class="copy-tag">tap to copy</span>${esc(t.prompt)}</div></details>`:''}
-        ${t.findings?findingsBlock(t.findings,'top'):''}
-      </div>`:''}
-      ${t.builder?`<div class="step-card"><div class="sc-k">Prompt builder</div>${BUILDER}</div>`:''}
-      ${t.starters?`<div class="step-card"><div class="sc-k">Prompt menu \\u00b7 tap any to copy</div><div class="lw-starters">${t.starters.map(x=>'<div class="prompt st-prompt" data-p="'+x.replace(/"/g,'&quot;')+'"><span class="copy-tag">tap to copy</span>'+esc(x)+'</div>').join('')}</div></div>`:''}
-      ${t.promptSteps?promptStepsBlock(t.promptSteps):''}
+    v.innerHTML=`<div class="task-tag"><span class="app">${t.app}</span> Task ${cur+1} of ${TASKS.length}</div>
+      <h1 class="task-h">${t.title}</h1><p class="scn">${t.intro}</p>
+      <div class="flow">${steps}</div>
       <div class="expect"><div class="ex-k">Done looks like</div><p>${t.expect}</p></div>
       ${t.stretch?`<div class="step-card" style="border-left:3px solid var(--rose)"><div class="sc-k">Stretch \\u00b7 finished early?</div><p style="font-size:14px;color:var(--ink);line-height:1.55">${t.stretch}</p></div>`:''}
-      ${t.challenge?`<div class="step-card" style="border-left:3px solid var(--gold)"><div class="sc-k" style="color:var(--gold-lt)">Challenge</div><p style="font-size:14px;color:var(--ink);line-height:1.55">${t.challenge}</p></div>`:''}
-      <div class="capture">
-        <label>Paste your Claude result (or a note on how it went)</label>
+      <div class="capture"><label>Paste your Claude result (or a note on how it went)</label>
         <textarea id="note" placeholder="Optional. Saves to your browser so you can review it later.">${esc(st.note||'')}</textarea>
-        <div class="cap-row">
-          <button class="cap-btn" id="markDone">${st.done?'Saved \\u2713':'Mark done'}</button>
-          <span class="cap-done ${st.done?'on':''}" id="capDone">\\u2713 Captured</span>
-        </div>
-      </div>
-      <div class="task-foot">
-        <button class="tf-btn" id="tfPrev" ${cur===0?'disabled':''}>\\u2039 Previous</button>
-        <button class="tf-btn next" id="tfNext" ${cur===TASKS.length-1?'disabled':''}>Next task \\u203a</button>
-      </div>`;
+        <div class="cap-row"><button class="cap-btn" id="markDone">${st.done?'Saved \\u2713':'Mark task done'}</button><span class="cap-done ${st.done?'on':''}" id="capDone">\\u2713 Captured</span></div></div>
+      <div class="task-foot"><button class="tf-btn" id="tfPrev" ${cur===0?'disabled':''}>\\u2039 Previous</button>
+        <button class="tf-btn next" id="tfNext" ${cur===TASKS.length-1?'disabled':''}>Next task \\u203a</button></div>`;
 
-    function flash(el){const tag=el.querySelector('.copy-tag');el.classList.add('copied');
-      if(tag){tag.textContent='copied \\u2713';setTimeout(()=>{el.classList.remove('copied');tag.textContent='tap to copy'},1500);}
-      else setTimeout(()=>el.classList.remove('copied'),1200);}
-    function fallback(text,done){const ta=document.createElement('textarea');ta.value=text;
-      ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();
-      try{document.execCommand('copy');done()}catch(e){}document.body.removeChild(ta);}
-    function copy(text,el,done){done=done||(()=>flash(el));
-      if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(done).catch(()=>fallback(text,done));
-      else fallback(text,done);}
-
-    const pb=document.getElementById('promptBox');
-    if(pb)pb.onclick=()=>copy(t.prompt,pb);
-    v.querySelectorAll('.psbox').forEach(box=>box.onclick=()=>copy(t.promptSteps[+box.dataset.ps].prompt,box));
-    v.querySelectorAll('.rolebox').forEach(box=>box.onclick=()=>copy(t.roles[+box.dataset.ri].prompt,box));
-    v.querySelectorAll('.st-prompt').forEach(sp=>sp.onclick=()=>copy(sp.dataset.p,sp));
-    v.querySelectorAll('.lw-pre.copyable').forEach(pre=>pre.onclick=()=>copy(pre.dataset.bi!==undefined?t.roles[+pre.dataset.ri].blocks[+pre.dataset.bi].text:pre.innerText,pre));
-    v.querySelectorAll('.role-tab').forEach(tb=>tb.onclick=()=>{
-      v.querySelectorAll('.role-tab').forEach(x=>x.classList.toggle('on',x===tb));
-      v.querySelectorAll('.role-panel').forEach(p=>p.hidden=p.dataset.ri!==tb.dataset.ri);
-    });
+    function fallback(text,done){const ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
+      document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){}document.body.removeChild(ta);}
+    function copy(text,el){const done=()=>{el.classList.add('copied');setTimeout(()=>el.classList.remove('copied'),2200);};
+      if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(done).catch(()=>fallback(text,done));else fallback(text,done);}
+    v.querySelectorAll('[data-copy]').forEach(el=>el.onclick=()=>{const s=t.flow[+el.dataset.copy];copy(fill(pick(s.copy,s.by||'role')),el);});
+    v.querySelectorAll('[data-rev]').forEach(el=>el.onclick=()=>{const s=t.flow[+el.dataset.rev];copy(pick(s.reveal,s.by||'role'),el);});
+    v.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{const k=b.dataset.ck,o=b.dataset.opt,m=+b.dataset.multi;
+      if(m){let a=Array.isArray(state.choices[k])?state.choices[k].slice():[];const i=a.indexOf(o);if(i>=0)a.splice(i,1);else if(a.length<m)a.push(o);state.choices[k]=a;}
+      else state.choices[k]=o; save(); render();});
+    v.querySelectorAll('[data-ck-i]').forEach(b=>b.onclick=()=>{ts().chk[b.dataset.ckI]=+b.dataset.k;save();render();});
+    v.querySelectorAll('[data-an-go]').forEach(b=>b.onclick=()=>{const i=+b.dataset.anGo,s=t.flow[i],a=s.answer;
+      const inp=v.querySelector('[data-an="'+i+'"]');const nk=(typeof a.norm==='object')?pick(a.norm,s.by||'role'):a.norm;const h=fnv(norm(inp.value,nk));
+      const ok=Array.isArray(a.h)?a.h.indexOf(h)>=0:((pick(a.h,s.by||'role')||[]).indexOf(h)>=0);
+      ts().ans[i]={val:inp.value,res:ok};save();render();});
+    v.querySelectorAll('[data-an]').forEach(inp=>inp.onkeydown=e=>{if(e.key==='Enter'){const b=v.querySelector('[data-an-go="'+inp.dataset.an+'"]');if(b)b.click();}});
+    v.querySelectorAll('[data-in]').forEach(inp=>inp.oninput=e=>{ts().inp[e.target.dataset.in]=e.target.value;save();});
     if(document.getElementById('lwBuild')){
       const gg=id=>{const el=document.getElementById(id);return el?el.value.trim():''};
       const parts=[['Goal','lwG'],['Context','lwC'],['Source','lwS'],['Expectations','lwE']];
       document.getElementById('lwBuild').onclick=()=>{document.getElementById('lwOut').value=parts.filter(p=>gg(p[1])).map(p=>p[0]+': '+gg(p[1])).join('\\n')};
-      document.getElementById('lwCopy').onclick=()=>{const o=document.getElementById('lwOut').value.trim();if(!o)return;
-        const h=document.getElementById('lwCopyHint');copy(o,h,()=>{h.textContent='copied \\u2713';setTimeout(()=>h.textContent='',1500)});};
-    }
-    v.querySelectorAll('.find-in').forEach(inp=>inp.oninput=e=>{
-      state[cur]=state[cur]||{}; state[cur].findings=state[cur].findings||{};
-      state[cur].findings[e.target.dataset.fk]=e.target.value; save();
-      e.target.classList.toggle('filled', !!e.target.value);
-    });
-    document.getElementById('markDone').onclick=()=>{
-      const note=document.getElementById('note').value;
-      state[cur]=Object.assign(state[cur]||{},{done:true,note});save();
-      document.getElementById('capDone').classList.add('on');
-      document.getElementById('markDone').textContent='Saved \\u2713';buildNav();updateProg();
-    };
-    document.getElementById('note').oninput=e=>{state[cur]=state[cur]||{};state[cur].note=e.target.value;save()};
-    const p=document.getElementById('tfPrev'),n=document.getElementById('tfNext');
+      document.getElementById('lwCopy').onclick=()=>{const o=document.getElementById('lwOut').value.trim();if(!o)return;const h=document.getElementById('lwCopyHint');
+        const ok=()=>{h.textContent='copied \\u2713. Now paste it into Claude';setTimeout(()=>h.textContent='',2200)};
+        if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(o).then(ok).catch(()=>fallback(o,ok));else fallback(o,ok);};}
+    document.getElementById('markDone').onclick=()=>{ts().done=true;ts().note=document.getElementById('note').value;save();render();};
+    document.getElementById('note').oninput=e=>{ts().note=e.target.value;save()};
+    const p=document.getElementById('tfPrev'),nx=document.getElementById('tfNext');
     if(p)p.onclick=()=>{if(cur>0){cur--;render();window.scrollTo(0,0)}};
-    if(n)n.onclick=()=>{if(cur<TASKS.length-1){cur++;render();window.scrollTo(0,0)}};
+    if(nx)nx.onclick=()=>{if(cur<TASKS.length-1){cur++;render();window.scrollTo(0,0)}};
     buildNav();updateProg();
   }
   window.addEventListener('hashchange',()=>{const m=(location.hash||'').match(/#t(\\d+)/);if(m){const n=+m[1]-1;if(n>=0&&n<TASKS.length&&n!==cur){cur=n;render();window.scrollTo(0,0)}}});
   document.getElementById('mPrev').onclick=()=>{if(cur>0){cur--;render();window.scrollTo(0,0)}};
   document.getElementById('mNext').onclick=()=>{if(cur<TASKS.length-1){cur++;render();window.scrollTo(0,0)}};
   document.getElementById('ham').onclick=()=>document.getElementById('rail').classList.toggle('open');
-  document.getElementById('resetBtn').onclick=()=>{if(confirm('Clear all your captured notes for this day?')){state={};save();cur=0;render()}};
+  document.getElementById('resetBtn').onclick=()=>{if(confirm('Clear all your answers and notes for this day?')){state={choices:{},t:{}};save();cur=0;render()}};
   render();
 """
 
@@ -409,17 +459,30 @@ FAVICON = ("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F200
            "%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230A0507%22%2F%3E%3Ccircle%20cx%3D"
            "%2216%22%20cy%3D%2216%22%20r%3D%227%22%20fill%3D%22%23C8324A%22%2F%3E%3C%2Fsvg%3E")
 
-def build(tasks, out, day, title, chip, key, tip):
+def _check(tasks):
+    """Fail the build on the mistakes we keep making: placeholders, steps with no instruction, unresolved options."""
     for t in tasks:
-        for k in ("app", "title", "scenario", "expect"):
-            assert k in t, f"task {t.get('title')} missing {k}"
-        if t.pop("visiblePrompts", None):          # the role prompt is the task itself: show it, do not hide it
-            for r in t.get("roles", []):
-                if "prompt" in r:
-                    r["blocks"] = r.get("blocks", []) + [{"label": t.get("promptLabel", "Prompt · tap to copy"), "text": r.pop("prompt")}]
-        t.pop("promptLabel", None)
+        for k in ("app", "title", "intro", "flow", "expect"):
+            assert k in t, f"{t.get('title')}: missing {k}"
+        keys = {}
+        for s in t["flow"]:
+            assert "t" in s, f"{t['title']}: a step has no instruction"
+            if "choose" in s: keys[s["choose"]["key"]] = s["choose"]["opts"]
+            for w in ("copy", "show", "reveal", "download"):
+                v = s.get(w)
+                if isinstance(v, dict) and w != "download" or (w == "download" and isinstance(v, dict)):
+                    by = s.get("by", "role")
+                    opts = keys.get(by) or ROLES
+                    missing = [o for o in opts if o not in v]
+                    assert not missing or "when" in s, f"{t['title']}: {w} has no value for {missing}"
+            blob = json.dumps(s, ensure_ascii=False)
+            bad = re.findall(r"\[(?:your|paste|insert|add|write|type)[^\]]*\]", blob, re.I)
+            assert not bad, f"{t['title']}: placeholder left {bad}"
+
+def build(tasks, out, day, title, chip, key, tip):
+    _check(tasks)
     script = (SCRIPT.replace("__TASKS__", json.dumps(tasks, ensure_ascii=False))
-                    .replace("__KEY__", key).replace("${BUILDER}", gcse_builder().replace("`", "\\\\`")))
+                    .replace("__KEY__", key).replace("__BUILDER__", json.dumps(BUILDER)))
     page = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
