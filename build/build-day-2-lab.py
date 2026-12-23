@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Day 2 trainee lab · Beyond chat. Task N = deck slide L2.N and deep link #tN.
 Guided flows (see lab_kit.py). Task 8 is Ahmad Maher's implementation hour; tasks 9 and 10 are Day 1's L1.8 and
-L1.9, copied here in case they carry over."""
+L1.9, copied here with the finished files for anyone who missed them."""
 import runpy, copy, pathlib
 from lab_kit import *
 from task_menu import MENU
@@ -308,8 +308,20 @@ _d1 = runpy.run_path(str(pathlib.Path(__file__).with_name("build-day-1-lab.py"))
 for _t in _d1:
     if _t["title"].startswith(("L1.8", "L1.9")):
         _c = copy.deepcopy(_t)
-        _c["app"] = "Carried over from Day 1 · only if needed"
-        _c["intro"] = _c["intro"].split(" If Day 1 runs long")[0] + " Do this only if Ali says it was not reached on Day 1."
+        _c["app"] = "From Day 1 · optional"
+        _c["intro"] = _c["intro"].split(" If Day 1 runs long")[0] + (" Missed it on Day 1? The finished file is in this "
+                      "task, so you can download it and carry on. The other steps are optional.")
+        if _t["title"].startswith("L1.8"):                      # finished files: build-carryover-files.py
+            _c["flow"].insert(0, {"t": "Missed this on Day 1? Download the finished deck and carry on with today's tasks.",
+                "download": [{"label": "alshaya-quarterly-report-deck.pptx", "href": "alshaya-quarterly-report-deck.pptx"}]})
+            _c["flow"][1]["t"] = "Want to make your own? Download the report."
+        else:
+            _role = next(s for s in _c["flow"] if "choose" in s); _c["flow"].remove(_role)
+            _c["flow"][:0] = [_role, {"t": "Missed this on Day 1? Download the finished Word file for your role and carry on with today's tasks.",
+                "download": {r: [{"label": f"alshaya-word-example-{r.lower()}.docx", "href": f"alshaya-word-example-{r.lower()}.docx"}] for r in ROLES}}]
+            for s in _c["flow"]:
+                if s.get("open"): s["t"] = "Want to make your own? " + s["t"]
+                s["t"] = s["t"].replace("from step 3", "from step 4")
         TASKS.append(_c)
 
 if __name__ == "__main__":

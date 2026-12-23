@@ -16,9 +16,9 @@ const OK = /^(claude|coded|alshaya|copilot|microsoft|artifacts?|word|excel|power
     if (r.dir !== 'rtl' || r.html !== 'ar') say(n, 'not rtl/ar');
     if (r.sw !== n + '.html') say(n, 'language button goes to', r.sw);
     const words = {}; const src = r.txt.join('\n') + '\n' + r.js.replace(/\\n/g, ' ').replace(/"(?!\w+":)[A-Z][\w &-]*":/g, '');
-    for (const w of src.replace(/https?:\S+|[\w-]+\.(xlsx|pdf|png|zip|html|com|kw)\b|<[^>]+>|"\w+":|[a-z]+(-[a-z]+)+/g, ' ').match(/[A-Za-z]{3,}/g) || []) if (!OK.test(w)) words[w] = (words[w] || 0) + 1;
+    for (const w of src.replace(/https?:\S+|[\w-]+\.(xlsx|pdf|png|zip|pptx|docx|html|com|kw)\b|<[^>]+>|"\w+":|[a-z]+(-[a-z]+)+/g, ' ').match(/[A-Za-z]{3,}/g) || []) if (!OK.test(w)) words[w] = (words[w] || 0) + 1;
     if (Object.keys(words).length) console.log(n, 'English words to look at:', JSON.stringify(words));
-    r.hrefs.concat([...r.js.matchAll(/(?:[\w-]+)\.(?:xlsx|pdf|png|zip)/g)].map(m => m[0])).forEach(h => links.add(h));
+    r.hrefs.concat([...r.js.matchAll(/(?:[\w-]+)\.(?:xlsx|pdf|png|zip|pptx|docx)/g)].map(m => m[0])).forEach(h => links.add(h));
     await p.goto(`${BASE}/${n}.html`); const e = await p.evaluate(() => document.querySelector('.lang-sw')?.getAttribute('href')); if (e !== n + '-ar.html') say(n, 'English button goes to', e);
   }
   for (const l of links) { if (/^(#|https?:|mailto:)/.test(l)) continue; const c = await p.request.get(`${BASE}/${l.split('#')[0]}`); if (!c.ok()) say('broken link', l); if (!/-ar\.|^coded|^index/.test(l)) say('English file', l); }

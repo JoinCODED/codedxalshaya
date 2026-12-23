@@ -27,8 +27,8 @@ def tr(s):
     missing.append(s); return s
 
 # ---------- links and file names ----------
-FILES = re.compile(r"(alshaya-(?:quarterly-operations-report|day-2-dataset|payment-certificate|capstone-s\d|skill-[a-z-]+?)|microsoft-prompt-framework)"
-                   r"(?<!-ar)\.(pdf|xlsx|png|zip)")
+FILES = re.compile(r"(alshaya-(?:quarterly-operations-report|day-2-dataset|payment-certificate|capstone-s\d|skill-[a-z-]+?|quarterly-report-deck|word-example-[a-z]+?)|microsoft-prompt-framework)"
+                   r"(?<!-ar)\.(pdf|xlsx|png|zip|pptx|docx)")
 PAGE_LINK = re.compile(r'(href=\\?")(index|coded-alshaya-day-\d(?:-deck|-lab)?)\.html')
 def localise_links(s):
     s = FILES.sub(r"\1-ar.\2", s)

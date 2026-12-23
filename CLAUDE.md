@@ -62,6 +62,7 @@ Everything in `site/` is generated except `index.html` (edit by hand) and the sa
 | `build/capstone_data.py` | S1 to S7 scenario text, per-scenario initiative/audience/charts, capstone Project instructions |
 | `build/skills_data.py` + `build-skills.py` | The three L2.5 skill ZIPs |
 | `build/build-day-pages.py` + `templates/day-page-shell.html` | Day pages; reads slide and task counts from the built decks and labs |
+| `build/build-carryover-files.py` | Finished L1.8 deck and L1.9 Word files (both languages) for Day 2 lab tasks 9 and 10. The deck leaves out the report figures with planted faults |
 | `build/build-payment-certificate.py` | L1.5 screenshot (one planted fault: line 4; correct net KWD 11,264.000) |
 | `build/build-day-2-dataset.py`, `build-ops-report.py`, `build-capstone-data.py` | Data files (seeded, deterministic). Need openpyxl / reportlab |
 

@@ -81,7 +81,7 @@ DAYS = [
           "scheduled task. The day ends with one task run start to finish inside your Project. Some features depend "
           "on the plan and the admin settings; if one is missing on your account, the lab gives you a way around it.",
  "ros": [
-  ("1:00", "Recap", "Day 1 in five minutes. If we did not reach them, Day 1 labs L1.8 (deck) and L1.9 (Word file) run first, and later times shift about 10 minutes."),
+  ("1:00", "Recap", "Day 1 in five minutes. If you missed L1.8 (deck) or L1.9 (Word file), download the finished files from the lab and carry on."),
   ("1:10", "Microphone dictation vs voice chat", "Lab L2.1: dictate a prompt, then hold a short voice conversation."),
   ("1:25", "Connectors and apps (demo only)", "What email, calendar and Office connectors do, and why your accounts do not have them."),
   ("1:35", "Memory and instructions", "Lab L2.2: set your preferences and role, then see how Claude's answers change."),
@@ -106,11 +106,11 @@ DAYS = [
  "chips": ["Dictation", "Voice chat", "Connectors (demo)", "Preferences", "Memory", "Projects",
            "Project instructions", "Skills", "Finding skills", "Scheduled tasks"],
  "deck_note": "Voice, memory, Projects, skills and scheduled tasks, with every exercise.",
- "lab_note": "Seven exercises that build on one department Project, the implementation-hour task, and the two Day 1 tasks in case they carry over. Every input is inside the task.",
+ "lab_note": "Seven exercises that build on one department Project, the implementation-hour task, and the two Day 1 tasks with their finished files. Every input is inside the task.",
  "extra": [],
  "res": [("Quarterly operations report", "alshaya-quarterly-operations-report.pdf", "PDF · L2.3", True),
          ("Day 2 dataset", "alshaya-day-2-dataset.xlsx", "Excel · L2.3", True),
-         ("Carried-over tasks L1.8 and L1.9", "coded-alshaya-day-2-lab.html#t9", "Only if needed", False)],
+         ("Finished files for L1.8 and L1.9", "coded-alshaya-day-2-lab.html#t9", "If you missed them", False)],
 },
 {
  "n": 3, "pill": "Day 3 · Capstone", "title": "Capstone: Build It, Then Present It",

@@ -27,7 +27,8 @@ what trainees upload or paste, not from connectors.
 | 2 · Wed 23 Dec | Beyond chat | Dictation vs voice, connectors (demo only), memory and preferences, Projects, skills, finding skills, scheduled tasks, one task start to finish | Own department Project with one skill |
 | 3 · Thu 24 Dec | Capstone | MAP post-test, planning in 6 pairs (S1–S7 or own workflow), build five deliverables, presentations (~8 min per pair) | 30-day plan, feedback survey, close |
 
-If Day 1 runs long, Day 1 tasks **L1.8** (slide deck) and **L1.9** (Word document) move to the start of Day 2.
+If Day 1 runs long, tasks **L1.8** (slide deck) and **L1.9** (Word document) are optional on Day 2: lab tasks 9 and 10 hold
+finished files to download, so nobody has to make them before carrying on. No Day 2 task needs them.
 Both slides carry a "Can move to Day 2" tag, and the Day 2 deck has a "Carried over from Day 1" slide.
 
 ## Deploying
@@ -57,6 +58,7 @@ Preview locally: `python3 -m http.server 8777 --directory site`, then open http:
 | `coded-alshaya-day-2-deck.html` | Day 2 deck · 32 slides |
 | `coded-alshaya-day-2-lab.html` | Day 2 trainee lab · 10 tasks (L2.1 – L2.7, implementation hour, then L1.8 and L1.9 as optional carry-overs) |
 | `alshaya-skill-*.zip` | Day 2 L2.5 · three ready-made skills (minutes-to-actions, tenant-notice, variance-explainer) |
+| `alshaya-quarterly-report-deck.pptx`, `alshaya-word-example-*.docx` | Finished results of L1.8 and L1.9 (one Word file per role), offered in Day 2 lab tasks 9 and 10 |
 | `alshaya-day-2-dataset.xlsx` | Workbook used on Day 1 (L1.4, L1.7) and Day 2 (Projects) · 6 sheets, sample data |
 | `coded-alshaya-day-3.html` | Day 3 plan: MAP post-test, capstone, presentations |
 | `coded-alshaya-day-3-deck.html` | Day 3 deck · 21 slides |
@@ -160,6 +162,7 @@ python3 build-day-3-lab.py
 python3 build-day-pages.py          # run after the decks and labs: it reads their slide and task counts
 python3 build-payment-certificate.py # needs google-chrome (or CHROME=/path)
 python3 build-skills.py              # the three L2.5 skill ZIPs (text in skills_data.py)
+python3 build-carryover-files.py     # finished L1.8 / L1.9 files, English and Arabic (python-docx, python-pptx)
 python3 build-map-key.py             # instructor MAP key from map_questions.py (never into site/)
 # lab content lives in build-day-N-lab.py, task_menu.py and capstone_data.py
 # unchanged since cohort 3, only if the data must change:

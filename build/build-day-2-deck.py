@@ -27,9 +27,9 @@ add("recap", "Recap", bullets("Yesterday", "You already know how to <span class=
  ], footer="Today: stop repeating yourself. <b>Set the AI up to keep your context.</b>"))
 
 add("carry", "Carried over from Day 1", movable(steps("Only if needed", "Carried over from Day 1",
- "Run these first if we did not reach them yesterday", [
-  ("L1.8 · Slide deck", "Turn the quarterly report into a 5-slide .pptx file."),
-  ("L1.9 · Word document", "A real .docx file for your role, not text in the chat."),
+ "Missed one? Download the finished file and carry on", [
+  ("L1.8 · Slide deck", "The finished 5-slide file is in lab task 9."),
+  ("L1.9 · Word document", "The finished file for your role is in lab task 10."),
  ]), "Day 1 carry-over"))
 
 # ------------------------------------------------------------------ 01 voice
@@ -197,9 +197,9 @@ NOTES = {
  "recap": """- Two trainees show yesterday's result
 - Five minutes maximum
 - Today: stop repeating yourself""",
- "carry": """- Skip if L1.8, L1.9 done
-- Otherwise 15 minutes here
-- Later blocks shift 10 minutes""",
+ "carry": """- Nothing today needs these files
+- Missed them? Download the finished files
+- Making your own is optional""",
  "voice": """- Dictation: speak, check, send
 - Voice chat: think out loud
 - Dictation: phone app
