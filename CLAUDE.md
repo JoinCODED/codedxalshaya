@@ -65,6 +65,14 @@ Everything in `site/` is generated except `index.html` (edit by hand) and the sa
 | `build/build-payment-certificate.py` | L1.5 screenshot (one planted fault: line 4; correct net KWD 11,264.000) |
 | `build/build-day-2-dataset.py`, `build-ops-report.py`, `build-capstone-data.py` | Data files (seeded, deterministic). Need openpyxl / reportlab |
 
+| `build/build-arabic.py` + `build/arabic/` | Arabic version of everything (`site/*-ar.*`) and the language button on every page |
+
+**Arabic:** run `python3 build/build-arabic.py` last after any English change; without it a rebuilt English page loses its
+language button and the Arabic goes stale. It fails on untranslated text, notes over 7 words and em dashes. Never edit
+`site/*-ar.*` by hand. If the report, certificate or framework image changes, edit its HTML in `build/arabic/` and add
+`--media`. Lab option IDs stay English inside the Arabic labs so progress carries across languages; labels are in `ui.py`.
+Claude's own button names stay in English. Data values are identical in both languages, so the answer checks are shared.
+
 The kits read the plugin templates from `~/.claude/plugins/cache/coded-local/coded-workshop-builder/0.4.0/...`;
 set `CODED_WB_TEMPLATES` to override. Rebuild order and commands: README.md, "Rebuilding".
 
@@ -84,6 +92,7 @@ Conventions inside the content:
 python3 -m http.server 8777 --directory site &      # then, with Playwright installed:
 node qa/pages.cjs   # every page loads with no JS errors; deck timer and notes work
 node qa/sweep.cjs   # every lab task under every option: nothing locked, empty, null or unfilled
+node qa/arabic.cjs  # Arabic pages: leftover English, links, answer checks, language button
 node qa/fit.cjs     # every slide fits above the nav bar at 1440x810 and 1920x1080
 grep -ri ctft site build --exclude=map_questions.py   # expect nothing
 ```

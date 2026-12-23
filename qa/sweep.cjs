@@ -3,8 +3,8 @@ const { chromium } = require('playwright');
   const b = await chromium.launch({ executablePath: process.env.CHROME || undefined });
   const p = await (await b.newContext({ viewport: { width: 1280, height: 1000 } })).newPage();
   const errs=[]; p.on('pageerror', e => errs.push(e.message)); const issues=[];
-  for (const d of [1,2,3]) {
-    const U=`${process.env.BASE||'http://localhost:8777'}/coded-alshaya-day-${d}-lab.html`;
+  for (const L of ['','-ar']) for (const d of [1,2,3]) {
+    const U=`${process.env.BASE||'http://localhost:8777'}/coded-alshaya-day-${d}-lab${L}.html`;
     await p.goto(U); await p.evaluate(()=>localStorage.clear());
     const n = await p.evaluate(()=>document.querySelectorAll('.nav-item').length);
     for (let t=1;t<=n;t++){
@@ -26,14 +26,17 @@ const { chromium } = require('playwright');
                   empty:[...document.querySelectorAll('.st-copy,.st-show')].filter(x=>!x.textContent.trim()).length,
                   bad:/\bnull\b|\bundefined\b|\{\{\w+\}\}/.test(txt), title:document.querySelector('.task-h').textContent,
                   emptyStep:[...document.querySelectorAll('.st .st-t')].filter(x=>!x.textContent.trim()).length};});
-        if(res.locked||res.empty||res.bad||res.emptyStep) issues.push(`day${d} t${t} [${opt}] ${res.title}: ${JSON.stringify(res)}`);
+        if(res.locked||res.empty||res.bad||res.emptyStep) issues.push(`day${d}${L} t${t} [${opt}] ${res.title}: ${JSON.stringify(res)}`);
       }
     }
   }
   // plan fill check
-  await p.goto((process.env.BASE||'http://localhost:8777')+'/coded-alshaya-day-3-lab.html#t8'); await p.reload(); await p.waitForTimeout(150);
-  for (const o of ['FIN-1','ADM-1','BD-2']) { await p.click(`.chip[data-ck="plan"][data-opt="${o}"]`); await p.waitForTimeout(60); }
-  const plan = await p.evaluate(()=>[...document.querySelectorAll('.st-copy')].map(x=>x.textContent).join('|'));
-  console.log('ISSUES:', issues.length ? '\n'+issues.join('\n') : 'none'); console.log('PLAN:', plan.slice(0,330)); console.log('ERRORS:', errs);
+  for (const L of ['','-ar']) {
+    await p.goto((process.env.BASE||'http://localhost:8777')+'/coded-alshaya-day-3-lab'+L+'.html#t8'); await p.evaluate(()=>localStorage.clear()); await p.reload(); await p.waitForTimeout(150);
+    for (const o of ['FIN-1','ADM-1','BD-2']) { await p.click(`.chip[data-ck="plan"][data-opt="${o}"]`); await p.waitForTimeout(60); }
+    const plan = await p.evaluate(()=>[...document.querySelectorAll('.st-copy')].map(x=>x.textContent).join('|'));
+    console.log('PLAN'+L+':', plan.slice(0,330));
+  }
+  console.log('ISSUES:', issues.length ? '\n'+issues.join('\n') : 'none'); console.log('ERRORS:', errs);
   await b.close();
 })();

@@ -63,6 +63,8 @@ Preview locally: `python3 -m http.server 8777 --directory site`, then open http:
 | `coded-alshaya-day-3-lab.html` | Day 3 capstone lab · 8 tasks (C3.1 – C3.7 + implementation hour) |
 | `alshaya-capstone-s1.xlsx` … `s7.xlsx` | Day 3 scenario workbooks · one self-contained file per pair |
 
+| `*-ar.*` | The Arabic version of each page and sample file above, e.g. `coded-alshaya-day-1-lab-ar.html` (see "Arabic version") |
+
 Every page is a single self-contained HTML file: CSS and JS inline, logo and images as data URIs,
 fonts from Google. No bundler, no dependencies. Every page carries `noindex`.
 
@@ -71,6 +73,27 @@ Decks: arrow keys or a presenter remote to move, **T** starts the exercise timer
 Notes are instructor checklists (bullets of at most 7 words, enforced by the build) in the `NOTES` and `DEMOS` dicts; many slides carry a
 **Live demo** with steps, tap-to-copy prompts and sample-file downloads, and every exercise slide links to its lab task.
 Labs: `#t3` in the URL opens task 3; each exercise slide links straight to its lab task.
+
+## Arabic version
+
+Every page has a language button. It opens the same page in the other language, on the same slide or lab task.
+`/ar` opens the Arabic home page. The Arabic pages are right to left and link to Arabic sample files (workbooks,
+report PDF, certificate, framework image, skill ZIPs). Portal links are the same in both languages.
+
+`build/build-arabic.py` writes all of it from the finished English pages, so **run it last, after any English change**.
+It stops with a list of any English text that has no Arabic yet; add the Arabic and run it again.
+
+| File in `build/arabic/` | Holds |
+|---|---|
+| `strings.json` | English to Arabic text for every page, slide, note and lab task. Keep the `<1>` tags |
+| `workbooks.json`, `skills.json` | Sheet names and cells; the three skills |
+| `report.html`, `certificate.html`, `framework.html` | Sources of the Arabic PDF and the two images |
+| `ui.py` | Button labels, option labels, page titles, answers accepted in Arabic |
+
+```bash
+python3 build/build-arabic.py           # pages, workbooks, skills (needs openpyxl)
+python3 build/build-arabic.py --media   # also the PDF and the two images (needs google-chrome and internet)
+```
 
 ## How tasks are written
 
@@ -145,4 +168,5 @@ python3 build-ops-report.py         # needs reportlab
 python3 build-capstone-data.py      # needs openpyxl; reads the Day 2 dataset
 ```
 
-`index.html` has no generator; edit it directly.
+`index.html` has no generator; edit it directly. Then run `python3 build/build-arabic.py`: it puts the language button
+back on rebuilt English pages and rewrites the Arabic ones.
